@@ -330,18 +330,20 @@
     /* own products */
     .own li { border-top: 1px solid var(--line) }
     .own li:last-child { border-bottom: 1px solid var(--line) }
-    .own a {
+    /* a row is either one link, or a .row with several links inside */
+    .own li > a, .own .row {
       display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap);
       padding-block: 24px; align-items: start;
     }
+    .own .row a.shot:hover img { transform: scale(1.025) }
     .own .shot { grid-column: 1 / 4 }
     .own .txt { grid-column: 4 / 9 }
     .own h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -.02em; line-height: 1.2 }
     .own .txt p { color: var(--ink-2); margin-top: 8px; max-width: 46ch }
     .own .txt .meta { color: var(--muted); font-size: 15px; margin-top: 12px }
     .own .arrow { grid-column: 9; justify-self: end; color: var(--muted); width: 16px; height: 16px; margin-top: 8px }
-    .own a:hover .shot img { transform: scale(1.025) }
-    .own a:hover .arrow { color: var(--accent); transform: translate(2px, -2px) }
+    .own li > a:hover .shot img { transform: scale(1.025) }
+    .own li > a:hover .arrow { color: var(--accent); transform: translate(2px, -2px) }
 
     /* about */
     .facts {
@@ -392,7 +394,7 @@
       .hero-contact { grid-column: 9 / 13 }
       .sec-label { grid-column: 1 / -1 }
       .sec-body { grid-column: 1 / -1; margin-top: 40px }
-      .svc li, .stack, .own a, .facts { grid-template-columns: repeat(12, minmax(0, 1fr)) }
+      .svc li, .stack, .own li > a, .own .row, .facts { grid-template-columns: repeat(12, minmax(0, 1fr)) }
       .svc h3, .stack span { grid-column: 1 / 6 }
       .svc p, .stack p { grid-column: 6 / 13 }
       .own .shot { grid-column: 1 / 5 }
@@ -532,10 +534,20 @@
     </section>
 
     <section class="sec wrap grid" id="projekty">
-      <div class="sec-label"><h2>Vlastní projekty</h2><span class="count">3</span></div>
+      <div class="sec-label"><h2>Vlastní projekty</h2><span class="count">4</span></div>
       <div class="sec-body">
         <p class="intro rv">Tohle nejsou zakázky. Stavím je pro sebe, abych si techniku vyzkoušel v&nbsp;ostrém provozu, ne jen v&nbsp;tutoriálu.</p>
         <ul class="own">
+          <li class="rv">
+            <div class="row">
+              <a class="shot" href="https://barakfolloweu.app" target="_blank" rel="noopener" aria-label="Otevřít Barák followerů"><img src="assets/work-barak.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní obrazovka hry Barák followerů"></a>
+              <div class="txt">
+                <h3>Barák followerů</h3>
+                <p>Obří 3D mrakodrap, ve kterém má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k&nbsp;ohni a&nbsp;hraje s&nbsp;ostatními.</p>
+                <p class="meta"><a class="ul" href="https://barakfolloweu.app" target="_blank" rel="noopener">barakfolloweu.app</a> &nbsp;·&nbsp; <a class="ul" href="https://www.instagram.com/barak.followeru/" target="_blank" rel="noopener">Instagram @barak.followeru</a></p>
+              </div>
+            </div>
+          </li>
           <li class="rv">
             <a href="https://ujvary-studio.mrakodrap.workers.dev" target="_blank" rel="noopener">
               <div class="shot"><img src="assets/work-aivideo.jpg" width="1600" height="1000" loading="lazy" alt="Náhled webu Ujváry Studio"></div>
