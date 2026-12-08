@@ -10,7 +10,7 @@
   <meta name="description"
     content="Weby na míru psané od nuly, UI/UX návrh a automatizace přes n8n a AI. Pro firmy v Karlovarském kraji i celé ČR. Návrh, kód i nasazení v jedněch rukou.">
   <meta name="keywords"
-    content="tvorba webů, weby na míru, Karlovy Vary, web developer, frontend, UI UX design, automatizace, AI, n8n, Next.js, React, TypeScript, Tailwind, Tadeáš Ujváry">
+    content="tvorba webů, tvorba webových stránek, weby na míru, webdesign, redesign webu, web pro firmu, Karlovy Vary, Sokolov, Cheb, Karlovarský kraj, web developer, frontend, UI UX design, automatizace, AI, n8n, Next.js, React, TypeScript, Tailwind, portfolio, Tadeáš Ujváry">
   <meta name="author" content="Tadeáš Ujváry">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://tadeas-ujvary.cz/">
@@ -52,12 +52,16 @@
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest">
+  <!-- Plain-text summary of the site for AI agents (llmstxt.org) -->
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 
-  <!-- Structured data -->
+  <!-- Structured data: one @graph that links the site, the person, the business and every
+       project shown on the page (CreativeWork + ItemList), so search engines and AI tools
+       can tell who made what without reading pixels. Keep it in sync with the visible cards. -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,9 +80,16 @@
       "@id": "https://tadeas-ujvary.cz/#webpage",
       "url": "https://tadeas-ujvary.cz/",
       "name": "Tadeáš Ujváry | Weby na míru",
+      "description": "Portfolio a nabídka služeb Tadeáše Ujváryho: weby pro klienty, vlastní projekty, služby a kontakt.",
       "isPartOf": { "@id": "https://tadeas-ujvary.cz/#website" },
       "inLanguage": "cs-CZ",
-      "about": { "@id": "https://tadeas-ujvary.cz/#business" }
+      "about": { "@id": "https://tadeas-ujvary.cz/#business" },
+      "mainEntity": { "@id": "https://tadeas-ujvary.cz/#person" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://tadeas-ujvary.cz/og.png", "width": 1200, "height": 630 },
+      "hasPart": [
+        { "@id": "https://tadeas-ujvary.cz/#client-work" },
+        { "@id": "https://tadeas-ujvary.cz/#own-projects" }
+      ]
     },
     {
       "@type": "ProfessionalService",
@@ -123,7 +134,7 @@
       "url": "https://tadeas-ujvary.cz/",
       "email": "ujvyk@icloud.com",
       "telephone": "+420723065427",
-      "knowsAbout": ["Frontend vývoj", "Next.js", "React", "TypeScript", "Tailwind CSS", "UI/UX Design", "Automatizace", "n8n", "AI"],
+      "knowsAbout": ["Tvorba webů na míru", "Webdesign", "Frontend vývoj", "Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Firebase", "Cloudflare", "Vercel", "Figma", "UI/UX Design", "Automatizace", "n8n", "AI"],
       "knowsLanguage": ["cs", "en"],
       "address": {
         "@type": "PostalAddress",
@@ -131,7 +142,140 @@
         "addressRegion": "Karlovarský kraj",
         "addressCountry": "CZ"
       },
+      "mainEntityOfPage": { "@id": "https://tadeas-ujvary.cz/#webpage" },
       "sameAs": ["https://github.com/TadeasUjvary"]
+    },
+
+    {
+      "@type": "ItemList",
+      "@id": "https://tadeas-ujvary.cz/#client-work",
+      "name": "Weby pro klienty",
+      "description": "Weby, které Tadeáš Ujváry navrhl a naprogramoval pro klienty.",
+      "numberOfItems": 5,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@id": "https://tadeas-ujvary.cz/#work-kolotoce" } },
+        { "@type": "ListItem", "position": 2, "item": { "@id": "https://tadeas-ujvary.cz/#work-extremeline" } },
+        { "@type": "ListItem", "position": 3, "item": { "@id": "https://tadeas-ujvary.cz/#work-msvrchlickeho" } },
+        { "@type": "ListItem", "position": 4, "item": { "@id": "https://tadeas-ujvary.cz/#work-wilkes" } },
+        { "@type": "ListItem", "position": 5, "item": { "@id": "https://tadeas-ujvary.cz/#work-oblaca" } }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-kolotoce",
+      "name": "Kolotoče Janeček",
+      "genre": "Firemní web",
+      "description": "Web s katalogem pouťových atrakcí pro firmu Kolotoče Janeček, která jezdí s kolotoči na poutě, městské slavnosti a festivaly po celé České republice.",
+      "url": "https://www.kolotoce-janecek.cz",
+      "image": "https://tadeas-ujvary.cz/assets/work-kolotoce.jpg",
+      "inLanguage": "cs",
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-extremeline",
+      "name": "Extreme Line",
+      "genre": "Firemní web",
+      "description": "Dvojjazyčný firemní web (čeština a angličtina) pro výškové práce lanovým přístupem: opravy fasád, revize a údržba budov bez lešení.",
+      "url": "https://extremeline.cz",
+      "image": "https://tadeas-ujvary.cz/assets/work-extremeline.jpg",
+      "inLanguage": ["cs", "en"],
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-msvrchlickeho",
+      "name": "MŠ Vrchlického",
+      "genre": "Web mateřské školy",
+      "description": "Web Mateřské školy Sokolov, Vrchlického 80. Informace o školce, vzdělávání, jídelně, aktuality, akce a dokumenty pro rodiče.",
+      "url": "https://ms-vrchlickeho.mrakodrap.workers.dev",
+      "image": "https://tadeas-ujvary.cz/assets/work-msvrchlickeho.jpg",
+      "inLanguage": "cs",
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-wilkes",
+      "name": "Plynoservis Wilkes",
+      "genre": "Firemní web",
+      "description": "Firemní web servisu, oprav a montáží plynových spotřebičů pro oblast Poděbrady, Nymburk, Kolín a Praha.",
+      "url": "https://plynoservis-wilkes.cz",
+      "image": "https://tadeas-ujvary.cz/assets/work-wilkes.jpg",
+      "inLanguage": "cs",
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-oblaca",
+      "name": "Oblaca",
+      "genre": "Firemní web s administrací",
+      "description": "Čtyřjazyčný web s vlastní administrací pro obchodní společnost Oblaca, která nakupuje a prodává zboží po celém světě.",
+      "url": "https://oblaca-navrh.mrakodrap.workers.dev",
+      "image": "https://tadeas-ujvary.cz/assets/work-oblaca.jpg",
+      "inLanguage": ["cs", "en", "de", "pl"],
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+
+    {
+      "@type": "ItemList",
+      "@id": "https://tadeas-ujvary.cz/#own-projects",
+      "name": "Vlastní projekty",
+      "description": "Produkty, které Tadeáš Ujváry staví pro sebe, ne na zakázku.",
+      "numberOfItems": 4,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@id": "https://tadeas-ujvary.cz/#work-barak" } },
+        { "@type": "ListItem", "position": 2, "item": { "@id": "https://tadeas-ujvary.cz/#work-ujvary-studio" } },
+        { "@type": "ListItem", "position": 3, "item": { "@id": "https://tadeas-ujvary.cz/#work-myleady" } },
+        { "@type": "ListItem", "position": 4, "item": { "@id": "https://tadeas-ujvary.cz/#work-copyczech" } }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-barak",
+      "name": "Barák followerů",
+      "genre": "3D webová hra",
+      "description": "Obří 3D mrakodrap, ve kterém má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k ohni a hraje s ostatními.",
+      "url": "https://barakfolloweu.app",
+      "image": "https://tadeas-ujvary.cz/assets/work-barak.jpg",
+      "inLanguage": "cs",
+      "sameAs": ["https://www.instagram.com/barak.followeru/"],
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-ujvary-studio",
+      "name": "Ujváry Studio",
+      "genre": "Web služby",
+      "description": "Produktová videa a fotky bez fotostudia. Z jedné fotky produktu vznikne reklamní spot nebo scéna, která by jinak znamenala pronájem ateliéru.",
+      "url": "https://ujvary-studio.mrakodrap.workers.dev",
+      "image": "https://tadeas-ujvary.cz/assets/work-aivideo.jpg",
+      "inLanguage": "cs",
+      "keywords": "AI video, produktové fotky",
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-myleady",
+      "name": "MyLeady",
+      "genre": "Webová aplikace (SaaS)",
+      "description": "Radar zakázek pro realitní makléře. Hlídá samoprodejce, ocení nemovitost vůči trhu a připraví oslovení.",
+      "url": "https://myleady.mrakodrap.workers.dev",
+      "image": "https://tadeas-ujvary.cz/assets/work-myleady.jpg",
+      "inLanguage": "cs",
+      "keywords": "Next.js, AI, Cloudflare, reality",
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://tadeas-ujvary.cz/#work-copyczech",
+      "name": "CopyCzech",
+      "genre": "Webová aplikace (SaaS)",
+      "description": "AI copywriter pro české e-shopy. Píše prodejní popisky produktů, SEO texty i hromadné XML feedy pro Heureku a Zboží.cz.",
+      "url": "https://copyczech.mrakodrap.workers.dev",
+      "image": "https://tadeas-ujvary.cz/assets/work-copyczech.jpg",
+      "inLanguage": "cs",
+      "keywords": "Next.js, AI, Cloudflare, e-shop, copywriting",
+      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
     },
     {
       "@type": "BreadcrumbList",
@@ -191,6 +335,7 @@
     a { color: inherit; text-decoration: none }
     img { display: block; max-width: 100%; height: auto }
     ul { list-style: none }
+    address { font-style: normal }
     h1, h2, h3 { font-weight: 500; text-wrap: balance }
     p { text-wrap: pretty }
     ::selection { background: var(--accent); color: var(--bg) }
@@ -330,8 +475,8 @@
     /* own products */
     .own li { border-top: 1px solid var(--line) }
     .own li:last-child { border-bottom: 1px solid var(--line) }
-    /* a row is either one link, or a .row with several links inside */
-    .own li > a, .own .row {
+    /* a row is either one link, or a .row with several links inside (both wrapped in <article>) */
+    .own article > a, .own .row {
       display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap);
       padding-block: 24px; align-items: start;
     }
@@ -342,8 +487,8 @@
     .own .txt p { color: var(--ink-2); margin-top: 8px; max-width: 46ch }
     .own .txt .meta { color: var(--muted); font-size: 15px; margin-top: 12px }
     .own .arrow { grid-column: 9; justify-self: end; color: var(--muted); width: 16px; height: 16px; margin-top: 8px }
-    .own li > a:hover .shot img { transform: scale(1.025) }
-    .own li > a:hover .arrow { color: var(--accent); transform: translate(2px, -2px) }
+    .own article > a:hover .shot img { transform: scale(1.025) }
+    .own article > a:hover .arrow { color: var(--accent); transform: translate(2px, -2px) }
 
     /* about */
     .facts {
@@ -394,7 +539,7 @@
       .hero-contact { grid-column: 9 / 13 }
       .sec-label { grid-column: 1 / -1 }
       .sec-body { grid-column: 1 / -1; margin-top: 40px }
-      .svc li, .stack, .own li > a, .own .row, .facts { grid-template-columns: repeat(12, minmax(0, 1fr)) }
+      .svc li, .stack, .own article > a, .own .row, .facts { grid-template-columns: repeat(12, minmax(0, 1fr)) }
       .svc h3, .stack span { grid-column: 1 / 6 }
       .svc p, .stack p { grid-column: 6 / 13 }
       .own .shot { grid-column: 1 / 5 }
@@ -441,10 +586,10 @@
     <section class="hero wrap grid" aria-label="Úvod">
       <h1>Navrhuju a&nbsp;programuju weby pro firmy.</h1>
       <p class="hero-lede">Jsem Tadeáš Ujváry z&nbsp;Karlových Varů. Web vám navrhnu, napíšu v&nbsp;kódu a&nbsp;spustím na vaší doméně. Bez šablon a&nbsp;bez WordPressu.</p>
-      <p class="hero-contact">
+      <address class="hero-contact">
         <a class="ul" href="mailto:ujvyk@icloud.com">ujvyk@icloud.com</a><br>
         <a class="ul" href="tel:+420723065427">+420 723 065 427</a>
-      </p>
+      </address>
     </section>
 
     <section class="sec sec-wide wrap grid" id="prace">
@@ -453,56 +598,66 @@
 
         <article class="proj w1 rv">
           <a href="https://www.kolotoce-janecek.cz" target="_blank" rel="noopener">
-            <div class="shot"><img src="assets/work-kolotoce.jpg" width="1280" height="800" alt="Úvodní stránka webu Kolotoče Janeček"></div>
-            <div class="cap">
-              <h3>Kolotoče Janeček</h3>
-              <p>Katalog pouťových atrakcí</p>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-            </div>
+            <figure>
+              <div class="shot"><img src="assets/work-kolotoce.jpg" width="1280" height="800" alt="Úvodní stránka webu Kolotoče Janeček: nadpis „Zábava, která roztáčí radost“, text o pouťových atrakcích po celém Česku a fotka autodromu s barevnými autíčky pod žlutou střechou"></div>
+              <figcaption class="cap">
+                <h3>Kolotoče Janeček</h3>
+                <p>Katalog pouťových atrakcí</p>
+                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+              </figcaption>
+            </figure>
           </a>
         </article>
 
         <article class="proj w2 rv">
           <a href="https://extremeline.cz" target="_blank" rel="noopener">
-            <div class="shot"><img src="assets/work-extremeline.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Extreme Line"></div>
-            <div class="cap">
-              <h3>Extreme Line</h3>
-              <p>Dvojjazyčný web pro výškové práce</p>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-            </div>
+            <figure>
+              <div class="shot"><img src="assets/work-extremeline.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Extreme Line v tmavém provedení: kruhové logo s lezcem na laně, nadpis „Bezpečné opravy fasád a údržba budov bez lešení“, oranžové tlačítko Nezávazná poptávka a přepínač jazyků CZ/EN"></div>
+              <figcaption class="cap">
+                <h3>Extreme Line</h3>
+                <p>Dvojjazyčný web pro výškové práce</p>
+                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+              </figcaption>
+            </figure>
           </a>
         </article>
 
         <article class="proj w3 rv">
           <a href="https://ms-vrchlickeho.mrakodrap.workers.dev" target="_blank" rel="noopener">
-            <div class="shot"><img src="assets/work-msvrchlickeho.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Mateřské školy Vrchlického v Sokolově"></div>
-            <div class="cap">
-              <h3>MŠ Vrchlického</h3>
-              <p>Web mateřské školy v&nbsp;Sokolově</p>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-            </div>
+            <figure>
+              <div class="shot"><img src="assets/work-msvrchlickeho.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Mateřské školy Sokolov, Vrchlického 80: nadpis „Pevné kořeny a silná křídla“, text o školce v Zámeckém parku a fotka oranžové budovy školky se vchodem"></div>
+              <figcaption class="cap">
+                <h3>MŠ Vrchlického</h3>
+                <p>Web mateřské školy v&nbsp;Sokolově</p>
+                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+              </figcaption>
+            </figure>
           </a>
         </article>
 
         <article class="proj w4 rv">
           <a href="https://plynoservis-wilkes.cz" target="_blank" rel="noopener">
-            <div class="shot"><img src="assets/work-wilkes.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Plynoservis Wilkes"></div>
-            <div class="cap">
-              <h3>Plynoservis Wilkes</h3>
-              <p>Firemní web servisu plynových kotlů</p>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-            </div>
+            <figure>
+              <div class="shot"><img src="assets/work-wilkes.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Plynoservis Wilkes: logo, velký nadpis „Servis, opravy a montáže plynových spotřebičů“, tlačítka Zavolat a Kontakt a pruh s telefonem, adresou a značkami kotlů"></div>
+              <figcaption class="cap">
+                <h3>Plynoservis Wilkes</h3>
+                <p>Firemní web servisu plynových kotlů</p>
+                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+              </figcaption>
+            </figure>
           </a>
         </article>
 
         <article class="proj w5 rv">
           <a href="https://oblaca-navrh.mrakodrap.workers.dev" target="_blank" rel="noopener">
-            <div class="shot"><img src="assets/work-oblaca.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Oblaca"></div>
-            <div class="cap">
-              <h3>Oblaca</h3>
-              <p>Čtyřjazyčný web s&nbsp;administrací pro obchodní firmu</p>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-            </div>
+            <figure>
+              <div class="shot"><img src="assets/work-oblaca.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Oblaca: světlá hlavička s vlajkami čtyř jazyků, nadpis „Obchodujeme se vším možným“ a tlačítka Aktuální nabídka a Aktuální poptávka"></div>
+              <figcaption class="cap">
+                <h3>Oblaca</h3>
+                <p>Čtyřjazyčný web s&nbsp;administrací pro obchodní firmu</p>
+                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+              </figcaption>
+            </figure>
           </a>
         </article>
 
@@ -538,19 +693,19 @@
       <div class="sec-body">
         <p class="intro rv">Tohle nejsou zakázky. Stavím je pro sebe, abych si techniku vyzkoušel v&nbsp;ostrém provozu, ne jen v&nbsp;tutoriálu.</p>
         <ul class="own">
-          <li class="rv">
+          <li class="rv"><article>
             <div class="row">
-              <a class="shot" href="https://barakfolloweu.app" target="_blank" rel="noopener" aria-label="Otevřít Barák followerů"><img src="assets/work-barak.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní obrazovka hry Barák followerů"></a>
+              <a class="shot" href="https://barakfolloweu.app" target="_blank" rel="noopener" aria-label="Otevřít Barák followerů"><img src="assets/work-barak.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní obrazovka hry Barák followerů v tmavém provedení: počet nájemníků, hledání bytu podle nicku a dlaždice Samolepky, Táborák, Barák GP a Shop"></a>
               <div class="txt">
                 <h3>Barák followerů</h3>
                 <p>Obří 3D mrakodrap, ve kterém má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k&nbsp;ohni a&nbsp;hraje s&nbsp;ostatními.</p>
                 <p class="meta"><a class="ul" href="https://barakfolloweu.app" target="_blank" rel="noopener">barakfolloweu.app</a> &nbsp;·&nbsp; <a class="ul" href="https://www.instagram.com/barak.followeru/" target="_blank" rel="noopener">Instagram @barak.followeru</a></p>
               </div>
             </div>
-          </li>
-          <li class="rv">
+          </article></li>
+          <li class="rv"><article>
             <a href="https://ujvary-studio.mrakodrap.workers.dev" target="_blank" rel="noopener">
-              <div class="shot"><img src="assets/work-aivideo.jpg" width="1600" height="1000" loading="lazy" alt="Náhled webu Ujváry Studio"></div>
+              <div class="shot"><img src="assets/work-aivideo.jpg" width="1600" height="1000" loading="lazy" alt="Ukázka z webu Ujváry Studio, před a po: vlevo obyčejná fotka hodinek z e-shopu na bílém pozadí, vpravo z ní vytvořený produktový vizuál hodinek na tmavém mokrém povrchu"></div>
               <div class="txt">
                 <h3>Ujváry Studio</h3>
                 <p>Produktová videa a&nbsp;fotky bez fotostudia. Z&nbsp;jedné fotky produktu vznikne reklamní spot nebo scéna, která by jinak znamenala pronájem ateliéru.</p>
@@ -558,10 +713,10 @@
               </div>
               <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
             </a>
-          </li>
-          <li class="rv">
+          </article></li>
+          <li class="rv"><article>
             <a href="https://myleady.mrakodrap.workers.dev" target="_blank" rel="noopener">
-              <div class="shot"><img src="assets/work-myleady.jpg" width="1600" height="1000" loading="lazy" alt="Náhled webu MyLeady"></div>
+              <div class="shot"><img src="assets/work-myleady.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu MyLeady: nadpis „Ušetřete hodiny denně při náboru zakázek“ a ukázková karta bytu od samoprodejce s cenou, náborovým skóre a připraveným AI oslovením"></div>
               <div class="txt">
                 <h3>MyLeady</h3>
                 <p>Radar zakázek pro realitní makléře. Hlídá samoprodejce, ocení nemovitost vůči trhu a&nbsp;připraví oslovení.</p>
@@ -569,10 +724,10 @@
               </div>
               <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
             </a>
-          </li>
-          <li class="rv">
+          </article></li>
+          <li class="rv"><article>
             <a href="https://copyczech.mrakodrap.workers.dev" target="_blank" rel="noopener">
-              <div class="shot"><img src="assets/work-copyczech.jpg" width="2560" height="1426" loading="lazy" alt="Náhled webu CopyCzech"></div>
+              <div class="shot"><img src="assets/work-copyczech.jpg" width="2560" height="1426" loading="lazy" alt="Úvodní stránka webu CopyCzech: nadpis „Popisky produktů, které prodávají“, popis AI copywriteru pro české e-shopy a tlačítko pro vyzkoušení zdarma"></div>
               <div class="txt">
                 <h3>CopyCzech</h3>
                 <p>AI copywriter pro české e-shopy. Píše prodejní popisky produktů, SEO texty i&nbsp;hromadné XML feedy pro Heureku a&nbsp;Zboží.cz.</p>
@@ -580,7 +735,7 @@
               </div>
               <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
             </a>
-          </li>
+          </article></li>
         </ul>
       </div>
     </section>
@@ -602,10 +757,10 @@
       <div class="sec-body">
         <p class="big rv">Pošlete pár vět o&nbsp;projektu. Ozvu se s&nbsp;návrhem řešení a&nbsp;cenovou nabídkou, nezávazně.</p>
         <a class="mail ul rv" href="mailto:ujvyk@icloud.com">ujvyk@icloud.com</a>
-        <p class="contact-alt rv">
+        <address class="contact-alt rv">
           <a class="ul" href="tel:+420723065427">+420 723 065 427</a>
           <a class="ul" href="https://github.com/TadeasUjvary" target="_blank" rel="me noopener">GitHub</a>
-        </p>
+        </address>
       </div>
     </section>
   </main>
@@ -616,7 +771,7 @@
         <span>© 2026 Tadeáš Ujváry</span>
         <span><a href="/obchodni-podminky">Obchodní podmínky</a><a href="#">Nahoru</a></span>
       </div>
-      <p class="legal">Tadeáš Ujváry, IČO 23468165, se sídlem Dubová 470/5, Bohatice, 360 04 Karlovy Vary. Fyzická osoba podnikající dle živnostenského zákona, zapsaná v&nbsp;živnostenském rejstříku. Neplátce DPH.</p>
+      <address class="legal">Tadeáš Ujváry, IČO 23468165, se sídlem Dubová 470/5, Bohatice, 360 04 Karlovy Vary. Fyzická osoba podnikající dle živnostenského zákona, zapsaná v&nbsp;živnostenském rejstříku. Neplátce DPH.</address>
     </div>
   </footer>
 

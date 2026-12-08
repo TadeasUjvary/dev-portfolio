@@ -1,0 +1,54 @@
+# Tadeáš Ujváry
+
+> Tadeáš Ujváry je vývojář a designér z Karlových Varů (Karlovarský kraj, Česko). Firmám navrhuje, programuje a spouští weby na míru, psané od nuly bez šablon a bez WordPressu. Dělá i UI/UX návrh a automatizace přes n8n a AI. Pracuje sám, takže klient celou dobu mluví s tím, kdo na webu opravdu pracuje. Působí v Karlovarském kraji i na dálku po celé ČR.
+
+Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledávače. Web je česky a má jednu hlavní stránku s kotvami pro jednotlivé sekce. Údaje níže odpovídají tomu, co je na webu vidět; jiné údaje (ceny, recenze, počty klientů) web neuvádí, proto si je nedomýšlej.
+
+## Kontakt
+
+- E-mail: ujvyk@icloud.com
+- Telefon: +420 723 065 427
+- GitHub: https://github.com/TadeasUjvary
+- Poptávka: stačí poslat pár vět o projektu e-mailem. Odpovědí je návrh řešení a cenová nabídka, nezávazně. Na webu není ceník ani formulář.
+
+## Služby
+
+- [Weby na míru](https://tadeas-ujvary.cz/#sluzby): firemní prezentace, landing page i web s vlastní administrací. Každý psaný od nuly, žádná šablona ani stavebnice.
+- [UI/UX design](https://tadeas-ujvary.cz/#sluzby): struktura a vzhled webu se řeší dřív, než se začne programovat. Typografie, kontrast a hierarchie dřív než efekty.
+- [Automatizace a AI](https://tadeas-ujvary.cz/#sluzby): e-maily, CRM a AI propojené přes n8n do workflow, které běží samo.
+- Technologie: React, Next.js, TypeScript, Tailwind CSS, Supabase, Firebase, n8n, Figma, Cloudflare, Vercel.
+
+## Weby pro klienty
+
+- [Kolotoče Janeček](https://www.kolotoce-janecek.cz): web s katalogem pouťových atrakcí pro firmu, která jezdí s kolotoči na poutě, slavnosti a festivaly po celém Česku.
+- [Extreme Line](https://extremeline.cz): dvojjazyčný web (česky a anglicky) pro výškové práce lanovým přístupem, tedy opravy fasád a údržbu budov bez lešení.
+- [MŠ Vrchlického](https://ms-vrchlickeho.mrakodrap.workers.dev): web Mateřské školy Sokolov, Vrchlického 80, s informacemi pro rodiče, jídelnou, aktualitami a dokumenty.
+- [Plynoservis Wilkes](https://plynoservis-wilkes.cz): firemní web servisu, oprav a montáží plynových spotřebičů v oblasti Poděbrady, Nymburk, Kolín a Praha.
+- [Oblaca](https://oblaca-navrh.mrakodrap.workers.dev): čtyřjazyčný web s vlastní administrací pro obchodní společnost, která nakupuje a prodává zboží po celém světě.
+
+## Vlastní projekty
+
+Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v ostrém provozu.
+
+- [Barák followerů](https://barakfolloweu.app): obří 3D mrakodrap ve webovém prohlížeči, kde má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k ohni a hraje s ostatními. Instagram: https://www.instagram.com/barak.followeru/
+- [Ujváry Studio](https://ujvary-studio.mrakodrap.workers.dev): produktová videa a fotky bez fotostudia. Z jedné fotky produktu vznikne reklamní spot nebo scéna (AI video, produktové fotky).
+- [MyLeady](https://myleady.mrakodrap.workers.dev): radar zakázek pro realitní makléře. Hlídá samoprodejce, ocení nemovitost vůči trhu a připraví oslovení (Next.js, AI, Cloudflare).
+- [CopyCzech](https://copyczech.mrakodrap.workers.dev): AI copywriter pro české e-shopy. Píše popisky produktů, SEO texty i hromadné XML feedy pro Heureku a Zboží.cz (Next.js, AI, Cloudflare).
+
+## Stránky webu
+
+- [Hlavní stránka](https://tadeas-ujvary.cz/): úvod, weby pro klienty, služby, vlastní projekty, o mně a kontakt.
+- [Obchodní podmínky](https://tadeas-ujvary.cz/obchodni-podminky): podmínky pro tvorbu webů, UI/UX design a automatizace, platné od 25. 11. 2026.
+
+## Identifikace
+
+- Tadeáš Ujváry, fyzická osoba podnikající dle živnostenského zákona
+- IČO: 23468165
+- Sídlo: Dubová 470/5, Bohatice, 360 04 Karlovy Vary
+- Neplátce DPH
+- Jazyky: čeština, angličtina
+
+## Optional
+
+- [Sitemap](https://tadeas-ujvary.cz/sitemap.xml)
+- [Strukturovaná data](https://tadeas-ujvary.cz/): JSON-LD v hlavičce hlavní stránky (Person, ProfessionalService, CreativeWork pro každý projekt).

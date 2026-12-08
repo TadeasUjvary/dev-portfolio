@@ -121,6 +121,34 @@
       .idbox .row { grid-template-columns: 1fr; gap: 2px }
     }
   </style>
+  <!-- Structured data: ties this page to the main site and its author (ids match index.html) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tadeas-ujvary.cz/obchodni-podminky#webpage",
+      "url": "https://tadeas-ujvary.cz/obchodni-podminky",
+      "name": "Obchodní podmínky | Tadeáš Ujváry",
+      "description": "Obchodní podmínky pro tvorbu webů, UI/UX design a automatizace. Tadeáš Ujváry, IČO 23468165.",
+      "inLanguage": "cs-CZ",
+      "isPartOf": { "@id": "https://tadeas-ujvary.cz/#website" },
+      "about": { "@id": "https://tadeas-ujvary.cz/#business" },
+      "author": { "@id": "https://tadeas-ujvary.cz/#person" },
+      "breadcrumb": { "@id": "https://tadeas-ujvary.cz/obchodni-podminky#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tadeas-ujvary.cz/obchodni-podminky#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Domů", "item": "https://tadeas-ujvary.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Obchodní podmínky", "item": "https://tadeas-ujvary.cz/obchodni-podminky" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
