@@ -318,7 +318,7 @@
         --card-shadow: 0 24px 48px -28px rgba(0, 0, 0, .7);
       }
       .logos img, .quotes figcaption img { filter: invert(1) }
-      .portrait { opacity: .62 }
+      .portrait { opacity: .5; filter: contrast(1.1) }
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box }
@@ -375,16 +375,13 @@
     /* hero */
     .hero { position: relative; overflow-x: clip; padding-block: clamp(64px, 10vw, 150px) clamp(48px, 5vw, 80px) }
     .hero > :not(.portrait) { position: relative; z-index: 1 }
-    /* B&W cut-out portrait behind the headline, fading into the paper */
+    /* B&W studio portrait, toned to the paper colour; the corners fade out into the page */
     .portrait {
       position: absolute; z-index: 0; pointer-events: none;
-      right: var(--pad); top: clamp(24px, 4vw, 64px);
-      height: min(78%, 680px); width: auto;
-      opacity: .9;
-      -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%), linear-gradient(to right, transparent, #000 30%, #000 80%, transparent);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to bottom, #000 45%, transparent 92%), linear-gradient(to right, transparent, #000 30%, #000 80%, transparent);
-      mask-composite: intersect;
+      right: var(--pad); top: clamp(8px, 2vw, 32px);
+      height: min(92%, 760px); width: auto;
+      -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 46%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(ellipse 58% 54% at 50% 46%, #000 40%, transparent 100%);
     }
     .hero h1 {
       grid-column: 1 / -1;
@@ -630,7 +627,7 @@
     }
 
     @media (max-width: 640px) {
-      .portrait { height: 300px; top: 72px; right: -24px; opacity: .28 }
+      .portrait { height: 380px; top: 48px; right: -40px; opacity: .3 }
       body { font-size: 16px }
       .top nav { gap: 16px }
       .top nav a:not(:last-child):not(:first-child) { display: none }
@@ -665,7 +662,7 @@
 
   <main id="obsah">
     <section class="hero wrap grid" aria-label="Úvod">
-      <img class="portrait" src="assets/portrait.webp" width="1356" height="1400" alt="Tadeáš Ujváry z profilu, černobílý portrét" fetchpriority="high">
+      <img class="portrait" src="assets/portrait.webp?v=2" width="1200" height="1500" alt="Tadeáš Ujváry z profilu, černobílý portrét" fetchpriority="high">
       <h1>Navrhuju a&nbsp;programuju weby pro firmy.</h1>
       <p class="hero-lede">Jsem Tadeáš Ujváry z&nbsp;Karlových Varů. Web vám navrhnu, napíšu v&nbsp;kódu a&nbsp;spustím na vaší doméně. Bez šablon a&nbsp;bez WordPressu.</p>
       <address class="hero-contact">
