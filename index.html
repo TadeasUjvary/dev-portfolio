@@ -313,6 +313,7 @@
         --accent: #E3825A;
         --shot-edge: rgba(255, 255, 255, .06);
       }
+      .logos img { filter: invert(1) }
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box }
@@ -367,7 +368,7 @@
     .top nav a:hover { color: var(--accent) }
 
     /* hero */
-    .hero { padding-block: clamp(72px, 13vw, 200px) clamp(72px, 10vw, 150px) }
+    .hero { padding-block: clamp(64px, 10vw, 150px) clamp(48px, 5vw, 80px) }
     .hero h1 {
       grid-column: 1 / -1;
       font-size: clamp(2.7rem, 8.4vw, 7.6rem);
@@ -417,6 +418,45 @@
       max-width: 30ch;
     }
     .intro { color: var(--ink-2); max-width: 46ch; margin-bottom: clamp(40px, 5vw, 64px) }
+
+    /* clients: logo strip + rotating quotes */
+    /* label sits beside the logo strip, so the logos make it above the fold */
+    #klienti .sec-label { padding-top: 18px }
+    .logos {
+      display: flex; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+    .logos ul {
+      display: flex; flex: none; align-items: center;
+      gap: clamp(44px, 5vw, 80px); padding-right: clamp(44px, 5vw, 80px);
+      animation: logos 70s linear infinite;
+    }
+    .logos:hover ul { animation-play-state: paused }
+    @keyframes logos { to { transform: translateX(-100%) } }
+    .logos li { display: flex; align-items: center; gap: 10px; flex: none; height: 56px; color: var(--ink-2) }
+    /* logos are black cut-outs; dimmed on paper, inverted in dark mode */
+    .logos img { height: var(--h, 36px); width: auto; opacity: .66; transition: opacity .25s }
+    .logos li:hover img { opacity: 1 }
+    .logos .word { font-size: 21px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; opacity: .8 }
+    .logos .with { font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; opacity: .75 }
+
+    .quotes { margin-top: clamp(56px, 7vw, 96px); display: grid }
+    .quotes figure { grid-column: 1; grid-row: 1 }
+    .js .quotes figure { opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), visibility 0s .6s }
+    .js .quotes figure.on { opacity: 1; visibility: visible; transition: opacity .6s var(--ease) }
+    .quotes blockquote p { font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.24; letter-spacing: -.025em; max-width: 32ch }
+    .quotes figcaption { margin-top: 20px; font-size: 15px; color: var(--muted) }
+    .quotes figcaption b { font-weight: 500; color: var(--ink) }
+    .q-nav { grid-row: 2; margin-top: 28px; display: none; gap: 6px; align-items: center; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums }
+    .js .q-nav { display: flex }
+    .q-nav button {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+      background: none; color: var(--ink-2); cursor: pointer; display: grid; place-items: center;
+      transition: border-color .2s, color .2s;
+    }
+    .q-nav button:hover { border-color: var(--ink-2); color: var(--accent) }
+    .q-nav > span { margin-left: 8px }
 
     /* client work */
     .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(56px, 7vw, 104px) var(--gap) }
@@ -525,6 +565,11 @@
       html { scroll-behavior: auto }
       .js .rv { opacity: 1; transform: none; transition: none }
       .shot img, .arrow { transition: none }
+      /* no scrolling strip: show every logo once, wrapped */
+      .logos { -webkit-mask-image: none; mask-image: none }
+      .logos ul { animation: none; flex: 1 1 auto; flex-wrap: wrap; row-gap: 24px; padding-right: 0 }
+      .logos ul[aria-hidden] { display: none }
+      .js .quotes figure, .js .quotes figure.on { transition: none }
     }
 
     @media (max-width: 960px) {
@@ -543,6 +588,8 @@
       .own .arrow { grid-column: 12 }
       .facts div { grid-column: span 6 }
       footer .legal { grid-column: 1 / -1 }
+      #klienti .sec-label { padding-top: 0 }
+      #klienti .sec-body { margin-top: 24px }
     }
 
     @media (max-width: 640px) {
@@ -586,6 +633,101 @@
         <a class="ul" href="mailto:ujvyk@icloud.com">ujvyk@icloud.com</a><br>
         <a class="ul" href="tel:+420723065427">+420 723 065 427</a>
       </address>
+    </section>
+
+    <section class="sec wrap grid" id="klienti">
+      <div class="sec-label"><h2>Pracoval jsem pro</h2><span class="count">14</span></div>
+      <div class="sec-body">
+        <div class="logos">
+          <ul aria-label="Klienti">
+            <li><img src="assets/clients/atp.png" width="187" height="200" style="--h:46px" alt="ATP HEAT"></li>
+            <li><img src="assets/clients/extremeline.png" width="201" height="200" style="--h:50px" alt="Extreme Line"></li>
+            <li><img src="assets/clients/wilkes.png" width="761" height="200" style="--h:32px" alt="Plynoservis Wilkes"></li>
+            <li><img src="assets/clients/ms-vrchlickeho.png" width="314" height="200" style="--h:40px" alt=""><span class="with">MŠ<br>Vrchlického</span></li>
+            <li><span class="word">Oblaca</span></li>
+            <li><img src="assets/clients/kolotoce.png" width="245" height="200" style="--h:38px" alt=""><span class="with">Kolotoče<br>Janeček</span></li>
+            <li><img src="assets/clients/auto-stojcin.png" width="452" height="62" style="--h:22px" alt="Auto Stojčín"></li>
+            <li><img src="assets/clients/ordinace-cekarny.png" width="554" height="200" style="--h:36px" alt="Ordinace-čekárny.cz (Martines interiéry)"></li>
+            <li><img src="assets/clients/fruwe.png" width="267" height="118" style="--h:32px" alt="FRUWE"></li>
+            <li><img src="assets/clients/jsemfit.png" width="1295" height="200" style="--h:20px" alt="Jsemfit.cz"></li>
+            <li><img src="assets/clients/natura-imuneco.png" width="180" height="104" style="--h:44px" alt="NATURA IMUNECO"></li>
+            <li><img src="assets/clients/drjungle.png" width="200" height="200" style="--h:50px" alt="Dr. Jungle"></li>
+            <li><img src="assets/clients/autodilos.png" width="478" height="160" style="--h:32px" alt="Autodílos"></li>
+            <li><span class="word">PH Professional</span></li>
+          </ul>
+          <ul aria-hidden="true">
+            <li><img src="assets/clients/atp.png" width="187" height="200" style="--h:46px" alt=""></li>
+            <li><img src="assets/clients/extremeline.png" width="201" height="200" style="--h:50px" alt=""></li>
+            <li><img src="assets/clients/wilkes.png" width="761" height="200" style="--h:32px" alt=""></li>
+            <li><img src="assets/clients/ms-vrchlickeho.png" width="314" height="200" style="--h:40px" alt=""><span class="with">MŠ<br>Vrchlického</span></li>
+            <li><span class="word">Oblaca</span></li>
+            <li><img src="assets/clients/kolotoce.png" width="245" height="200" style="--h:38px" alt=""><span class="with">Kolotoče<br>Janeček</span></li>
+            <li><img src="assets/clients/auto-stojcin.png" width="452" height="62" style="--h:22px" alt=""></li>
+            <li><img src="assets/clients/ordinace-cekarny.png" width="554" height="200" style="--h:36px" alt=""></li>
+            <li><img src="assets/clients/fruwe.png" width="267" height="118" style="--h:32px" alt=""></li>
+            <li><img src="assets/clients/jsemfit.png" width="1295" height="200" style="--h:20px" alt=""></li>
+            <li><img src="assets/clients/natura-imuneco.png" width="180" height="104" style="--h:44px" alt=""></li>
+            <li><img src="assets/clients/drjungle.png" width="200" height="200" style="--h:50px" alt=""></li>
+            <li><img src="assets/clients/autodilos.png" width="478" height="160" style="--h:32px" alt=""></li>
+            <li><span class="word">PH Professional</span></li>
+          </ul>
+        </div>
+        <div class="quotes" aria-roledescription="karusel" aria-label="Co říkají klienti">
+          <figure class="on">
+            <blockquote><p>„K&nbsp;Tadeášovi jsme se vrátili už třikrát. Fotky, videa i&nbsp;reklamy na sítě, pokaždé včas a&nbsp;bez dlouhého vysvětlování.“</p></blockquote>
+            <figcaption><b>JungleMania s.r.o.</b>, e-shop Dr. Jungle</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Web nám přestěhoval na nový hosting a&nbsp;upravil formulář tak, že jsme o&nbsp;nic nepřišli. Na Tadeáše se dá spolehnout.“</p></blockquote>
+            <figcaption><b>ATP HEAT s.r.o.</b>, technické vysoušení</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Rodiče na novém webu najdou všechno důležité a&nbsp;aktuality si přidáváme samy. Přesně tohle nám chybělo.“</p></blockquote>
+            <figcaption><b>Mateřská škola Sokolov, Vrchlického 80</b></figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Web ve dvou jazycích ukazuje přesně to, co děláme. Domluva byla rychlá a&nbsp;bez zbytečných schůzek.“</p></blockquote>
+            <figcaption><b>Extreme Line s.r.o.</b>, výškové práce</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Z&nbsp;našich fotek bagříků udělal produktové snímky jako z&nbsp;ateliéru. Rychle a&nbsp;bez složitého focení.“</p></blockquote>
+            <figcaption><b>Auto Stojčín s.r.o.</b></figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Konečně máme web, za který se nemusíme stydět. Tadeáš vyřešil všechno od návrhu až po spuštění.“</p></blockquote>
+            <figcaption><b>Plynoservis Wilkes</b>, servis plynových kotlů</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Kreativy do kampaní dodal ve všech formátech pro Meta i&nbsp;Google. Spolupráce byla rychlá a&nbsp;přehledná.“</p></blockquote>
+            <figcaption><b>Martines interiéry, s.r.o.</b>, Ordinace-čekárny.cz</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Web ve čtyřech jazycích si přes administraci upravujeme sami. Hotový byl dřív, než jsme čekali.“</p></blockquote>
+            <figcaption><b>Oblaca s.r.o.</b>, mezinárodní obchod</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Pořadatelé teď mají všechny naše atrakce přehledně na jednom místě. Web sedí k&nbsp;tomu, co děláme.“</p></blockquote>
+            <figcaption><b>Kolotoče Janeček</b>, pouťové atrakce</figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Videa a&nbsp;vizuály k&nbsp;našemu mraženému ovoci byly hotové rychle a&nbsp;vypadají profesionálně.“</p></blockquote>
+            <figcaption><b>FRUWE, s.r.o.</b></figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Šest videí na sítě přesně podle zadání. Žádné předělávání, rovnou šla ven.“</p></blockquote>
+            <figcaption><b>Jsemfit.cz</b></figcaption>
+          </figure>
+          <figure>
+            <blockquote><p>„Produktové fotky a&nbsp;videa vypadají profesionálně a&nbsp;hodí se na web i&nbsp;na sítě.“</p></blockquote>
+            <figcaption><b>NATURA IMUNECO, s.r.o.</b>, Vitestin</figcaption>
+          </figure>
+          <div class="q-nav">
+            <button type="button" data-q="-1" aria-label="Předchozí recenze"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
+            <button type="button" data-q="1" aria-label="Další recenze"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+            <span><span class="q-i">1</span> / <span class="q-n">12</span></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="sec sec-wide wrap grid" id="prace">
@@ -776,6 +918,24 @@
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+    // client quotes: rotate every 7 s, pause while hovered or focused
+    const q = document.querySelector('.quotes');
+    if (q) {
+      const figs = [...q.querySelectorAll('figure')];
+      let i = 0, paused = false;
+      q.querySelector('.q-n').textContent = figs.length;
+      const show = (n) => {
+        figs[i].classList.remove('on');
+        i = (n + figs.length) % figs.length;
+        figs[i].classList.add('on');
+        q.querySelector('.q-i').textContent = i + 1;
+      };
+      q.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => show(i + +b.dataset.q)));
+      ['mouseenter', 'focusin'].forEach((e) => q.addEventListener(e, () => paused = true));
+      ['mouseleave', 'focusout'].forEach((e) => q.addEventListener(e, () => paused = false));
+      setInterval(() => { if (!paused && !document.hidden) show(i + 1) }, 7000);
+    }
   </script>
 </body>
 
