@@ -375,14 +375,16 @@
     main { overflow-x: clip }
     .hero { position: relative; padding-block: clamp(64px, 10vw, 150px) clamp(48px, 5vw, 80px) }
     .hero > :not(picture) { position: relative; z-index: 1 }
-    /* B&W studio portrait, toned to the paper colour; the corners fade out into the page */
+    /* B&W studio portrait cut out of its backdrop (light and dark variants);
+       only the hoodie fades out, at the bottom and the sides */
     .portrait {
       position: absolute; z-index: 0; pointer-events: none;
-      /* pushed past the right edge so the back of the head runs off the page */
-      right: calc((100% - 100vw) / 2); top: clamp(8px, 2vw, 32px); transform: translateX(30%);
+      right: var(--pad); top: clamp(8px, 2vw, 32px);
       height: min(92%, 760px); width: auto;
-      -webkit-mask-image: radial-gradient(ellipse 54% 54% at 40% 46%, #000 30%, transparent 100%);
-      mask-image: radial-gradient(ellipse 54% 54% at 40% 46%, #000 30%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 92%), linear-gradient(to right, transparent, #000 22%, #000 88%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, #000 55%, transparent 92%), linear-gradient(to right, transparent, #000 22%, #000 88%, transparent);
+      mask-composite: intersect;
     }
     .hero h1 {
       grid-column: 1 / -1;
@@ -628,7 +630,8 @@
     }
 
     @media (max-width: 640px) {
-      .portrait { height: 380px; top: 48px; opacity: .3 }
+      /* phone: only the face side, the back of the head runs off the screen */
+      .portrait { height: 380px; top: 48px; opacity: .3; right: calc((100% - 100vw) / 2); transform: translateX(30%) }
       body { font-size: 16px }
       .top nav { gap: 16px }
       .top nav a:not(:last-child):not(:first-child) { display: none }
@@ -664,8 +667,8 @@
   <main id="obsah">
     <section class="hero wrap grid" aria-label="Úvod">
       <picture>
-        <source srcset="assets/portrait-dark.webp?v=3" media="(prefers-color-scheme: dark)" width="1200" height="1500">
-        <img class="portrait" src="assets/portrait.webp?v=2" width="1200" height="1500" alt="Tadeáš Ujváry z profilu, černobílý portrét" fetchpriority="high">
+        <source srcset="assets/portrait-dark.webp?v=4" media="(prefers-color-scheme: dark)" width="1464" height="1500">
+        <img class="portrait" src="assets/portrait.webp?v=3" width="1464" height="1500" alt="Tadeáš Ujváry z profilu, černobílý portrét" fetchpriority="high">
       </picture>
       <h1>Navrhuju a&nbsp;programuju weby pro firmy.</h1>
       <p class="hero-lede">Jsem Tadeáš Ujváry z&nbsp;Karlových Varů. Web vám navrhnu, napíšu v&nbsp;kódu a&nbsp;spustím na vaší doméně. Bez šablon a&nbsp;bez WordPressu.</p>
