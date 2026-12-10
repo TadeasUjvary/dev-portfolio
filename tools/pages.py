@@ -44,8 +44,6 @@ REVIEWS = {
                 "Auto Stojčín s.r.o.", "", "auto-stojcin.png"),
     "wilkes": ("Konečně máme web, za který se nemusíme stydět. Tadeáš vyřešil všechno od návrhu až po spuštění.",
                "Plynoservis Wilkes", "servis plynových kotlů", "wilkes.png"),
-    "martines": ("Kreativy do kampaní dodal ve všech formátech pro Meta i Google. Spolupráce byla rychlá a přehledná.",
-                 "Martines interiéry, s.r.o.", "Ordinace-čekárny.cz", "ordinace-cekarny.png"),
     "oblaca": ("Web ve čtyřech jazycích si přes administraci upravujeme sami. Hotový byl dřív, než jsme čekali.",
                "Oblaca s.r.o.", "mezinárodní obchod", None),
     "kolotoce": ("Pořadatelé teď mají všechny naše atrakce přehledně na jednom místě. Web sedí k tomu, co děláme.",
@@ -425,7 +423,7 @@ def build_services():
     ]
     desc = "Produktové fotky a videa pro e-shopy a sociální sítě bez fotostudia. Z jedné fotky produktu reklamní vizuál nebo video. Klienti z celé ČR."
     body = (block("Co dodávám", "<ul><li>Produktové fotky na web a do e-shopu.</li><li>Krátká videa na sociální sítě.</li><li>Kreativy do kampaní pro Meta i Google ve všech formátech.</li></ul><p>Z jedné obyčejné fotky produktu vznikne scéna, která by jinak znamenala pronájem ateliéru, fotografa a stylistu. Ukázky jsou na webu <a href=\"https://ujvary-studio.mrakodrap.workers.dev\" target=\"_blank\" rel=\"noopener\">Ujváry Studio</a>.</p>")
-            + block("Co říkají klienti", review("drjungle") + review("stojcin") + review("fruwe") + review("jsemfit") + review("martines") + review("natura"), "")
+            + block("Co říkají klienti", review("drjungle") + review("stojcin") + review("fruwe") + review("jsemfit") + review("natura"), "")
             + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Produktové fotky a videa", desc, "Produktová fotografie a video"), faq_schema(faq, SITE + path)]
