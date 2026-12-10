@@ -1,0 +1,162 @@
+/* Shared styles for the subpages (services, references, blog). Same tokens as index.html. */
+:root {
+  --bg: #F4F3EE;
+  --bg-2: #E9E7E0;
+  --ink: #161614;
+  --ink-2: #4A4945;
+  --muted: #7E7C75;
+  --line: #D9D6CD;
+  --accent: #A8461F;
+  --card: #FBFAF7;
+  --shot-edge: rgba(22, 22, 20, .07);
+  --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --max: 1360px;
+  --pad: clamp(20px, 4vw, 56px);
+  --gap: clamp(16px, 2vw, 28px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121210;
+    --bg-2: #1C1C19;
+    --ink: #ECEBE6;
+    --ink-2: #B2B0A9;
+    --muted: #807E77;
+    --line: #2D2C29;
+    --accent: #E3825A;
+    --card: #1B1B18;
+    --shot-edge: rgba(255, 255, 255, .06);
+  }
+  .quote img { filter: invert(1) }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans);
+  font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none }
+img { display: block; max-width: 100%; height: auto }
+h1, h2, h3 { font-weight: 500; text-wrap: balance }
+p { text-wrap: pretty }
+::selection { background: var(--accent); color: var(--bg) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px }
+
+.skip { position: absolute; left: var(--pad); top: -60px; z-index: 10; background: var(--ink); color: var(--bg); padding: 10px 14px; font-size: 15px }
+.skip:focus { top: 12px }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad) }
+.line { background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2 * var(--pad)) 1px }
+
+.ul, .prose a {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  text-decoration-color: var(--line); transition: text-decoration-color .2s, color .2s;
+}
+.ul:hover, .prose a:hover { text-decoration-color: currentColor; color: var(--accent) }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 22px; font-size: 15px }
+.top .name { font-weight: 600; letter-spacing: -.01em; white-space: nowrap }
+.top nav { display: flex; gap: 24px }
+.top nav a { color: var(--ink-2); transition: color .2s }
+.top nav a:hover, .top nav a[aria-current] { color: var(--accent) }
+
+/* page head */
+.crumbs { font-size: 14px; color: var(--muted); padding-top: clamp(40px, 6vw, 88px) }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px }
+.crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--line) }
+.crumbs a:hover { color: var(--accent) }
+.head { padding-block: 20px clamp(48px, 7vw, 96px) }
+.head h1 { font-size: clamp(2.4rem, 6vw, 5.2rem); line-height: 1; letter-spacing: -.045em; max-width: 16ch }
+.head .lede { margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--ink-2); max-width: 46ch }
+.head .meta { margin-top: 18px; font-size: 15px; color: var(--muted) }
+
+/* content blocks: label left, text right */
+.blk { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap); padding-block: 22px 64px }
+.blk > h2 { font-size: 17px; line-height: 1.45; padding-right: 24px }
+.blk > .body { max-width: 64ch }
+.prose p, .prose ul, .prose ol { color: var(--ink-2); margin-bottom: 16px }
+.prose ul, .prose ol { padding-left: 20px }
+.prose li { margin-bottom: 8px }
+.prose li::marker { color: var(--muted) }
+.prose h3 { font-size: 1.15rem; letter-spacing: -.01em; margin: 28px 0 8px; color: var(--ink) }
+.prose h3:first-child { margin-top: 0 }
+.prose strong { font-weight: 500; color: var(--ink) }
+
+/* facts table (references) */
+.facts { font-size: 15px }
+.facts div { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line) }
+.facts div:last-child { border-bottom: 1px solid var(--line) }
+.facts dt { color: var(--muted) }
+
+/* screenshot */
+.shot { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-2); border-radius: 3px }
+.shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--shot-edge); pointer-events: none }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .9s var(--ease) }
+.hero-shot { margin-bottom: clamp(48px, 6vw, 88px) }
+
+/* review */
+.quote { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 3vw, 40px); margin-bottom: 16px }
+.quote blockquote p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.32; letter-spacing: -.015em; color: var(--ink); margin: 0 }
+.quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 15px; color: var(--muted) }
+.quote figcaption img { height: 24px; width: auto; max-width: 110px; object-fit: contain; opacity: .7 }
+.quote figcaption b { font-weight: 500; color: var(--ink) }
+
+/* cards (references, articles) */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(32px, 4vw, 56px) var(--gap) }
+.card { display: block }
+.card h3 { font-size: 17px; margin-top: 14px }
+.card p { font-size: 15px; color: var(--muted); margin-top: 2px }
+.card:hover .shot img { transform: scale(1.02) }
+.card:hover h3 { color: var(--accent) }
+.list li { border-top: 1px solid var(--line) }
+.list li:last-child { border-bottom: 1px solid var(--line) }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding-block: 20px }
+.list h3 { font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: -.02em; line-height: 1.25 }
+.list p { grid-column: 1; color: var(--ink-2); font-size: 15px; max-width: 60ch }
+.list .arrow { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; color: var(--muted); margin-top: 6px; transition: transform .35s var(--ease) }
+.list a:hover h3, .list a:hover .arrow { color: var(--accent) }
+.list a:hover .arrow { transform: translate(2px, -2px) }
+ul.list { list-style: none }
+
+/* FAQ */
+.faq details { border-top: 1px solid var(--line); padding-block: 14px }
+.faq details:last-child { border-bottom: 1px solid var(--line) }
+.faq summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 16px }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: "+"; color: var(--muted); font-weight: 400 }
+.faq details[open] summary::after { content: "\2013" }
+.faq details p { margin: 10px 0 0; color: var(--ink-2) }
+
+/* call to action */
+.cta { padding-block: 22px clamp(80px, 10vw, 140px) }
+.cta .big { font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.24; letter-spacing: -.025em; max-width: 30ch }
+.cta .mail { display: inline-block; margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.7rem, 4.6vw, 3.8rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 500; text-decoration-thickness: 2px; overflow-wrap: anywhere }
+.cta .alt { margin-top: 20px; font-size: 15px; color: var(--ink-2) }
+
+/* footer */
+footer { font-size: 14px; color: var(--muted) }
+footer .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); padding-block: 28px }
+footer h2 { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 8px }
+footer ul { list-style: none }
+footer li { margin-bottom: 4px }
+footer a { color: var(--ink-2); transition: color .2s }
+footer a:hover { color: var(--accent) }
+footer .legal { padding-block: 16px 40px; font-size: 13.5px; line-height: 1.55 }
+
+@media (max-width: 860px) {
+  .blk { grid-template-columns: 1fr; padding-bottom: 44px }
+  .blk > h2 { margin-bottom: 14px }
+  footer .cols { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px }
+  .top nav { gap: 16px }
+  .top nav a.opt { display: none }
+  .facts div { grid-template-columns: 1fr; gap: 2px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot img, .list .arrow { transition: none }
+}

@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Primary SEO -->
-  <title>Tvorba webů na míru Karlovy Vary | Tadeáš Ujváry</title>
+  <title>Tvorba webů na míru pro firmy z celé ČR | Tadeáš Ujváry</title>
   <meta name="description"
-    content="Weby na míru psané od nuly, UI/UX návrh a automatizace přes n8n a AI. Pro firmy v Karlovarském kraji i celé ČR. Návrh, kód i nasazení v jedněch rukou.">
+    content="Weby na míru psané od nuly, bez šablon a bez WordPressu. Redesign webů, weby pro řemeslníky a automatizace přes n8n a AI. Pro firmy z celé ČR, návrh, kód i spuštění v jedněch rukou.">
   <meta name="keywords"
-    content="tvorba webů, tvorba webových stránek, weby na míru, webdesign, redesign webu, web pro firmu, Karlovy Vary, Sokolov, Cheb, Karlovarský kraj, web developer, frontend, UI UX design, automatizace, AI, n8n, Next.js, React, TypeScript, Tailwind, portfolio, Tadeáš Ujváry">
+    content="tvorba webů, tvorba webových stránek, weby na míru, webdesign, redesign webu, web pro firmu, web pro řemeslníky, web bez WordPressu, produktové fotky, Karlovy Vary, Sokolov, Cheb, Karlovarský kraj, web developer, frontend, UI UX design, automatizace, AI, n8n, Next.js, React, TypeScript, Tailwind, portfolio, Tadeáš Ujváry">
   <meta name="author" content="Tadeáš Ujváry">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://tadeas-ujvary.cz/">
@@ -107,16 +107,19 @@
         "addressCountry": "CZ"
       },
       "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Karlovarský kraj" },
-        { "@type": "Country", "name": "Česko" }
+        { "@type": "Country", "name": "Česko" },
+        { "@type": "AdministrativeArea", "name": "Karlovarský kraj" }
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Služby",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Weby na míru", "description": "Firemní prezentace, landing page i web s vlastní administrací, psané od nuly bez šablon." } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/tvorba-webu#service", "@type": "Service", "name": "Tvorba webů na míru", "url": "https://tadeas-ujvary.cz/tvorba-webu", "description": "Firemní prezentace, landing page i web s vlastní administrací, psané od nuly bez šablon." } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/web-pro-remeslniky#service", "@type": "Service", "name": "Web pro řemeslníky a servisní firmy", "url": "https://tadeas-ujvary.cz/web-pro-remeslniky", "description": "Weby pro servisy a řemeslné firmy, které mají přinášet telefonáty." } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/redesign-webu#service", "@type": "Service", "name": "Redesign webu", "url": "https://tadeas-ujvary.cz/redesign-webu", "description": "Nový web místo starého WordPressu nebo stavebnice, bez ztráty obsahu a pozic ve vyhledávání." } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UI/UX design", "description": "Návrh struktury a vzhledu webu před programováním." } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automatizace a AI", "description": "Propojení e-mailů, CRM a AI přes n8n do automatických workflow." } }
+          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/automatizace#service", "@type": "Service", "name": "Automatizace a AI", "url": "https://tadeas-ujvary.cz/automatizace", "description": "Propojení e-mailů, CRM a AI přes n8n do automatických workflow." } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/produktove-fotky-a-videa#service", "@type": "Service", "name": "Produktové fotky a videa", "url": "https://tadeas-ujvary.cz/produktove-fotky-a-videa", "description": "Produktové vizuály a videa pro e-shopy a sítě bez fotostudia." } }
         ]
       }
     },
@@ -184,7 +187,7 @@
       "name": "MŠ Vrchlického",
       "genre": "Web mateřské školy",
       "description": "Web Mateřské školy Sokolov, Vrchlického 80. Informace o školce, vzdělávání, jídelně, aktuality, akce a dokumenty pro rodiče.",
-      "url": "https://ms-vrchlickeho.mrakodrap.workers.dev",
+      "url": "https://msvrchlickeho80.cz",
       "image": "https://tadeas-ujvary.cz/assets/work-msvrchlickeho.jpg",
       "inLanguage": "cs",
       "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
@@ -435,6 +438,7 @@
       max-width: 30ch;
     }
     .intro { color: var(--ink-2); max-width: 46ch; margin-bottom: clamp(40px, 5vw, 64px) }
+    .more { grid-column: 1 / -1; font-size: 15px; color: var(--ink-2) }
 
     /* clients: logo strip + rotating quotes */
     /* label sits beside the logo strip, so the logos make it above the fold */
@@ -589,7 +593,7 @@
     footer { font-size: 13.5px; color: var(--muted) }
     footer .wrap { padding-block: 22px 40px }
     footer .row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px }
-    footer .row span:last-child { display: flex; gap: 20px }
+    footer .row span:last-child { display: flex; flex-wrap: wrap; gap: 8px 20px }
     footer a { color: var(--ink-2); transition: color .2s }
     footer a:hover { color: var(--accent) }
     footer .legal { grid-column: 1 / 9; margin-top: 14px; line-height: 1.55 }
@@ -655,7 +659,7 @@
 
   <header class="top wrap grid">
     <a class="name" href="/">Tadeáš Ujváry</a>
-    <p class="role">Weby, UI/UX a automatizace, Karlovy Vary</p>
+    <p class="role">Weby, UI/UX a automatizace pro celou ČR</p>
     <nav aria-label="Hlavní navigace">
       <a href="#prace">Práce</a>
       <a href="#sluzby">Služby</a>
@@ -671,7 +675,7 @@
         <img class="portrait" src="assets/portrait.webp?v=3" width="1464" height="1500" alt="Tadeáš Ujváry z profilu, černobílý portrét" fetchpriority="high">
       </picture>
       <h1>Navrhuju a&nbsp;programuju weby pro firmy.</h1>
-      <p class="hero-lede">Jsem Tadeáš Ujváry z&nbsp;Karlových Varů. Web vám navrhnu, napíšu v&nbsp;kódu a&nbsp;spustím na vaší doméně. Bez šablon a&nbsp;bez WordPressu.</p>
+      <p class="hero-lede">Jsem Tadeáš Ujváry z&nbsp;Karlových Varů a&nbsp;dělám weby pro firmy z&nbsp;celé republiky. Web vám navrhnu, napíšu v&nbsp;kódu a&nbsp;spustím na vaší doméně. Bez šablon a&nbsp;bez WordPressu.</p>
       <address class="hero-contact">
         <a class="ul" href="mailto:ujvyk@icloud.com">ujvyk@icloud.com</a><br>
         <a class="ul" href="tel:+420723065427">+420 723 065 427</a>
@@ -816,7 +820,7 @@
         </article>
 
         <article class="proj w3 rv">
-          <a href="https://ms-vrchlickeho.mrakodrap.workers.dev" target="_blank" rel="noopener">
+          <a href="https://msvrchlickeho80.cz" target="_blank" rel="noopener">
             <figure>
               <div class="shot"><img src="assets/work-msvrchlickeho.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Mateřské školy Sokolov, Vrchlického 80: nadpis „Pevné kořeny a silná křídla“, text o školce v Zámeckém parku a fotka oranžové budovy školky se vchodem"></div>
               <figcaption class="cap">
@@ -854,6 +858,7 @@
           </a>
         </article>
 
+        <p class="more rv"><a class="ul" href="/reference/">Zadání a&nbsp;řešení u&nbsp;každého webu</a></p>
       </div>
     </section>
 
@@ -862,16 +867,28 @@
       <div class="sec-body">
         <ul class="svc">
           <li class="rv">
-            <h3>Weby na míru</h3>
+            <h3><a class="ul" href="/tvorba-webu">Weby na míru</a></h3>
             <p>Firemní prezentace, landing page i&nbsp;web s&nbsp;vlastní administrací. Každý píšu od nuly, žádná šablona ani stavebnice.</p>
+          </li>
+          <li class="rv">
+            <h3><a class="ul" href="/web-pro-remeslniky">Weby pro řemeslníky</a></h3>
+            <p>Telefon hned nahoře, jasný obor a&nbsp;oblast, reálné fotky práce. Web, který přináší telefonáty.</p>
+          </li>
+          <li class="rv">
+            <h3><a class="ul" href="/redesign-webu">Redesign webu</a></h3>
+            <p>Nový web místo starého WordPressu nebo stavebnice. Obsah převezmu a&nbsp;o&nbsp;pozice ve vyhledávání nepřijdete.</p>
           </li>
           <li class="rv">
             <h3>UI/UX design</h3>
             <p>Struktura a&nbsp;vzhled se řeší dřív, než se začne programovat. Typografie, kontrast a&nbsp;hierarchie dřív než efekty.</p>
           </li>
           <li class="rv">
-            <h3>Automatizace a&nbsp;AI</h3>
+            <h3><a class="ul" href="/automatizace">Automatizace a&nbsp;AI</a></h3>
             <p>E-maily, CRM i&nbsp;AI propojené přes n8n do workflow, které běží samo.</p>
+          </li>
+          <li class="rv">
+            <h3><a class="ul" href="/produktove-fotky-a-videa">Produktové fotky a&nbsp;videa</a></h3>
+            <p>Z&nbsp;jedné fotky produktu vizuál nebo video na web a&nbsp;sítě. Bez ateliéru a&nbsp;bez focení.</p>
           </li>
         </ul>
         <div class="stack rv">
@@ -938,7 +955,7 @@
       <div class="sec-body">
         <p class="big rv">Jsem vývojář a&nbsp;designér z&nbsp;Karlových Varů. Weby navrhuju, programuju i&nbsp;spouštím sám, takže celou dobu mluvíte s&nbsp;tím, kdo na nich opravdu pracuje.</p>
         <dl class="facts rv">
-          <div><dt>Kde</dt><dd>Karlovy Vary, i&nbsp;na dálku</dd></div>
+          <div><dt>Kde</dt><dd>Karlovy Vary, celá ČR na dálku</dd></div>
           <div><dt>Zaměření</dt><dd>Weby, UI/UX, automatizace</dd></div>
           <div><dt>Jazyky</dt><dd>Čeština, angličtina</dd></div>
         </dl>
@@ -962,7 +979,7 @@
     <div class="wrap grid">
       <div class="row">
         <span>© 2026 Tadeáš Ujváry</span>
-        <span><a href="/obchodni-podminky">Obchodní podmínky</a><a href="#">Nahoru</a></span>
+        <span><a href="/reference/">Reference</a><a href="/blog/">Blog</a><a href="/obchodni-podminky">Obchodní podmínky</a><a href="#">Nahoru</a></span>
       </div>
       <address class="legal">Tadeáš Ujváry, IČO 23468165, se sídlem Dubová 470/5, Bohatice, 360 04 Karlovy Vary. Fyzická osoba podnikající dle živnostenského zákona, zapsaná v&nbsp;živnostenském rejstříku. Neplátce DPH.</address>
     </div>
