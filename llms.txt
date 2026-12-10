@@ -6,7 +6,7 @@ Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledáva�
 
 ## Kontakt
 
-- E-mail: ujvyk@icloud.com
+- E-mail: taujvyk@gmail.com
 - Telefon: +420 723 065 427
 - GitHub: https://github.com/TadeasUjvary
 - Poptávka: stačí poslat pár vět o projektu e-mailem. Odpovědí je návrh řešení a cenová nabídka, nezávazně. Na webu není ceník ani formulář.

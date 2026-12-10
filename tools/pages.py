@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tadeas-ujvary.cz"
-EMAIL = "ujvyk@icloud.com"
+EMAIL = "taujvyk@gmail.com"
 PHONE = "+420723065427"
 PHONE_TXT = "+420 723 065 427"
 TODAY = "2026-12-10"

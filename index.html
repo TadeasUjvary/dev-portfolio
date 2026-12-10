@@ -93,7 +93,7 @@
       "name": "Tadeáš Ujváry",
       "description": "Tvorba webů na míru, UI/UX design a automatizace přes n8n a AI.",
       "url": "https://tadeas-ujvary.cz/",
-      "email": "ujvyk@icloud.com",
+      "email": "taujvyk@gmail.com",
       "telephone": "+420723065427",
       "image": "https://tadeas-ujvary.cz/og.png",
       "identifier": { "@type": "PropertyValue", "propertyID": "IČO", "value": "23468165" },
@@ -131,7 +131,7 @@
       "description": "Vývojář a designér z Karlovarského kraje. Firmám dělám weby od nuly: návrh, kód i nasazení. Nástroje propojuju do automatizací přes n8n a AI.",
       "worksFor": { "@id": "https://tadeas-ujvary.cz/#business" },
       "url": "https://tadeas-ujvary.cz/",
-      "email": "ujvyk@icloud.com",
+      "email": "taujvyk@gmail.com",
       "telephone": "+420723065427",
       "knowsAbout": ["Tvorba webů na míru", "Webdesign", "Frontend vývoj", "Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Firebase", "Cloudflare", "Vercel", "Figma", "UI/UX Design", "Automatizace", "n8n", "AI"],
       "knowsLanguage": ["cs", "en"],
@@ -499,38 +499,61 @@
     .q-nav button:hover { border-color: var(--ink-2); color: var(--accent) }
     .q-nav > span { margin-left: 8px }
 
-    /* client work */
-    .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(56px, 7vw, 104px) var(--gap) }
-    .w1 { grid-column: 1 / 8 }
-    .w2 { grid-column: 8 / 13; margin-top: clamp(0px, 10vw, 150px) }
-    .w3 { grid-column: 1 / 6 }
-    .w4 { grid-column: 6 / 13; margin-top: clamp(0px, 6vw, 90px) }
-    .w5 { grid-column: 4 / 11 }
-
-    .proj a { display: block }
-    .shot {
-      position: relative; overflow: hidden;
-      aspect-ratio: 16 / 10;
-      background: var(--bg-2);
-      border-radius: 3px;
+    /* client work: one wide case, then a 2x2 grid. Each picture is the client's colour (or a photo from their trade)
+       with the real website in a window on top, so the photo never pretends to be the site. */
+    .work { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap) }
+    #prace .more { margin-top: clamp(40px, 5vw, 64px) }
+    .case-lg { grid-column: 1 / -1 }
+    .case a { display: block }
+    .media {
+      position: relative; overflow: hidden; isolation: isolate;
+      aspect-ratio: 4 / 3; border-radius: 4px;
+      background: var(--tone, var(--bg-2));
     }
-    .shot::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit;
+    .case-lg .media { aspect-ratio: 21 / 9 }
+    /* fine film grain so flat colour doesn't look like a placeholder */
+    .media::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .media::after {
+      content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit;
       box-shadow: inset 0 0 0 1px var(--shot-edge); pointer-events: none;
     }
-    .shot img {
-      width: 100%; height: 100%; object-fit: cover; object-position: top;
+    .media .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease) }
+    /* browser window with the live site, bleeding off the bottom right corner */
+    .win {
+      position: absolute; z-index: 2; left: 14%; top: 14%; width: 92%; bottom: -1px;
+      display: flex; flex-direction: column;
+      border-radius: 6px 0 0 0; overflow: hidden; background: #fff;
+      box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 40px 80px -30px rgba(0,0,0,.55), 0 12px 24px -12px rgba(0,0,0,.35);
       transition: transform .9s var(--ease);
     }
-    .cap {
-      display: grid; grid-template-columns: 1fr auto; column-gap: 16px;
-      margin-top: 16px; font-size: 15px; line-height: 1.45;
+    .win::before {
+      content: ""; display: block; height: clamp(14px, 1.6vw, 22px); background: #EEEDE9;
+      background-image: radial-gradient(circle, #D3D1CB 3px, transparent 3.5px), radial-gradient(circle, #D3D1CB 3px, transparent 3.5px), radial-gradient(circle, #D3D1CB 3px, transparent 3.5px);
+      background-size: 14px 100%; background-repeat: no-repeat; background-position: 10px 50%, 24px 50%, 38px 50%;
     }
-    .cap h3 { font-size: 16px; font-weight: 500 }
-    .cap p { color: var(--muted); grid-column: 1 }
-    .cap .arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--muted); margin-top: 4px; width: 14px; height: 14px }
-    .proj a:hover .shot img { transform: scale(1.018) }
-    .proj a:hover .cap .arrow { color: var(--accent); transform: translate(2px, -2px) }
+    .win::before { flex: none }
+    .win img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top }
+    .case-lg .win { left: 22%; top: 12%; width: 74% }
+    /* with a photo the window steps back into the corner */
+    .media.has-photo .win { left: 46%; top: 40%; width: 60% }
+    .case-lg .media.has-photo .win { left: 56%; top: 30%; width: 46% }
+    .case a:hover .win, .own-link:hover .win { transform: translate(-6px, -6px) }
+    .case a:hover .ph { transform: scale(1.02) }
+
+    .case-cap {
+      display: grid; grid-template-columns: 2.5ch minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline;
+      margin-top: 18px; font-size: 15px; line-height: 1.45;
+    }
+    .case-cap .no { color: var(--muted); font-variant-numeric: tabular-nums; grid-row: 1 / span 2 }
+    .case-cap h3 { font-size: 16px; font-weight: 500 }
+    .case-cap p { color: var(--muted); grid-column: 2 }
+    .case-cap .host { grid-column: 3; grid-row: 1; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; transition: color .2s }
+    .case-cap .arrow { width: 12px; height: 12px; transition: transform .3s var(--ease) }
+    .case a:hover .host { color: var(--accent) }
+    .case a:hover .arrow { transform: translate(2px, -2px) }
 
     /* services */
     .svc li {
@@ -549,23 +572,16 @@
     .stack span { grid-column: 1 / 5; color: var(--muted) }
     .stack p { grid-column: 5 / 10; color: var(--ink-2) }
 
-    /* own products */
-    .own li { border-top: 1px solid var(--line) }
-    .own li:last-child { border-bottom: 1px solid var(--line) }
-    /* a row is either one link, or a .row with several links inside (both wrapped in <article>) */
-    .own article > a, .own .row {
-      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap);
-      padding-block: 24px; align-items: start;
-    }
-    .own .row a.shot:hover img { transform: scale(1.025) }
-    .own .shot { grid-column: 1 / 4 }
-    .own .txt { grid-column: 4 / 9 }
-    .own h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -.02em; line-height: 1.2 }
-    .own .txt p { color: var(--ink-2); margin-top: 8px; max-width: 46ch }
-    .own .txt .meta { color: var(--muted); font-size: 15px; margin-top: 12px }
-    .own .arrow { grid-column: 9; justify-self: end; color: var(--muted); width: 16px; height: 16px; margin-top: 8px }
-    .own article > a:hover .shot img { transform: scale(1.025) }
-    .own article > a:hover .arrow { color: var(--accent); transform: translate(2px, -2px) }
+    /* own products: 2x2 cards, screenshot window on a quiet surface */
+    .own { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gap); margin-top: clamp(32px, 4vw, 48px) }
+    .own-link { display: block }
+    .own-media { aspect-ratio: 16 / 11 }
+    .own-media .win { left: 10%; top: 12%; width: 96% }
+    .own h3 { font-size: clamp(1.15rem, 1.7vw, 1.35rem); letter-spacing: -.02em; line-height: 1.2; margin-top: 18px; display: flex; align-items: center; gap: 8px }
+    .own h3 .arrow { width: 13px; height: 13px; color: var(--muted); transition: transform .3s var(--ease), color .2s }
+    .own-link:hover h3 .arrow { color: var(--accent); transform: translate(2px, -2px) }
+    .own li > p { color: var(--ink-2); margin-top: 8px; max-width: 46ch; font-size: 15.5px }
+    .own li > .meta { color: var(--muted); font-size: 14px; margin-top: 10px }
 
     /* about */
     .facts {
@@ -605,7 +621,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto }
       .js .rv { opacity: 1; transform: none; transition: none }
-      .shot img, .arrow { transition: none }
+      .shot img, .arrow, .win, .media .ph { transition: none }
       /* no scrolling strip: show every logo once, wrapped */
       .logos { -webkit-mask-image: none; mask-image: none }
       .logos ul { animation: none; flex: 1 1 auto; flex-wrap: wrap; row-gap: 24px; padding-right: 0 }
@@ -621,12 +637,10 @@
       .hero-contact { grid-column: 9 / 13 }
       .sec-label { grid-column: 1 / -1 }
       .sec-body { grid-column: 1 / -1; margin-top: 40px }
-      .svc li, .stack, .own article > a, .own .row, .facts { grid-template-columns: repeat(12, minmax(0, 1fr)) }
+      .svc li, .stack, .facts { grid-template-columns: repeat(12, minmax(0, 1fr)) }
+      .case-lg .media { aspect-ratio: 16 / 9 }
       .svc h3, .stack span { grid-column: 1 / 6 }
       .svc p, .stack p { grid-column: 6 / 13 }
-      .own .shot { grid-column: 1 / 5 }
-      .own .txt { grid-column: 5 / 12 }
-      .own .arrow { grid-column: 12 }
       .facts div { grid-column: span 6 }
       footer .legal { grid-column: 1 / -1 }
       #klienti .sec-label { padding-top: 0 }
@@ -641,13 +655,12 @@
       .top nav a:not(:last-child):not(:first-child) { display: none }
       .hero-lede, .hero-contact { grid-column: 1 / -1 }
       .hero-contact { justify-self: start; text-align: left; margin-top: 28px; font-size: 16px }
-      .work { gap: 56px 0 }
-      .w1, .w2, .w3, .w4, .w5 { grid-column: 1 / -1; margin-top: 0 }
+      .work, .own { grid-template-columns: minmax(0, 1fr); gap: 48px 0 }
+      .case-lg .media { aspect-ratio: 4 / 3 }
+      .case-lg .win { left: 14%; top: 14%; width: 92% }
+      .case-cap .host { display: none }
       .svc h3, .svc p, .stack span, .stack p { grid-column: 1 / -1 }
       .svc p, .stack p { margin-top: 8px }
-      .own .shot, .own .txt { grid-column: 1 / 12 }
-      .own .txt { margin-top: 16px; grid-row: 2 }
-      .own .arrow { grid-row: 2; grid-column: 12 }
       .facts div { grid-column: 1 / -1 }
     }
   </style>
@@ -677,7 +690,7 @@
       <h1>Navrhuju a&nbsp;programuju weby pro firmy.</h1>
       <p class="hero-lede">Jsem Tadeáš Ujváry z&nbsp;Karlových Varů a&nbsp;dělám weby pro firmy z&nbsp;celé republiky. Web vám navrhnu, napíšu v&nbsp;kódu a&nbsp;spustím na vaší doméně. Bez šablon a&nbsp;bez WordPressu.</p>
       <address class="hero-contact">
-        <a class="ul" href="mailto:ujvyk@icloud.com">ujvyk@icloud.com</a><br>
+        <a class="ul" href="mailto:taujvyk@gmail.com">taujvyk@gmail.com</a><br>
         <a class="ul" href="tel:+420723065427">+420 723 065 427</a>
       </address>
     </section>
@@ -791,73 +804,64 @@
 
     <section class="sec sec-wide wrap grid" id="prace">
       <div class="sec-label"><h2>Weby pro klienty</h2><span class="count">5</span></div>
-      <div class="sec-body work">
-
-        <article class="proj w1 rv">
+      <div class="sec-body">
+        <ol class="work">
+        <li class="case case-lg rv">
           <a href="https://www.kolotoce-janecek.cz" target="_blank" rel="noopener">
-            <figure>
-              <div class="shot"><img src="assets/work-kolotoce.jpg" width="1280" height="800" alt="Úvodní stránka webu Kolotoče Janeček: nadpis „Zábava, která roztáčí radost“, text o pouťových atrakcích po celém Česku a fotka autodromu s barevnými autíčky pod žlutou střechou"></div>
-              <figcaption class="cap">
-                <h3>Kolotoče Janeček</h3>
-                <p>Katalog pouťových atrakcí</p>
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-              </figcaption>
-            </figure>
+            <div class="media has-photo" style="--tone:#B98A2E"><img class="ph" src="assets/photo-kolotoce.jpg" width="1290" height="834" loading="lazy" style="object-position:left center" alt="Pouť Kolotočů Janeček za zlatého soumraku, kolotoče a atrakce mezi stromy"><div class="win"><img src="assets/work-kolotoce.jpg" width="1280" height="800" alt="Úvodní stránka webu Kolotoče Janeček: nadpis „Zábava, která roztáčí radost“, text o pouťových atrakcích po celém Česku a fotka autodromu s barevnými autíčky pod žlutou střechou"></div></div>
+            <div class="case-cap">
+              <span class="no">01</span>
+              <h3>Kolotoče Janeček</h3>
+              <p>Katalog pouťových atrakcí</p>
+              <span class="host">kolotoce-janecek.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+            </div>
           </a>
-        </article>
-
-        <article class="proj w2 rv">
+        </li>
+        <li class="case rv">
           <a href="https://extremeline.cz" target="_blank" rel="noopener">
-            <figure>
-              <div class="shot"><img src="assets/work-extremeline.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Extreme Line v tmavém provedení: kruhové logo s lezcem na laně, nadpis „Bezpečné opravy fasád a údržba budov bez lešení“, oranžové tlačítko Nezávazná poptávka a přepínač jazyků CZ/EN"></div>
-              <figcaption class="cap">
-                <h3>Extreme Line</h3>
-                <p>Dvojjazyčný web pro výškové práce</p>
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-              </figcaption>
-            </figure>
+            <div class="media has-photo" style="--tone:#3B3E41"><img class="ph" src="assets/photo-extremeline.jpg" width="1000" height="1502" loading="lazy" style="object-position:center 35%" alt="Výškař Extreme Line slaňuje po fasádě panelového domu"><div class="win"><img src="assets/work-extremeline.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Extreme Line v tmavém provedení: kruhové logo s lezcem na laně, nadpis „Bezpečné opravy fasád a údržba budov bez lešení“, oranžové tlačítko Nezávazná poptávka a přepínač jazyků CZ/EN"></div></div>
+            <div class="case-cap">
+              <span class="no">02</span>
+              <h3>Extreme Line</h3>
+              <p>Dvojjazyčný web pro výškové práce</p>
+              <span class="host">extremeline.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+            </div>
           </a>
-        </article>
-
-        <article class="proj w3 rv">
-          <a href="https://msvrchlickeho80.cz" target="_blank" rel="noopener">
-            <figure>
-              <div class="shot"><img src="assets/work-msvrchlickeho.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Mateřské školy Sokolov, Vrchlického 80: nadpis „Pevné kořeny a silná křídla“, text o školce v Zámeckém parku a fotka oranžové budovy školky se vchodem"></div>
-              <figcaption class="cap">
-                <h3>MŠ Vrchlického</h3>
-                <p>Web mateřské školy v&nbsp;Sokolově</p>
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-              </figcaption>
-            </figure>
-          </a>
-        </article>
-
-        <article class="proj w4 rv">
+        </li>
+        <li class="case rv">
           <a href="https://plynoservis-wilkes.cz" target="_blank" rel="noopener">
-            <figure>
-              <div class="shot"><img src="assets/work-wilkes.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Plynoservis Wilkes: logo, velký nadpis „Servis, opravy a montáže plynových spotřebičů“, tlačítka Zavolat a Kontakt a pruh s telefonem, adresou a značkami kotlů"></div>
-              <figcaption class="cap">
-                <h3>Plynoservis Wilkes</h3>
-                <p>Firemní web servisu plynových kotlů</p>
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-              </figcaption>
-            </figure>
+            <div class="media" style="--tone:#2E6A66"><div class="win"><img src="assets/work-wilkes.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Plynoservis Wilkes: logo, velký nadpis „Servis, opravy a montáže plynových spotřebičů“, tlačítka Zavolat a Kontakt a pruh s telefonem, adresou a značkami kotlů"></div></div>
+            <div class="case-cap">
+              <span class="no">03</span>
+              <h3>Plynoservis Wilkes</h3>
+              <p>Firemní web servisu plynových kotlů</p>
+              <span class="host">plynoservis-wilkes.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+            </div>
           </a>
-        </article>
-
-        <article class="proj w5 rv">
+        </li>
+        <li class="case rv">
+          <a href="https://msvrchlickeho80.cz" target="_blank" rel="noopener">
+            <div class="media has-photo" style="--tone:#B86A38"><img class="ph" src="assets/photo-ms.jpg" width="1280" height="960" loading="lazy" style="object-position:center" alt="Dřevěné hřiště na zahradě MŠ Vrchlického, za ním oranžová budova školky"><div class="win"><img src="assets/work-msvrchlickeho.jpg" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Mateřské školy Sokolov, Vrchlického 80: nadpis „Pevné kořeny a silná křídla“, text o školce v Zámeckém parku a fotka oranžové budovy školky se vchodem"></div></div>
+            <div class="case-cap">
+              <span class="no">04</span>
+              <h3>MŠ Vrchlického</h3>
+              <p>Web mateřské školy v&nbsp;Sokolově</p>
+              <span class="host">msvrchlickeho80.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+            </div>
+          </a>
+        </li>
+        <li class="case rv">
           <a href="https://oblaca-navrh.mrakodrap.workers.dev" target="_blank" rel="noopener">
-            <figure>
-              <div class="shot"><img src="assets/work-oblaca.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Oblaca: světlá hlavička s vlajkami čtyř jazyků, nadpis „Obchodujeme se vším možným“ a tlačítka Aktuální nabídka a Aktuální poptávka"></div>
-              <figcaption class="cap">
-                <h3>Oblaca</h3>
-                <p>Čtyřjazyčný web s&nbsp;administrací pro obchodní firmu</p>
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
-              </figcaption>
-            </figure>
+            <div class="media" style="--tone:#4C6A92"><div class="win"><img src="assets/work-oblaca.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Oblaca: světlá hlavička s vlajkami čtyř jazyků, nadpis „Obchodujeme se vším možným“ a tlačítka Aktuální nabídka a Aktuální poptávka"></div></div>
+            <div class="case-cap">
+              <span class="no">05</span>
+              <h3>Oblaca</h3>
+              <p>Čtyřjazyčný web s&nbsp;administrací pro obchodní firmu</p>
+              <span class="host">náhled návrhu <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+            </div>
           </a>
-        </article>
-
+        </li>
+        </ol>
         <p class="more rv"><a class="ul" href="/reference/">Zadání a&nbsp;řešení u&nbsp;každého webu</a></p>
       </div>
     </section>
@@ -903,49 +907,38 @@
       <div class="sec-body">
         <p class="intro rv">Tohle nejsou zakázky. Stavím je pro sebe, abych si techniku vyzkoušel v&nbsp;ostrém provozu, ne jen v&nbsp;tutoriálu.</p>
         <ul class="own">
-          <li class="rv"><article>
-            <div class="row">
-              <a class="shot" href="https://barakfolloweu.app" target="_blank" rel="noopener" aria-label="Otevřít Barák followerů"><img src="assets/work-barak.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní obrazovka hry Barák followerů v tmavém provedení: počet nájemníků, hledání bytu podle nicku a dlaždice Samolepky, Táborák, Barák GP a Shop"></a>
-              <div class="txt">
-                <h3>Barák followerů</h3>
-                <p>Obří 3D mrakodrap, ve kterém má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k&nbsp;ohni a&nbsp;hraje s&nbsp;ostatními.</p>
-                <p class="meta"><a class="ul" href="https://barakfolloweu.app" target="_blank" rel="noopener">barakfolloweu.app</a> &nbsp;·&nbsp; <a class="ul" href="https://www.instagram.com/barak.followeru/" target="_blank" rel="noopener">Instagram @barak.followeru</a></p>
-              </div>
-            </div>
-          </article></li>
-          <li class="rv"><article>
-            <a href="https://ujvary-studio.mrakodrap.workers.dev" target="_blank" rel="noopener">
-              <div class="shot"><img src="assets/work-aivideo.jpg" width="1600" height="1000" loading="lazy" alt="Ukázka z webu Ujváry Studio, před a po: vlevo obyčejná fotka hodinek z e-shopu na bílém pozadí, vpravo z ní vytvořený produktový vizuál hodinek na tmavém mokrém povrchu"></div>
-              <div class="txt">
-                <h3>Ujváry Studio</h3>
-                <p>Produktová videa a&nbsp;fotky bez fotostudia. Z&nbsp;jedné fotky produktu vznikne reklamní spot nebo scéna, která by jinak znamenala pronájem ateliéru.</p>
-                <p class="meta">AI video, produktové fotky</p>
-              </div>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+          <li class="rv">
+            <a class="own-link" href="https://barakfolloweu.app" target="_blank" rel="noopener">
+              <div class="media own-media"><div class="win"><img src="assets/work-barak.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní obrazovka hry Barák followerů v tmavém provedení: počet nájemníků, hledání bytu podle nicku a dlaždice Samolepky, Táborák, Barák GP a Shop"></div></div>
+              <h3>Barák followerů <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></h3>
             </a>
-          </article></li>
-          <li class="rv"><article>
-            <a href="https://myleady.mrakodrap.workers.dev" target="_blank" rel="noopener">
-              <div class="shot"><img src="assets/work-myleady.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu MyLeady: nadpis „Ušetřete hodiny denně při náboru zakázek“ a ukázková karta bytu od samoprodejce s cenou, náborovým skóre a připraveným AI oslovením"></div>
-              <div class="txt">
-                <h3>MyLeady</h3>
-                <p>Radar zakázek pro realitní makléře. Hlídá samoprodejce, ocení nemovitost vůči trhu a&nbsp;připraví oslovení.</p>
-                <p class="meta">Next.js, AI, Cloudflare</p>
-              </div>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+            <p>Obří 3D mrakodrap, ve kterém má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k&nbsp;ohni a&nbsp;hraje s&nbsp;ostatními.</p>
+            <p class="meta"><a class="ul" href="https://barakfolloweu.app" target="_blank" rel="noopener">barakfolloweu.app</a> &nbsp;·&nbsp; <a class="ul" href="https://www.instagram.com/barak.followeru/" target="_blank" rel="noopener">Instagram</a></p>
+          </li>
+          <li class="rv">
+            <a class="own-link" href="https://ujvary-studio.mrakodrap.workers.dev" target="_blank" rel="noopener">
+              <div class="media own-media"><div class="win"><img src="assets/work-aivideo.jpg" width="1600" height="1000" loading="lazy" alt="Ukázka z webu Ujváry Studio, před a po: vlevo obyčejná fotka hodinek z e-shopu na bílém pozadí, vpravo z ní vytvořený produktový vizuál hodinek na tmavém mokrém povrchu"></div></div>
+              <h3>Ujváry Studio <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></h3>
             </a>
-          </article></li>
-          <li class="rv"><article>
-            <a href="https://copyczech.mrakodrap.workers.dev" target="_blank" rel="noopener">
-              <div class="shot"><img src="assets/work-copyczech.jpg" width="2560" height="1426" loading="lazy" alt="Úvodní stránka webu CopyCzech: nadpis „Popisky produktů, které prodávají“, popis AI copywriteru pro české e-shopy a tlačítko pro vyzkoušení zdarma"></div>
-              <div class="txt">
-                <h3>CopyCzech</h3>
-                <p>AI copywriter pro české e-shopy. Píše prodejní popisky produktů, SEO texty i&nbsp;hromadné XML feedy pro Heureku a&nbsp;Zboží.cz.</p>
-                <p class="meta">Next.js, AI, Cloudflare</p>
-              </div>
-              <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>
+            <p>Produktová videa a&nbsp;fotky bez fotostudia. Z&nbsp;jedné fotky produktu vznikne reklamní spot nebo scéna, která by jinak znamenala pronájem ateliéru.</p>
+            <p class="meta">AI video, produktové fotky</p>
+          </li>
+          <li class="rv">
+            <a class="own-link" href="https://myleady.mrakodrap.workers.dev" target="_blank" rel="noopener">
+              <div class="media own-media"><div class="win"><img src="assets/work-myleady.jpg" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu MyLeady: nadpis „Ušetřete hodiny denně při náboru zakázek“ a ukázková karta bytu od samoprodejce s cenou, náborovým skóre a připraveným AI oslovením"></div></div>
+              <h3>MyLeady <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></h3>
             </a>
-          </article></li>
+            <p>Radar zakázek pro realitní makléře. Hlídá samoprodejce, ocení nemovitost vůči trhu a&nbsp;připraví oslovení.</p>
+            <p class="meta">Next.js, AI, Cloudflare</p>
+          </li>
+          <li class="rv">
+            <a class="own-link" href="https://copyczech.mrakodrap.workers.dev" target="_blank" rel="noopener">
+              <div class="media own-media"><div class="win"><img src="assets/work-copyczech.jpg" width="2560" height="1426" loading="lazy" alt="Úvodní stránka webu CopyCzech: nadpis „Popisky produktů, které prodávají“, popis AI copywriteru pro české e-shopy a tlačítko pro vyzkoušení zdarma"></div></div>
+              <h3>CopyCzech <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></h3>
+            </a>
+            <p>AI copywriter pro české e-shopy. Píše prodejní popisky produktů, SEO texty i&nbsp;hromadné XML feedy pro Heureku a&nbsp;Zboží.cz.</p>
+            <p class="meta">Next.js, AI, Cloudflare</p>
+          </li>
         </ul>
       </div>
     </section>
@@ -966,7 +959,7 @@
       <div class="sec-label"><h2>Kontakt</h2></div>
       <div class="sec-body">
         <p class="big rv">Pošlete pár vět o&nbsp;projektu. Ozvu se s&nbsp;návrhem řešení a&nbsp;cenovou nabídkou, nezávazně.</p>
-        <a class="mail ul rv" href="mailto:ujvyk@icloud.com">ujvyk@icloud.com</a>
+        <a class="mail ul rv" href="mailto:taujvyk@gmail.com">taujvyk@gmail.com</a>
         <address class="contact-alt rv">
           <a class="ul" href="tel:+420723065427">+420 723 065 427</a>
           <a class="ul" href="https://github.com/TadeasUjvary" target="_blank" rel="me noopener">GitHub</a>
