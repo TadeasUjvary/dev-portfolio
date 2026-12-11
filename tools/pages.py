@@ -31,45 +31,12 @@ SERVICES = [
     ("/produktove-fotky-a-videa", "Produktové fotky a videa", "Vizuály a videa pro e-shopy a sítě bez fotostudia."),
 ]
 
-REVIEWS = {
-    "drjungle": ("K Tadeášovi jsme se vrátili už třikrát. Fotky, videa i reklamy na sítě, pokaždé včas a bez dlouhého vysvětlování.",
-                 "JungleMania s.r.o.", "e-shop Dr. Jungle", "drjungle.png"),
-    "atp": ("Web nám přestěhoval na nový hosting a upravil formulář tak, že jsme o nic nepřišli. Na Tadeáše se dá spolehnout.",
-            "ATP HEAT s.r.o.", "technické vysoušení", "atp.png"),
-    "ms": ("Rodiče na novém webu najdou všechno důležité a aktuality si přidáváme samy. Přesně tohle nám chybělo.",
-           "Mateřská škola Sokolov, Vrchlického 80", "", "ms-vrchlickeho.png"),
-    "extremeline": ("Web ve dvou jazycích ukazuje přesně to, co děláme. Domluva byla rychlá a bez zbytečných schůzek.",
-                    "Extreme Line s.r.o.", "výškové práce", "extremeline.png"),
-    "stojcin": ("Z našich fotek bagříků udělal produktové snímky jako z ateliéru. Rychle a bez složitého focení.",
-                "Auto Stojčín s.r.o.", "", "auto-stojcin.png"),
-    "wilkes": ("Konečně máme web, za který se nemusíme stydět. Tadeáš vyřešil všechno od návrhu až po spuštění.",
-               "Plynoservis Wilkes", "servis plynových kotlů", "wilkes.png"),
-    "oblaca": ("Web ve čtyřech jazycích si přes administraci upravujeme sami. Hotový byl dřív, než jsme čekali.",
-               "Oblaca s.r.o.", "mezinárodní obchod", None),
-    "kolotoce": ("Pořadatelé teď mají všechny naše atrakce přehledně na jednom místě. Web sedí k tomu, co děláme.",
-                 "Kolotoče Janeček", "pouťové atrakce", "kolotoce.png"),
-    "fruwe": ("Videa a vizuály k našemu mraženému ovoci byly hotové rychle a vypadají profesionálně.",
-              "FRUWE, s.r.o.", "", "fruwe.png"),
-    "jsemfit": ("Šest videí na sítě přesně podle zadání. Žádné předělávání, rovnou šla ven.",
-                "Jsemfit.cz", "", "jsemfit.png"),
-    "natura": ("Produktové fotky a videa vypadají profesionálně a hodí se na web i na sítě.",
-               "NATURA IMUNECO, s.r.o.", "Vitestin", "natura-imuneco.png"),
-}
-
 # ---------------------------------------------------------------- helpers
 
 def nb(text):
     """Glue Czech one-letter prepositions to the next word (same as index.html)."""
     import re
     return re.sub(r"(?<![^\s(„>])([kKsSvVzZoOuUiIaA]) ", r"\1&nbsp;", text)
-
-
-def review(key):
-    text, who, what, logo = REVIEWS[key]
-    img = (f'<img src="/assets/clients/{logo}" alt="" height="24" loading="lazy">' if logo else "")
-    sub = f", {what}" if what else ""
-    return (f'<figure class="quote"><blockquote><p>„{nb(text)}“</p></blockquote>'
-            f'<figcaption>{img}<span><b>{who}</b>{sub}</span></figcaption></figure>')
 
 
 def block(title, body, cls="prose"):
@@ -236,7 +203,7 @@ REFS = {
                   ("Co jsem dělal", "Návrh, kód, spuštění"), ("Technologie", "HTML, CSS, JavaScript, bez frameworku")],
         "task": "<p>Pořadatel pouti nebo firemní akce potřebuje vědět tři věci: jaké atrakce firma má, jak vypadají naživo a jak ji poptat. Dřív to firma vysvětlovala po telefonu a posílala fotky jednotlivě.</p>",
         "solution": "<ul><li>Úvodní stránka s nabídkou atrakcí rozdělenou na rodinné kolotoče, adrenalinové atrakce a doplňky jako skákací hrady nebo cukrová vata.</li><li>Přehled akcí, na které firma jezdí: poutě, městské slavnosti, festivaly, firemní akce a dětské dny.</li><li>Fotogalerie z reálných akcí se zvětšením fotek, na samostatné stránce i jako náhled na úvodu.</li><li>Časté dotazy k pronájmu a organizaci a kontakt s tlačítkem pro poptávku a zavolání.</li><li>Statický web bez build kroku, fotky zmenšené pro rychlé načtení na mobilu.</li></ul>",
-        "review": "kolotoce", "service": "/tvorba-webu",
+        "service": "/tvorba-webu",
     },
     "extreme-line": {
         "name": "Extreme Line", "img": "work-extremeline.jpg", "url": "https://extremeline.cz",
@@ -248,7 +215,7 @@ REFS = {
                   ("Jazyky webu", "Čeština, angličtina"), ("Co jsem dělal", "Návrh, kód, spuštění")],
         "task": "<p>Lanový přístup je pro spoustu lidí neznámá věc. Web musel vysvětlit, proč je levnější a rychlejší než lešení, ukázat konkrétní služby a vést k poptávce. A celé to ve dvou jazycích.</p>",
         "solution": "<ul><li>Tmavý, technický vzhled, který sedí k práci ve výškách.</li><li>Sekce, která srovnává lanový přístup s lešením a plošinami: rychlejší start, nižší náklady, menší omezení provozu budovy.</li><li>Osm služeb od oprav fasád a spár po čištění oken a kontrolu střešních kotev.</li><li>Přepínač CZ/EN na každé stránce a tlačítko pro nezávaznou poptávku stále na očích.</li></ul>",
-        "review": "extremeline", "service": "/web-pro-remeslniky",
+        "service": "/web-pro-remeslniky",
     },
     "ms-vrchlickeho": {
         "name": "MŠ Vrchlického", "img": "work-msvrchlickeho.jpg", "url": "https://msvrchlickeho80.cz",
@@ -260,7 +227,7 @@ REFS = {
                   ("Rozsah", "11 stránek a administrace"), ("Technologie", "Statické HTML, Cloudflare Workers a R2")],
         "task": "<p>Rodiče potřebují rychle najít jídelníček, akce, zápis a dokumenty. Školka chtěla aktuality a jídelníček přidávat sama, bez volání správci webu. A protože jde o veřejnou instituci, záleželo i na ochraně údajů.</p>",
         "solution": "<ul><li>Nová struktura: o školce, vzdělávání, pro rodiče, jídelna, aktuality, akce, dokumenty a kontakt.</li><li>Na úvodní stránce rozcestník na to, co rodiče hledají nejčastěji: jídelníček, kalendář akcí a zápis.</li><li>Vlastní administrace, ve které školka upravuje jídelníček, fotky jídel, kalendář akcí, aktuality i dokumenty.</li><li>Každé uložení se zálohuje, takže jde vrátit starší verzi.</li><li>Fonty uložené přímo na webu, bez načítání z Googlu.</li><li>Všechny texty, fotky a dokumenty převzaté z původního webu.</li></ul>",
-        "review": "ms", "service": "/redesign-webu",
+        "service": "/redesign-webu",
     },
     "plynoservis-wilkes": {
         "name": "Plynoservis Wilkes", "img": "work-wilkes.jpg", "url": "https://plynoservis-wilkes.cz",
@@ -272,7 +239,7 @@ REFS = {
                   ("Co jsem dělal", "Návrh, kód, spuštění"), ("Technologie", "Next.js na Cloudflare")],
         "task": "<p>Kdo hledá servis kotle, většinou ho tlačí čas. Nechce číst, chce vědět, jestli firma dělá jeho značku, jestli přijede do jeho oblasti a jaké má číslo.</p>",
         "solution": "<ul><li>Jednostránkový web, kde je telefon v hlavičce, v úvodu, v pásu s údaji, v kontaktu i v patičce. Na mobilu stačí klepnout.</li><li>Hned v úvodu značky, pro které je servis autorizovaný: Vaillant, Protherm, Viessmann, Bosch a Junkers.</li><li>Oblast působnosti napsaná jasně: Poděbrady, Nymburk, Kolín, Praha.</li><li>Kontaktní formulář bez serveru: poskládá zprávu a otevře ji v e-mailu zákazníka, takže nic nemůže potichu zmizet.</li><li>Na webu jsou jen údaje, které firma potvrdila. Žádné vymyšlené roky praxe ani ceny.</li></ul>",
-        "review": "wilkes", "service": "/web-pro-remeslniky",
+        "service": "/web-pro-remeslniky",
     },
     "oblaca": {
         "name": "Oblaca", "img": "work-oblaca.jpg", "url": "https://oblaca-navrh.mrakodrap.workers.dev",
@@ -284,7 +251,7 @@ REFS = {
                   ("Jazyky webu", "Čeština, angličtina, němčina, polština"), ("Co jsem dělal", "Návrh, kód, administrace, spuštění")],
         "task": "<p>Zboží přichází a odchází po týdnech. Kdyby každou změnu musel dělat vývojář, web by byl pořád pozadu. Navíc obchodní partneři jsou z různých zemí.</p>",
         "solution": "<ul><li>Aktuální nabídka a aktuální poptávka jako přehledné karty se stavem, balením, původem a fotkami.</li><li>Detail každé položky s parametry a fotkami.</li><li>Vlastní administrace, ve které firma přidává, upravuje a maže zboží.</li><li>Čtyři jazyky s přepínačem vlajkami.</li><li>Bez košíku a registrace: zákazník rovnou napíše poptávku.</li></ul>",
-        "review": "oblaca", "service": "/tvorba-webu",
+        "service": "/tvorba-webu",
     },
 }
 
@@ -301,14 +268,11 @@ def build_reference(slug, r):
             + block("Projekt", f'<dl class="facts">{facts}</dl>', "")
             + block("Zadání", nb(r["task"]))
             + block("Řešení", nb(r["solution"]))
-            + block("Co říká klient", review(r["review"]), "")
             + block("Podobná služba", link_list([svc]), "")
             + block("Další reference", ref_cards(others), ""))
     schema = [{
         "@type": "CreativeWork", "@id": f"{SITE}{path}#work", "name": r["name"], "description": r["desc"],
         "url": r["url"], "image": f"{SITE}/assets/{r['img']}", "creator": {"@id": f"{SITE}/#person"},
-        "review": {"@type": "Review", "reviewBody": REVIEWS[r["review"]][0],
-                   "author": {"@type": "Organization", "name": REVIEWS[r["review"]][1]}},
     }]
     return path, page(path=path, title=f"{r['title']} | Tadeáš Ujváry", desc=r["desc"], h1=r["name"],
                       lede=r["lede"], crumbs=[("Reference", "/reference/"), (r["name"], path)],
@@ -317,16 +281,15 @@ def build_reference(slug, r):
 
 def build_reference_index():
     path = "/reference/"
-    desc = "Weby, které jsem navrhl a naprogramoval pro klienty: řemeslníci, servisní firmy, mateřská škola i mezinárodní obchod. Zadání, řešení a co říká klient."
+    desc = "Weby, které jsem navrhl a naprogramoval pro klienty: řemeslníci, servisní firmy, mateřská škola i mezinárodní obchod. U každého zadání a řešení."
     body = (block("Weby pro klienty", ref_cards(list(REFS)), "")
             + block("Fotky, videa a kampaně",
                     "<p>Kromě webů dělám produktové fotky, videa a kreativy do kampaní. Pro koho a jak, je na stránce "
-                    "<a href=\"/produktove-fotky-a-videa\">Produktové fotky a videa</a>.</p>"
-                    + review("drjungle") + review("stojcin")))
+                    "<a href=\"/produktove-fotky-a-videa\">Produktové fotky a videa</a>.</p>"))
     schema = [{"@type": "CollectionPage", "@id": f"{SITE}{path}#collection", "name": "Reference",
                "hasPart": [{"@id": f"{SITE}/reference/{s}#work"} for s in REFS]}]
     return path, page(path=path, title="Reference: weby pro firmy | Tadeáš Ujváry", desc=desc, h1="Reference",
-                      lede="Weby, které jsem navrhl, naprogramoval a spustil pro klienty. U každého najdete zadání, řešení a co na to říká klient.",
+                      lede="Weby, které jsem navrhl, naprogramoval a spustil pro klienty. U každého najdete zadání a řešení.",
                       crumbs=[("Reference", path)], body=body, schema=schema, nav="/reference/")
 
 # ---------------------------------------------------------------- services
@@ -365,7 +328,7 @@ def build_services():
     ]
     desc = "Web pro řemeslníky, servisy a stavební firmy. Telefon hned nahoře, jasný obor a oblast, reálné fotky práce. Weby pro řemeslníky z celé ČR."
     body = (block("Co web řemeslníka potřebuje", "<ul><li><strong>Telefon hned nahoře</strong> a na mobilu jako tlačítko, které rovnou vytočí číslo.</li><li><strong>Obor a oblast hned v úvodu.</strong> Návštěvník do pár vteřin pozná, jestli děláte to, co potřebuje, a jestli k němu přijedete.</li><li><strong>Reálné fotky práce</strong> místo fotobanky.</li><li><strong>Služby v bodech</strong>, bez dlouhých odstavců.</li><li><strong>Jen ověřené údaje.</strong> Značky, certifikace a roky praxe jen tehdy, když jsou pravda.</li><li><strong>Jednoduchý kontakt.</strong> Telefon, e-mail a krátký formulář bez zbytečných polí.</li></ul><p>Podrobný seznam je v článku <a href=\"/blog/co-ma-mit-web-remeslnika\">Co má mít web řemeslníka</a>.</p>")
-            + block("Ukázky", "<h3>Plynoservis Wilkes</h3><p>Servis plynových kotlů v oblasti Poděbrady, Nymburk, Kolín a Praha. Telefon je na webu pětkrát, hned v úvodu jsou značky, pro které je servis autorizovaný. <a href=\"/reference/plynoservis-wilkes\">Celá reference</a></p><h3>Extreme Line</h3><p>Výškové práce lanovým přístupem, web česky i anglicky. Vysvětluje, proč je lano levnější než lešení, a vede k poptávce. <a href=\"/reference/extreme-line\">Celá reference</a></p><h3>Kolotoče Janeček</h3><p>Pouťové atrakce po celé ČR. Katalog atrakcí, fotky z akcí a poptávka na jednom místě. <a href=\"/reference/kolotoce-janecek\">Celá reference</a></p>" + review("wilkes"))
+            + block("Ukázky", "<h3>Plynoservis Wilkes</h3><p>Servis plynových kotlů v oblasti Poděbrady, Nymburk, Kolín a Praha. Telefon je na webu pětkrát, hned v úvodu jsou značky, pro které je servis autorizovaný. <a href=\"/reference/plynoservis-wilkes\">Celá reference</a></p><h3>Extreme Line</h3><p>Výškové práce lanovým přístupem, web česky i anglicky. Vysvětluje, proč je lano levnější než lešení, a vede k poptávce. <a href=\"/reference/extreme-line\">Celá reference</a></p><h3>Kolotoče Janeček</h3><p>Pouťové atrakce po celé ČR. Katalog atrakcí, fotky z akcí a poptávka na jednom místě. <a href=\"/reference/kolotoce-janecek\">Celá reference</a></p>")
             + block("Aby vás našli", "<p>K webu nastavím to, co rozhoduje o tom, jestli vás lidé najdou: oblast působnosti v textu i ve strukturovaných datech, přihlášení do Google Search Console a Seznam Webmaster a rychlé načítání na mobilu. Poradím i s firemním profilem na Googlu a na Firmy.cz, které jsou pro řemeslníky stejně důležité jako web.</p>")
             + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
             + block("Časté otázky", faq_html(faq), ""))
@@ -385,8 +348,8 @@ def build_services():
     desc = "Redesign webu a přechod z WordPressu, Webnode nebo Wixu na rychlý web na míru. Převezmu obsah, přesměruju staré adresy a nepřijdete o pozice ve vyhledávání."
     body = (block("Kdy dává redesign smysl", "<ul><li>Web se na mobilu načítá dlouho nebo se rozpadá.</li><li>Vypadá staře a stydíte se ho poslat zákazníkovi.</li><li>Nedá se snadno upravit, nebo se bojíte aktualizovat pluginy.</li><li>Platíte za stavebnici, která vás omezuje.</li><li>Lidé na web chodí, ale neozývají se.</li></ul>")
             + block("Jak postupuju", "<ol><li>Projdu současný web a sepíšu všechno, co na něm je: stránky, texty, fotky, dokumenty.</li><li>Navrhnu novou strukturu, ve které se návštěvník rychle zorientuje.</li><li>Převezmu obsah a texty zkrátím tam, kde je to potřeba.</li><li>Staré adresy přesměruju na nové, aby nezmizely odkazy ani pozice ve vyhledávání.</li><li>Nový web spustím na stejné doméně a přihlásím ho do vyhledávačů.</li></ol>")
-            + block("Příklad: z Webnode na vlastní web", "<p>Mateřská škola Sokolov, Vrchlického 80 měla web na Webnode. Nový web má 11 přehledných stránek a vlastní administraci, ve které si školka sama upravuje jídelníček, akce, aktuality a dokumenty. Všechen obsah ze starého webu se přenesl. <a href=\"/reference/ms-vrchlickeho\">Celá reference</a></p>" + review("ms"))
-            + block("Příklad: stěhování webu", "<p>Někdy není potřeba nový vzhled, jen web dostat jinam. Firmě ATP HEAT jsem web přestěhoval na nový hosting a upravil formulář tak, aby poptávky chodily dál.</p>" + review("atp"))
+            + block("Příklad: z Webnode na vlastní web", "<p>Mateřská škola Sokolov, Vrchlického 80 měla web na Webnode. Nový web má 11 přehledných stránek a vlastní administraci, ve které si školka sama upravuje jídelníček, akce, aktuality a dokumenty. Všechen obsah ze starého webu se přenesl. <a href=\"/reference/ms-vrchlickeho\">Celá reference</a></p>")
+            + block("Příklad: stěhování webu", "<p>Někdy není potřeba nový vzhled, jen web dostat jinam. Firmě ATP HEAT jsem web přestěhoval na nový hosting a upravil formulář tak, aby poptávky chodily dál.</p>")
             + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Redesign webu", desc, "Redesign webových stránek"), faq_schema(faq, SITE + path)]
@@ -423,7 +386,7 @@ def build_services():
     ]
     desc = "Produktové fotky a videa pro e-shopy a sociální sítě bez fotostudia. Z jedné fotky produktu reklamní vizuál nebo video. Klienti z celé ČR."
     body = (block("Co dodávám", "<ul><li>Produktové fotky na web a do e-shopu.</li><li>Krátká videa na sociální sítě.</li><li>Kreativy do kampaní pro Meta i Google ve všech formátech.</li></ul><p>Z jedné obyčejné fotky produktu vznikne scéna, která by jinak znamenala pronájem ateliéru, fotografa a stylistu. Ukázky jsou na webu <a href=\"https://ujvary-studio.mrakodrap.workers.dev\" target=\"_blank\" rel=\"noopener\">Ujváry Studio</a>.</p>")
-            + block("Co říkají klienti", review("drjungle") + review("stojcin") + review("fruwe") + review("jsemfit") + review("natura"), "")
+            + block("Pro koho jsem pracoval", "<p>Dr. Jungle, Auto Stojčín, FRUWE, Jsemfit.cz a Vitestin (NATURA IMUNECO).</p>")
             + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Produktové fotky a videa", desc, "Produktová fotografie a video"), faq_schema(faq, SITE + path)]

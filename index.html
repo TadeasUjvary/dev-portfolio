@@ -320,7 +320,7 @@
         --card: #1B1B18;
         --card-shadow: 0 24px 48px -28px rgba(0, 0, 0, .7);
       }
-      .logos img, .quotes figcaption img { filter: invert(1) }
+      .logos img { filter: invert(1) }
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box }
@@ -440,7 +440,7 @@
     .intro { color: var(--ink-2); max-width: 46ch; margin-bottom: clamp(40px, 5vw, 64px) }
     .more { grid-column: 1 / -1; font-size: 15px; color: var(--ink-2) }
 
-    /* clients: logo strip + rotating quotes */
+    /* clients: logo strip */
     /* label sits beside the logo strip, so the logos make it above the fold */
     #klienti .sec-label { padding-top: 18px }
     .logos {
@@ -468,36 +468,6 @@
     .logos a.lg:hover img, .logos a.lg:focus-visible img { opacity: 1 }
     .logos .word { font-size: 21px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; opacity: .8 }
     .logos .with { font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; opacity: .75 }
-
-    .quotes { margin-top: clamp(56px, 7vw, 96px); display: grid }
-    /* each quote is a card, so it reads as a client review at a glance */
-    .quotes figure {
-      grid-column: 1; grid-row: 1; position: relative;
-      background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-      box-shadow: var(--card-shadow);
-      padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px) clamp(24px, 3.5vw, 44px);
-      max-width: 860px;
-    }
-    .quotes figure::before {
-      content: "\201C"; position: absolute; right: clamp(20px, 3vw, 40px); top: clamp(4px, 1vw, 12px);
-      font-size: clamp(96px, 12vw, 160px); line-height: 1; font-weight: 600; color: var(--accent); opacity: .18;
-    }
-    .js .quotes figure { opacity: 0; visibility: hidden; transform: translateY(14px) scale(.98); transition: opacity .45s var(--ease), transform .45s var(--ease), visibility 0s .45s }
-    .js .quotes figure.on { opacity: 1; visibility: visible; transform: none; transition: opacity .6s var(--ease), transform .7s cubic-bezier(.2, 1.3, .3, 1) }
-    .quotes .kicker { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 18px }
-    .quotes blockquote p { font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.26; letter-spacing: -.022em; max-width: 34ch }
-    .quotes figcaption { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted) }
-    .quotes figcaption img { height: 28px; width: auto; max-width: 120px; object-fit: contain; opacity: .7 }
-    .quotes figcaption b { font-weight: 500; color: var(--ink) }
-    .q-nav { grid-row: 2; margin-top: 28px; display: none; gap: 6px; align-items: center; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums }
-    .js .q-nav { display: flex }
-    .q-nav button {
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
-      background: none; color: var(--ink-2); cursor: pointer; display: grid; place-items: center;
-      transition: border-color .2s, color .2s;
-    }
-    .q-nav button:hover { border-color: var(--ink-2); color: var(--accent) }
-    .q-nav > span { margin-left: 8px }
 
     /* client work: one wide case, then a 2x2 grid. Each picture is the client's colour (or a photo from their trade)
        with the real website in a window on top, so the photo never pretends to be the site. */
@@ -626,7 +596,6 @@
       .logos { -webkit-mask-image: none; mask-image: none }
       .logos ul { animation: none; flex: 1 1 auto; flex-wrap: wrap; row-gap: 24px; padding-right: 0 }
       .logos ul[aria-hidden] { display: none }
-      .js .quotes figure, .js .quotes figure.on { transition: none; transform: none }
     }
 
     @media (max-width: 960px) {
@@ -731,68 +700,6 @@
             <li><a class="lg" href="https://autodilos.cz" target="_blank" rel="noopener" data-host="autodilos.cz ↗" tabindex="-1"><img src="assets/clients/autodilos.png" width="478" height="160" style="--h:32px" alt=""></a></li>
             <li><span class="lg"><span class="word">PH Professional</span></span></li>
           </ul>
-        </div>
-        <div class="quotes" aria-roledescription="karusel" aria-label="Co říkají klienti">
-          <figure class="on">
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„K&nbsp;Tadeášovi jsme se vrátili už třikrát. Fotky, videa i&nbsp;reklamy na sítě, pokaždé včas a&nbsp;bez dlouhého vysvětlování.“</p></blockquote>
-            <figcaption><img src="assets/clients/drjungle.png" alt="" height="28" loading="lazy"><span><b>JungleMania s.r.o.</b>, e-shop Dr. Jungle</span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Web nám přestěhoval na nový hosting a&nbsp;upravil formulář tak, že jsme o&nbsp;nic nepřišli. Na Tadeáše se dá spolehnout.“</p></blockquote>
-            <figcaption><img src="assets/clients/atp.png" alt="" height="28" loading="lazy"><span><b>ATP HEAT s.r.o.</b>, technické vysoušení</span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Rodiče na novém webu najdou všechno důležité a&nbsp;aktuality si přidáváme samy. Přesně tohle nám chybělo.“</p></blockquote>
-            <figcaption><img src="assets/clients/ms-vrchlickeho.png" alt="" height="28" loading="lazy"><span><b>Mateřská škola Sokolov, Vrchlického 80</b></span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Web ve dvou jazycích ukazuje přesně to, co děláme. Domluva byla rychlá a&nbsp;bez zbytečných schůzek.“</p></blockquote>
-            <figcaption><img src="assets/clients/extremeline.png" alt="" height="28" loading="lazy"><span><b>Extreme Line s.r.o.</b>, výškové práce</span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Z&nbsp;našich fotek bagříků udělal produktové snímky jako z&nbsp;ateliéru. Rychle a&nbsp;bez složitého focení.“</p></blockquote>
-            <figcaption><img src="assets/clients/auto-stojcin.png" alt="" height="28" loading="lazy"><span><b>Auto Stojčín s.r.o.</b></span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Konečně máme web, za který se nemusíme stydět. Tadeáš vyřešil všechno od návrhu až po spuštění.“</p></blockquote>
-            <figcaption><img src="assets/clients/wilkes.png" alt="" height="28" loading="lazy"><span><b>Plynoservis Wilkes</b>, servis plynových kotlů</span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Web ve čtyřech jazycích si přes administraci upravujeme sami. Hotový byl dřív, než jsme čekali.“</p></blockquote>
-            <figcaption><span><b>Oblaca s.r.o.</b>, mezinárodní obchod</span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Pořadatelé teď mají všechny naše atrakce přehledně na jednom místě. Web sedí k&nbsp;tomu, co děláme.“</p></blockquote>
-            <figcaption><img src="assets/clients/kolotoce.png" alt="" height="28" loading="lazy"><span><b>Kolotoče Janeček</b>, pouťové atrakce</span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Videa a&nbsp;vizuály k&nbsp;našemu mraženému ovoci byly hotové rychle a&nbsp;vypadají profesionálně.“</p></blockquote>
-            <figcaption><img src="assets/clients/fruwe.png" alt="" height="28" loading="lazy"><span><b>FRUWE, s.r.o.</b></span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Šest videí na sítě přesně podle zadání. Žádné předělávání, rovnou šla ven.“</p></blockquote>
-            <figcaption><img src="assets/clients/jsemfit.png" alt="" height="28" loading="lazy"><span><b>Jsemfit.cz</b></span></figcaption>
-          </figure>
-          <figure>
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Produktové fotky a&nbsp;videa vypadají profesionálně a&nbsp;hodí se na web i&nbsp;na sítě.“</p></blockquote>
-            <figcaption><img src="assets/clients/natura-imuneco.png" alt="" height="28" loading="lazy"><span><b>NATURA IMUNECO, s.r.o.</b>, Vitestin</span></figcaption>
-          </figure>
-          <div class="q-nav">
-            <button type="button" data-q="-1" aria-label="Předchozí recenze"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
-            <button type="button" data-q="1" aria-label="Další recenze"><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
-            <span><span class="q-i">1</span> / <span class="q-n">12</span></span>
-          </div>
         </div>
       </div>
     </section>
@@ -978,24 +885,6 @@
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.rv').forEach((el) => io.observe(el));
-
-    // client quotes: rotate every 7 s, pause while hovered or focused
-    const q = document.querySelector('.quotes');
-    if (q) {
-      const figs = [...q.querySelectorAll('figure')];
-      let i = 0, paused = false;
-      q.querySelector('.q-n').textContent = figs.length;
-      const show = (n) => {
-        figs[i].classList.remove('on');
-        i = (n + figs.length) % figs.length;
-        figs[i].classList.add('on');
-        q.querySelector('.q-i').textContent = i + 1;
-      };
-      q.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => show(i + +b.dataset.q)));
-      ['mouseenter', 'focusin'].forEach((e) => q.addEventListener(e, () => paused = true));
-      ['mouseleave', 'focusout'].forEach((e) => q.addEventListener(e, () => paused = false));
-      setInterval(() => { if (!paused && !document.hidden) show(i + 1) }, 7000);
-    }
   </script>
   <!-- Cloudflare Web Analytics: cookieless page views, counts real browsers only -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ae2425b2f2ba46db842d1a4968dc9fb4"}'></script>
