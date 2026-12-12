@@ -42,9 +42,12 @@ Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v os
 - [Web pro řemeslníky](https://tadeas-ujvary.cz/web-pro-remeslniky): weby pro servisy a řemeslné firmy.
 - [Redesign webu](https://tadeas-ujvary.cz/redesign-webu): přechod z WordPressu, Webnode nebo jiné stavebnice.
 - [Automatizace a AI](https://tadeas-ujvary.cz/automatizace): automatizace přes n8n a AI.
-- [Produktové fotky a videa](https://tadeas-ujvary.cz/produktove-fotky-a-videa): vizuály a videa pro e-shopy a sítě, recenze klientů.
-- [Reference](https://tadeas-ujvary.cz/reference/): zadání, řešení a recenze ke každému webu pro klienta.
-- [Blog](https://tadeas-ujvary.cz/blog/): Web na míru, nebo WordPress?; Co má mít web řemeslníka; Co ovlivňuje cenu webu.
+- [Produktové fotky a videa](https://tadeas-ujvary.cz/produktove-fotky-a-videa): vizuály a videa pro e-shopy a sítě.
+- [Reference](https://tadeas-ujvary.cz/reference/): zadání a řešení ke každému webu pro klienta.
+- [Web pro školy a školky](https://tadeas-ujvary.cz/web-pro-skoly-a-skolky): web s administrací jídelníčku, akcí, aktualit a dokumentů.
+- [Vícejazyčný web](https://tadeas-ujvary.cz/vicejazycny-web): weby ve dvou a více jazycích.
+- [Tvorba webů Karlovy Vary](https://tadeas-ujvary.cz/tvorba-webu-karlovy-vary): weby pro firmy z Karlových Varů, Sokolova, Chebu a okolí.
+- [Blog](https://tadeas-ujvary.cz/blog/): Web na míru, nebo WordPress?; Co má mít web řemeslníka; Co ovlivňuje cenu webu; Jak dostat web do Googlu a na Seznam; Webnode, Wix, nebo web na míru?; Co si připravit před tvorbou webu; Doména a hosting; Rychlost webu.
 - [Obchodní podmínky](https://tadeas-ujvary.cz/obchodni-podminky): podmínky pro tvorbu webů, UI/UX design a automatizace, platné od 25. 11. 2026.
 
 ## Identifikace

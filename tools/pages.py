@@ -15,7 +15,7 @@ SITE = "https://tadeas-ujvary.cz"
 EMAIL = "taujvyk@gmail.com"
 PHONE = "+420723065427"
 PHONE_TXT = "+420 723 065 427"
-TODAY = "2026-12-10"
+TODAY = "2026-12-12"
 BEACON = 'ae2425b2f2ba46db842d1a4968dc9fb4'
 
 ARROW = ('<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
@@ -29,6 +29,9 @@ SERVICES = [
     ("/redesign-webu", "Redesign webu", "Nový web místo starého WordPressu nebo stavebnice."),
     ("/automatizace", "Automatizace a AI", "E-maily, tabulky, CRM a AI propojené přes n8n."),
     ("/produktove-fotky-a-videa", "Produktové fotky a videa", "Vizuály a videa pro e-shopy a sítě bez fotostudia."),
+    ("/web-pro-skoly-a-skolky", "Web pro školy a školky", "Přehledný web, na kterém si škola sama spravuje jídelníček, akce a dokumenty."),
+    ("/vicejazycny-web", "Vícejazyčný web", "Weby ve dvou a více jazycích pro firmy se zahraničními zákazníky."),
+    ("/tvorba-webu-karlovy-vary", "Tvorba webů Karlovy Vary", "Weby pro firmy z Karlových Varů a okolí, s možností osobní schůzky."),
 ]
 
 # ---------------------------------------------------------------- helpers
@@ -62,11 +65,16 @@ def faq_schema(faq, url):
     }
 
 
+def webp(name):
+    """Pages show the WebP copy; schema and og:image keep the JPG."""
+    return name.rsplit(".", 1)[0] + ".webp"
+
+
 def ref_cards(slugs):
     out = []
     for s in slugs:
         r = REFS[s]
-        out.append(f'<a class="card" href="/reference/{s}"><div class="shot"><img src="/assets/{r["img"]}" '
+        out.append(f'<a class="card" href="/reference/{s}"><div class="shot"><img src="/assets/{webp(r["img"])}" '
                    f'width="1280" height="800" loading="lazy" alt="Náhled webu {r["name"]}"></div>'
                    f'<h3>{r["name"]}</h3><p>{nb(r["short"])}</p></a>')
     return '<div class="cards">' + "".join(out) + "</div>"
@@ -128,9 +136,13 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
   <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <!-- Font served from this domain (no third-party request) -->
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {{ font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/schibsted-grotesk-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF }}
+    @font-face {{ font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/schibsted-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }}
+  </style>
   <link rel="stylesheet" href="/assets/page.css?v=1">
   <script type="application/ld+json">
 {ld}
@@ -263,7 +275,7 @@ def build_reference(slug, r):
     facts += f'<div><dt>Web</dt><dd><a class="ul" href="{r["url"]}" target="_blank" rel="noopener">{host} ↗</a></dd></div>'
     others = [s for s in REFS if s != slug][:3]
     svc = next(s for s in SERVICES if s[0] == r["service"])
-    body = (f'<div class="wrap hero-shot"><div class="shot"><img src="/assets/{r["img"]}" width="1280" height="800" '
+    body = (f'<div class="wrap hero-shot"><div class="shot"><img src="/assets/{webp(r["img"])}" width="1280" height="800" '
             f'alt="Úvodní stránka webu {r["name"]}" fetchpriority="high"></div></div>'
             + block("Projekt", f'<dl class="facts">{facts}</dl>', "")
             + block("Zadání", nb(r["task"]))
@@ -395,6 +407,75 @@ def build_services():
                            lede="Z běžné fotky produktu udělám reklamní vizuál nebo krátké video na web a sítě. Bez ateliéru a bez focení.",
                            crumbs=[("Produktové fotky a videa", path)], body=body, schema=schema, nav="/tvorba-webu",
                            hero_img="work-aivideo.jpg")))
+
+    # 6. web pro skoly a skolky
+    path = "/web-pro-skoly-a-skolky"
+    faq = [
+        ("Zvládneme si web spravovat sami?", "Ano. Administrace je udělaná jen na to, co škola opravdu mění: jídelníček, akce, aktuality a dokumenty. Vyplníte krátký formulář a uložíte, nic dalšího není potřeba umět."),
+        ("Máme web na Webnode. Přijdeme o obsah?", "Nepřijdete. Texty, fotky i dokumenty ze starého webu převezmu a roztřídím do nové struktury. Tak vznikl i web Mateřské školy Sokolov, Vrchlického 80."),
+        ("Co když něco omylem smažeme?", "U webu pro MŠ Vrchlického se každé uložení v administraci zálohuje, takže jde vrátit starší verzi."),
+        ("Načítá web něco z cizích serverů?", "Jen to, co je nutné. Fonty ukládám přímo na web a návštěvnost měřím bez cookies, takže není potřeba cookie lišta."),
+    ]
+    desc = "Web pro mateřskou školu, základní školu nebo spolek. Rodiče rychle najdou jídelníček, akce a dokumenty a škola si obsah spravuje sama, bez volání správci."
+    body = (block("Co rodiče na webu školy hledají", "<p>Rodič většinou otevře web školky z telefonu a chce jednu konkrétní věc. Proto ji má najít na jedno klepnutí z úvodní stránky:</p><ul><li><strong>Jídelníček</strong> na tento týden.</li><li><strong>Akce a termíny</strong>: besídky, výlety, ředitelská volna, zápis.</li><li><strong>Aktuality</strong> od vedení školy.</li><li><strong>Dokumenty</strong>: školní řád, přihlášky, formuláře ke stažení.</li><li><strong>Kontakt</strong> na třídy, jídelnu a vedení.</li></ul>")
+            + block("Co potřebuje škola", "<ul><li><strong>Vlastní administraci.</strong> Jídelníček, akce, aktuality a dokumenty si upravíte sami během pár minut.</li><li><strong>Zálohy.</strong> Když se něco přepíše omylem, jde se vrátit ke starší verzi.</li><li><strong>Přehlednou strukturu.</strong> Rodič, který na web přijde poprvé, se nesmí ztratit v menu.</li><li><strong>Rychlé načítání na mobilu</strong>, kde si web prohlíží většina rodičů.</li><li><strong>Ohled na soukromí.</strong> Fonty uložené na webu a měření návštěvnosti bez cookies.</li></ul>")
+            + block("Příklad: Mateřská škola Sokolov, Vrchlického 80", "<p>Školka měla web na Webnode a rodiče v něm informace hledali dlouho. Nový web má 11 stránek: o školce, vzdělávání, pro rodiče, jídelna, aktuality, akce, dokumenty a kontakt. Na úvodní stránce je rozcestník na jídelníček, kalendář akcí a zápis.</p><p>Školka si v administraci sama upravuje jídelníček včetně fotek jídel, kalendář akcí, aktuality i dokumenty. Všechen obsah z původního webu se přenesl. <a href=\"/reference/ms-vrchlickeho\">Celá reference</a></p>")
+            + block("Jak přechod probíhá", "<ol><li>Projdu současný web a sepíšu, co na něm je.</li><li>Navrhnu novou strukturu a vzhled a doladíme je spolu.</li><li>Převezmu texty, fotky a dokumenty.</li><li>Ukážu vám web na testovací adrese a vysvětlím administraci.</li><li>Přepnu doménu. Starý web běží do poslední chvíle, takže rodiče nic nepoznají.</li></ol>")
+            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Web pro školy a školky", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Web pro školy a mateřské školy s administrací | Tadeáš Ujváry", desc=desc,
+                           h1="Web pro školy a školky",
+                           lede="Web, na kterém rodiče hned najdou jídelníček, akce a dokumenty. A který si škola spravuje sama, bez volání správci.",
+                           crumbs=[("Web pro školy a školky", path)], body=body, schema=schema, nav="/tvorba-webu",
+                           hero_img="work-msvrchlickeho.jpg")))
+
+    # 7. vicejazycny web
+    path = "/vicejazycny-web"
+    faq = [
+        ("Kolik jazyků web zvládne?", "Kolik potřebujete. Dělal jsem web ve dvou jazycích pro Extreme Line a ve čtyřech pro Oblaca: česky, anglicky, německy a polsky."),
+        ("Přeložíte texty?", "Do angličtiny ano. U dalších jazyků doporučuju překlad od rodilého mluvčího nebo překladatele, hotové texty pak do webu zapracuju."),
+        ("Stačí automatický překlad v prohlížeči?", "Na čtení ano, na obchod ne. Automaticky přeloženou stránku vyhledávače v cizím jazyce nenabídnou a překlad oboru bývá nepřesný. Vlastní jazyková verze působí důvěryhodněji."),
+        ("Najdou cizí verzi zahraniční vyhledávače?", "Ano, když má každá jazyková verze vlastní adresu a web vyhledávačům řekne, které stránky k sobě patří. U webu Extreme Line je to tak nastavené pro češtinu i angličtinu."),
+    ]
+    desc = "Vícejazyčný web pro firmy se zahraničními zákazníky. Každý jazyk na vlastní adrese, přepínač na každé stránce a správné nastavení pro vyhledávače."
+    body = (block("Kdy se další jazyk vyplatí", "<ul><li>Máte zákazníky nebo partnery v zahraničí a píšou vám anglicky nebo německy.</li><li>Působíte v příhraničí a část zákazníků přijíždí z Německa nebo Polska.</li><li>Sháníte zakázky pro zahraniční firmy, které v Česku hledají dodavatele.</li><li>Zahraniční klient si vás chce ověřit a český web mu nic neřekne.</li></ul>")
+            + block("Jak vícejazyčný web stavím", "<ul><li><strong>Každý jazyk má vlastní adresu.</strong> Vyhledávače tak jazykové verze zaindexují zvlášť a nabídnou tu správnou.</li><li><strong>Přepínač jazyka na každé stránce.</strong> Návštěvník zůstane na stejné stránce, jen v jiném jazyce.</li><li><strong>Označení jazykových verzí pro vyhledávače</strong> (hreflang), aby Němec nedostal českou stránku.</li><li><strong>Přeložené i to, co není vidět:</strong> titulky, popisy pro vyhledávače, popisky obrázků a formuláře.</li><li><strong>Texty na míru délce.</strong> Německý text bývá delší než český, vzhled s tím musí počítat.</li></ul>")
+            + block("Ukázky", "<h3>Extreme Line</h3><p>Výškové práce lanovým přístupem, web česky a anglicky. Přepínač CZ/EN je na každé stránce. <a href=\"/reference/extreme-line\">Celá reference</a></p><h3>Oblaca</h3><p>Obchodní firma s partnery z různých zemí. Web je česky, anglicky, německy a polsky a firma si nabídku zboží upravuje sama v administraci. <a href=\"/reference/oblaca\">Celá reference</a></p>")
+            + block("Na co si dát pozor", "<p>Nejčastější chyba je přeložit jen úvodní stránku a zbytek nechat česky. Zahraniční návštěvník pak skončí po prvním kliknutí. Lepší je mít v cizím jazyce méně stránek, ale celé: úvod, služby, kontakt.</p><p>Druhá chyba je vlajka jako jediné označení jazyka. Angličtinu čtou i lidé mimo Británii, proto k vlajce patří i zkratka nebo název jazyka.</p>")
+            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Vícejazyčný web", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Vícejazyčný web pro firmy: čeština, angličtina, němčina | Tadeáš Ujváry", desc=desc,
+                           h1="Vícejazyčný web",
+                           lede="Web ve dvou i více jazycích pro firmy, které mají zákazníky a partnery v zahraničí. Tak, aby ho našly i zahraniční vyhledávače.",
+                           crumbs=[("Vícejazyčný web", path)], body=body, schema=schema, nav="/tvorba-webu",
+                           hero_img="work-extremeline.jpg")))
+
+    # 8. tvorba webu Karlovy Vary
+    path = "/tvorba-webu-karlovy-vary"
+    faq = [
+        ("Můžeme se potkat osobně?", "Ano. Sídlím v Karlových Varech, takže s firmami z Varů a okolí se rád sejdu. Když je to pro vás pohodlnější, vyřešíme všechno e-mailem a po telefonu."),
+        ("Děláte weby i pro firmy ze Sokolova, Chebu nebo Ostrova?", "Ano, pro celý Karlovarský kraj. Pro Mateřskou školu Sokolov, Vrchlického 80 jsem dělal nový web s administrací."),
+        ("Pomůžete i s Googlem a Firmy.cz?", "Ano. Web přihlásím do Google Search Console a Seznam Webmaster a poradím s firemním profilem na Googlu a zápisem na Firmy.cz. U místních firem je to stejně důležité jako web."),
+        ("Kolik web stojí?", "Záleží na rozsahu. Pošlete pár vět o firmě a dostanete nabídku s pevnou cenou. Co cenu ovlivňuje, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
+    ]
+    desc = "Tvorba webových stránek v Karlových Varech a okolí. Weby na míru pro firmy, řemeslníky a školy ze Sokolova, Chebu, Ostrova a celého Karlovarského kraje."
+    body = (block("Web od někoho z Varů", "<p>Jsem z Karlových Varů a weby dělám sám: navrhnu je, naprogramuju a spustím na vaší doméně. Nejste u agentury, kde zakázku předává obchodník grafikovi a ten programátorovi. Celou dobu mluvíte se mnou.</p><p>S firmami z Varů a okolí se můžu sejít osobně. Podívám se, co děláte, a web pak nevypadá jako šablona, ale jako vaše firma.</p>")
+            + block("Pro koho weby dělám", "<ul><li><strong>Řemeslníci a servisy.</strong> Web, který vede k telefonátu. Víc na stránce <a href=\"/web-pro-remeslniky\">Web pro řemeslníky</a>.</li><li><strong>Firmy a živnostníci.</strong> Prezentace služeb, reference a poptávka. Víc na stránce <a href=\"/tvorba-webu\">Tvorba webů na míru</a>.</li><li><strong>Školy, školky a spolky.</strong> Web s administrací, kterou zvládne každý. Víc na stránce <a href=\"/web-pro-skoly-a-skolky\">Web pro školy a školky</a>.</li><li><strong>Firmy se starým webem.</strong> Přechod z WordPressu nebo Webnode. Víc na stránce <a href=\"/redesign-webu\">Redesign webu</a>.</li></ul>")
+            + block("Kde působím", "<p>Karlovy Vary, Sokolov, Cheb, Ostrov, Chodov, Nejdek, Mariánské Lázně, Františkovy Lázně, Aš a další města Karlovarského kraje. A na dálku pro firmy z celé republiky.</p>")
+            + block("Aby vás v kraji našli", "<p>Místní zákazník hledá „instalatér Sokolov“ nebo „kadeřnictví Karlovy Vary“. Aby našel vás, musí web vyhledávačům jasně říct, co děláte a kde. U každého webu proto řeším:</p><ul><li>obor a města, kde působíte, v textu i ve strukturovaných datech,</li><li>přihlášení webu do Google Search Console a Seznam Webmaster,</li><li>rychlé načítání na mobilu,</li><li>firemní profil na Googlu a zápis na Firmy.cz, se kterými poradím.</li></ul>")
+            + block("Ukázka z regionu", "<p>Mateřská škola Sokolov, Vrchlického 80 přešla z Webnode na vlastní web. Rodiče na něm hned najdou jídelníček, akce a zápis a školka si obsah spravuje sama. <a href=\"/reference/ms-vrchlickeho\">Celá reference</a></p>" + ref_cards(["ms-vrchlickeho", "extreme-line", "plynoservis-wilkes"]) + '<p style="margin-top:28px"><a class="ul" href="/reference/">Všechny reference</a></p>')
+            + block("Časté otázky", faq_html(faq), ""))
+    local_schema = service_schema(path, "Tvorba webových stránek Karlovy Vary", desc, "Tvorba webových stránek")
+    local_schema["areaServed"] = [{"@type": "City", "name": c} for c in
+                                  ["Karlovy Vary", "Sokolov", "Cheb", "Ostrov", "Chodov", "Nejdek", "Mariánské Lázně", "Františkovy Lázně", "Aš"]] \
+        + [{"@type": "AdministrativeArea", "name": "Karlovarský kraj"}]
+    schema = [local_schema, faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Tvorba webových stránek Karlovy Vary a okolí | Tadeáš Ujváry", desc=desc,
+                           h1="Tvorba webových stránek v Karlových Varech",
+                           lede="Weby na míru pro firmy, řemeslníky a školy z Karlových Varů, Sokolova, Chebu a celého kraje. Navrhnu, naprogramuju a spustím. A když chcete, sejdeme se osobně.",
+                           crumbs=[("Tvorba webů Karlovy Vary", path)], body=body, schema=schema, nav="/tvorba-webu")))
     return out
 
 # ---------------------------------------------------------------- blog
@@ -447,33 +528,116 @@ ARTICLES = {
             ("Jak získat přesnou cenu", "<p>Pošlete mi pár vět: co firma dělá, co má web umět, jestli máte texty a fotky a jestli potřebujete administraci. Do nabídky napíšu pevnou cenu a co přesně za ni dostanete. Nezávazně.</p><p>Jak weby stavím, najdete na stránce <a href=\"/tvorba-webu\">Tvorba webů na míru</a>.</p>"),
         ],
     },
+    "jak-dostat-web-do-googlu-a-seznamu": {
+        "nav": "Jak dostat web do Googlu a na Seznam", "date": "2026-12-12",
+        "title": "Jak dostat nový web do Googlu a na Seznam",
+        "desc": "Nový web se ve vyhledávačích neobjeví sám. Postup krok za krokem: Google Search Console, Seznam Webmaster, sitemap, IndexNow, firemní profil a Firmy.cz.",
+        "lede": "Spustili jste web a ve vyhledávání není? To je normální. Vyhledávače o něm zatím nevědí. Tady je postup, jak jim to říct.",
+        "body": [
+            ("Proč se nový web neobjeví hned", "<p>Google i Seznam web najdou až ve chvíli, kdy na něj narazí jejich robot. Na novou doménu nevede žádný odkaz, takže robot nemá kudy přijít. Čekat můžete týdny. Nebo jim o webu řeknete sami, což zabere půl hodiny.</p>"),
+            ("1. Google Search Console", "<p>Search Console je bezplatný nástroj Googlu pro majitele webů. Přidáte v něm svou doménu a ověříte, že je vaše, nejčastěji záznamem u registrátora domény nebo souborem nahraným na web.</p><p>Pak odešlete mapu webu (sitemap) a u hlavních stránek požádáte o indexování přes Kontrolu adresy URL. Google stránky obvykle projde během několika dní.</p>"),
+            ("2. Seznam Webmaster", "<p>V Česku hledá část lidí pořád na Seznamu, u starších zákazníků a u místních služeb to bývá hodně znát. Seznam má vlastní nástroj Seznam Webmaster. Postup je stejný: přidat web, ověřit vlastnictví a odeslat sitemapu.</p>"),
+            ("3. Sitemap a robots.txt", "<p>Sitemap je seznam všech stránek webu ve formátu, kterému vyhledávače rozumí. Soubor robots.txt jim říká, kam smí a kde sitemapu najdou. Oba soubory mají být na webu od prvního dne.</p><p>Častá chyba po spuštění: na webu zůstane zákaz indexování z doby, kdy se web teprve stavěl. Vyhledávače ho pak poslušně ignorují.</p>"),
+            ("4. IndexNow", "<p>IndexNow je způsob, jak vyhledávači poslat zprávu „tahle stránka je nová nebo se změnila“. Podporuje ho Seznam i Bing. Google ho nepoužívá, tam platí Search Console. U webů, kde se obsah mění, se vyplatí IndexNow zapojit, změny se pak ve výsledcích objeví rychleji.</p>"),
+            ("5. Firemní profil na Googlu a Firmy.cz", "<p>U místních firem přichází velká část zákazníků z map, ne z klasických výsledků. Založte si firemní profil na Googlu a zápis na Firmy.cz, vyplňte je celé a přidejte odkaz na web. Je to zdarma a vyhledávače díky tomu vědí, že web patří skutečné firmě na konkrétní adrese.</p>"),
+            ("6. Odkazy odjinud", "<p>Každý odkaz z jiného webu je pro vyhledávač cesta k vám i doporučení. Začněte tím, co je po ruce: profil na sociálních sítích, oborové katalogy, web dodavatele nebo partnera, stránka obce se seznamem místních firem.</p>"),
+            ("Jak dlouho to trvá", "<p>První stránky se v Googlu obvykle objeví během několika dní, na Seznamu to bývá o něco déle. Dobré pozice na obecná slova jako „instalatér“ ale přicházejí postupně, v řádu měsíců. Rychleji se web prosadí na konkrétní dotazy, třeba „servis plynových kotlů Poděbrady“. Proto má být na webu jasně napsaný obor a oblast.</p>"),
+            ("Jak to dělám já", "<p>Každý web, který spouštím, přihlásím do Google Search Console a Seznam Webmaster, odešlu sitemapu a zkontroluju, že se stránky indexují. Víc na stránce <a href=\"/tvorba-webu\">Tvorba webů na míru</a>.</p>"),
+        ],
+    },
+    "stavebnice-nebo-web-na-miru": {
+        "nav": "Webnode, Wix, nebo web na míru?", "date": "2026-12-12",
+        "title": "Webnode, Wix, nebo web na míru? Kdy stačí stavebnice",
+        "desc": "Srovnání webových stavebnic jako Webnode nebo Wix s webem na míru: cena, rychlost, omezení a přenositelnost. Kdy stavebnice stačí a kdy už brzdí.",
+        "lede": "Stavebnice slibují web za odpoledne a bez programátora. Někdy je to přesně to, co potřebujete. A někdy vás po roce začne brzdit.",
+        "body": [
+            ("Kdy stavebnice stačí", "<p>Začínáte, nemáte rozpočet a potřebujete hlavně někam napsat kontakt a otevírací dobu. Stavebnice jako Webnode nebo Wix vám dá web rychle a levně a nic se na něm nerozbije. Na první rok podnikání je to rozumná volba.</p>"),
+            ("Kde stavebnice naráží", "<ul><li><strong>Platíte pořád.</strong> Vlastní doména a web bez reklamy bývají jen v placeném tarifu. Za pár let zaplatíte podobně jako za web na míru.</li><li><strong>Vzhled ze šablony.</strong> Stejnou šablonu používají stovky dalších webů. Úpravy mimo šablonu jsou těžké nebo nejdou vůbec.</li><li><strong>Rychlost.</strong> Stavebnice načítá kód pro všechny funkce, i ty, které nepoužíváte. Na mobilu je to znát.</li><li><strong>Web nejde odnést.</strong> Hotový web obvykle nevyexportujete a nepřenesete jinam. Když chcete odejít, začínáte znovu.</li><li><strong>Struktura podle stavebnice, ne podle vás.</strong> Jídelníček, katalog nebo vlastní administrace se do šablony často nevejdou.</li></ul>"),
+            ("Co je jinak u webu na míru", "<ul><li>Platíte za vytvoření, provoz bývá levný.</li><li>Vzhled i struktura vycházejí z toho, co vaši zákazníci na webu hledají.</li><li>Web obsahuje jen to, co potřebuje, takže je rychlý.</li><li>Kód i doména jsou vaše. Web jde přenést k jinému dodavateli.</li></ul><p>Nevýhoda je vyšší cena na začátku a to, že větší změny struktury dělá vývojář.</p>"),
+            ("Příklad z praxe", "<p>Mateřská škola Sokolov, Vrchlického 80 měla web na Webnode. Informace na něm byly, ale rodiče je hledali dlouho. Nový web má úvodní rozcestník na jídelníček, akce a zápis a školka si v administraci sama mění jídelníček, aktuality i dokumenty. Obsah ze starého webu se přenesl celý. <a href=\"/reference/ms-vrchlickeho\">Celá reference</a></p>"),
+            ("Jak poznat, že jste ze stavebnice vyrostli", "<ul><li>Web se na mobilu načítá dlouho.</li><li>Chcete něco změnit a stavebnice to neumí.</li><li>Zákazníci volají s otázkami, na které má odpovídat web.</li><li>Stydíte se web poslat větší firmě nebo úřadu.</li><li>Platíte tarif a pořád narážíte na limity.</li></ul>"),
+            ("Jak přejít", "<p>Přechod neznamená začít od nuly. Texty, fotky a dokumenty se převezmou, staré adresy se přesměrují na nové a doména zůstane stejná. Starý web běží, dokud nový není hotový. Jak to probíhá, popisuju na stránce <a href=\"/redesign-webu\">Redesign webu</a>.</p>"),
+        ],
+    },
+    "co-pripravit-pred-tvorbou-webu": {
+        "nav": "Co si připravit před tvorbou webu", "date": "2026-12-12",
+        "title": "Co si připravit, než si objednáte web",
+        "desc": "Kontrolní seznam podkladů pro nový web: cíl webu, texty, fotky, logo, doména a přístupy. Co mít připravené, aby web vznikl rychleji a levněji.",
+        "lede": "Web vzniká rychleji a vyjde levněji, když má dodavatel od začátku dobré podklady. Tohle si připravte. A když něco nemáte, nevadí, jen je dobré to vědět předem.",
+        "body": [
+            ("1. Co má web dělat", "<p>Jedna věta stačí: „Chci, aby mi lidé z okolí volali kvůli opravě kotle.“ Nebo: „Chci, aby si pořadatel akce vybral atrakci a poslal poptávku.“ Podle toho se rozhoduje všechno ostatní, od struktury po to, co bude na první obrazovce.</p>"),
+            ("2. Kdo jsou vaši zákazníci", "<p>Jiný web potřebuje firma, která prodává firmám, a jiný řemeslník, kterému volají lidé z ulice. Napište, kdo k vám chodí, odkud je a na co se nejčastěji ptá. Z těch otázek často vznikne polovina obsahu.</p>"),
+            ("3. Texty", "<p>Nemusíte psát hotové texty. Stačí body: co děláte, pro koho, kde, čím se lišíte. Hodí se i ceník nebo aspoň orientační ceny, pokud je chcete zveřejnit. Texty z bodů napíše nebo učeše ten, kdo web dělá.</p>"),
+            ("4. Fotky", "<p>Nejlépe fungují skutečné fotky: vaše práce, provozovna, lidé, auto s logem. Stačí z telefonu, když jsou ostré a je na nich vidět, co děláte. Fotobanka je až poslední možnost, zákazník ji pozná.</p>"),
+            ("5. Logo a barvy", "<p>Pokud máte logo, pošlete ho v co nejlepší kvalitě, ideálně jako vektorový soubor (SVG, PDF nebo AI). Pokud logo nemáte, web se dá postavit i na dobře zvoleném písmu a názvu firmy.</p>"),
+            ("6. Doména a přístupy", "<p>Zjistěte, jestli máte doménu, u koho je registrovaná a na koho je napsaná. Pokud máte starý web, budou potřeba přístupy k němu a k doméně. Víc v článku <a href=\"/blog/domena-a-hosting\">Doména a hosting: co si pohlídat</a>.</p>"),
+            ("7. Weby, které se vám líbí", "<p>Dva nebo tři odkazy na weby, které se vám líbí, a pár slov proč. Klidně z jiného oboru. Dodavateli to řekne víc než dlouhý popis.</p>"),
+            ("8. Kdo bude web měnit", "<p>Budou na webu aktuality, akce nebo nabídka, která se mění? Pak se vyplatí administrace. Pokud se web změní jednou za rok, je levnější napsat dodavateli.</p>"),
+            ("Když nic z toho nemáte", "<p>Stačí napsat pár vět o firmě. Zbytek se dá projít po telefonu a podklady doplnit postupně. Co všechno ovlivní cenu, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>.</p>"),
+        ],
+    },
+    "domena-a-hosting": {
+        "nav": "Doména a hosting: co si pohlídat", "date": "2026-12-12",
+        "title": "Doména a hosting: co si pohlídat, aby web patřil vám",
+        "desc": "Rozdíl mezi doménou a hostingem, na koho má být doména napsaná, jaké přístupy chtít od dodavatele a jak nepřijít o web ani o e-maily.",
+        "lede": "Firmy nejčastěji nepřijdou o web kvůli hackerům, ale kvůli tomu, že doména je napsaná na někoho jiného. Co si pohlídat hned na začátku.",
+        "body": [
+            ("Doména a hosting nejsou totéž", "<p><strong>Doména</strong> je adresa, třeba vasefirma.cz. Platí se ročně a je to to nejcennější, co na internetu máte. <strong>Hosting</strong> je místo, kde jsou uložené soubory webu. Web se dá přestěhovat na jiný hosting během chvíle. Doménu, kterou vám někdo nevydá, nahradit nejde.</p>"),
+            ("Doména má být napsaná na vás", "<p>U domén .cz vede registr sdružení CZ.NIC a u každé domény je uvedený držitel. Držitelem máte být vy nebo vaše firma, ne agentura, známý ani bývalý správce webu. Ověříte to ve veřejném vyhledávání na webu nic.cz.</p><p>Pokud je doména napsaná na někoho jiného, požádejte o převod, dokud jsou vztahy dobré. Je to běžná věc a zabere pár minut.</p>"),
+            ("Přístupy, které máte mít", "<ul><li>Účet u registrátora, kde je doména vedená.</li><li>Přístup k nastavení DNS, tedy k tomu, kam doména míří.</li><li>Přístup k hostingu nebo platformě, kde web běží.</li><li>Zdrojové soubory webu, pokud jste si je zaplatili.</li><li>Přístupy k e-mailovým schránkám na doméně.</li></ul><p>Hesla si uložte na jedno bezpečné místo. Až budete chtít změnit dodavatele, ušetří to týdny.</p>"),
+            ("E-maily na doméně", "<p>Adresa jmeno@vasefirma.cz působí lépe než bezplatná schránka. E-maily ale bývají navázané na doménu a někdy i na hosting. Při stěhování webu se proto vždy ptejte, co se stane s poštou. Správně udělané stěhování se e-mailů nedotkne.</p>"),
+            ("Hlídejte si platnost", "<p>Doména se platí předem na rok nebo déle. Když platba propadne, web i e-maily přestanou fungovat a po čase si doménu může zaregistrovat někdo jiný. Zapněte si automatické prodlužování a upozornění posílejte na e-mail, který opravdu čtete.</p>"),
+            ("Na co se zeptat dodavatele", "<ul><li>Na koho bude doména napsaná?</li><li>Kde web poběží a kolik stojí provoz ročně?</li><li>Dostanu přístupy a zdrojové soubory?</li><li>Co se stane, když budu chtít odejít jinam?</li></ul><p>Dobrý dodavatel na to odpoví bez vytáček.</p>"),
+            ("Jak to dělám já", "<p>Web spouštím na doméně klienta a doména zůstává jeho. Když se web stěhuje, hlídám i e-maily a formuláře. Firmě ATP HEAT jsem takhle přestěhoval web na nový hosting a upravil formulář, aby poptávky chodily dál. Víc na stránce <a href=\"/redesign-webu\">Redesign webu</a>.</p>"),
+        ],
+    },
+    "rychlost-webu": {
+        "nav": "Rychlost webu: jak ji změřit", "date": "2026-12-12",
+        "title": "Rychlost webu: proč na ní záleží a jak ji změřit",
+        "desc": "Pomalý web stojí zákazníky i pozice ve vyhledávání. Jak rychlost změřit zdarma v PageSpeed Insights, co znamenají LCP, INP a CLS a co web nejčastěji zpomaluje.",
+        "lede": "Když se web načítá dlouho, lidé odejdou dřív, než uvidí, co nabízíte. Rychlost si přitom každý změří sám a zdarma.",
+        "body": [
+            ("Proč na rychlosti záleží", "<p>Většina lidí dnes otevírá weby z telefonu, často na mobilních datech. Každá vteřina čekání navíc znamená, že část z nich klikne zpět a zkusí konkurenci. Rychlost navíc Google používá jako jeden ze signálů při řazení výsledků.</p>"),
+            ("Jak rychlost změřit", "<p>Otevřete nástroj PageSpeed Insights od Googlu (pagespeed.web.dev), vložte adresu webu a spusťte test. Dívejte se hlavně na záložku pro mobil. Výsledkem je skóre od 0 do 100 a několik konkrétních čísel.</p><p>Skóre nad 90 je výborné, mezi 50 a 89 je co zlepšovat, pod 50 je web pomalý.</p>"),
+            ("Co znamenají ty zkratky", "<ul><li><strong>LCP</strong> říká, za jak dlouho se zobrazí největší prvek stránky, obvykle hlavní fotka nebo nadpis. Dobrá hodnota je do 2,5 vteřiny.</li><li><strong>INP</strong> měří, jak rychle web reaguje na klepnutí. Dobrá hodnota je do 200 milisekund.</li><li><strong>CLS</strong> hlídá, jestli obsah při načítání neposkakuje. Znáte to: chcete klepnout na tlačítko a to uskočí. Dobrá hodnota je do 0,1.</li></ul>"),
+            ("Co web nejčastěji zpomaluje", "<ul><li><strong>Velké fotky.</strong> Fotka přímo z foťáku má několik megabajtů. Na web stačí zlomek.</li><li><strong>Pluginy a šablony.</strong> Každý plugin přidává kód, který se načítá na každé stránce, i když ho nepotřebuje.</li><li><strong>Cizí skripty.</strong> Chatovací okna, sledovací kódy, vložené mapy a videa.</li><li><strong>Písma.</strong> Pět řezů písma načítaných z cizího serveru.</li><li><strong>Levný hosting.</strong> Server, který odpovídá pomalu, nezachrání ani dobře napsaný web.</li></ul>"),
+            ("Co s tím jde udělat", "<p>Fotky zmenšit a uložit v úsporném formátu. Odstranit pluginy a skripty, které nikdo nepoužívá. Videa a mapy načítat až ve chvíli, kdy k nim návštěvník dojde. U starého webu na těžké šabloně ale úpravy pomůžou jen částečně a rychlejší cesta bývá postavit web znovu a čistě.</p>"),
+            ("Jak to dělám já", "<p>Weby píšu od nuly, takže obsahují jen kód, který opravdu potřebují. Fotky zmenšuju pro mobil a písma ukládám přímo na web. Proč nepoužívám WordPress, vysvětluju v článku <a href=\"/blog/web-na-miru-nebo-wordpress\">Web na míru, nebo WordPress?</a></p>"),
+        ],
+    },
 }
+
+
+def cz_date(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)}. {int(m)}. {y}"
 
 
 def build_article(slug, a):
     path = f"/blog/{slug}"
     body = "".join(block(h, nb(b)) for h, b in a["body"])
-    others = [(f"/blog/{s}", o["nav"], o["lede"]) for s, o in ARTICLES.items() if s != slug]
+    others = [(f"/blog/{s}", o["nav"], o["lede"]) for s, o in ARTICLES.items() if s != slug][:4]
     body += block("Další články", link_list(others), "")
     schema = [{
         "@type": "BlogPosting", "@id": f"{SITE}{path}#article", "headline": a["title"], "description": a["desc"],
         "url": SITE + path, "mainEntityOfPage": {"@id": f"{SITE}{path}#webpage"}, "inLanguage": "cs-CZ",
-        "datePublished": TODAY, "dateModified": TODAY, "image": f"{SITE}/og.png",
+        "datePublished": a.get("date", "2026-12-10"), "dateModified": a.get("date", "2026-12-10"), "image": f"{SITE}/og.png",
         "author": {"@id": f"{SITE}/#person"}, "publisher": {"@id": f"{SITE}/#person"},
     }]
     return path, page(path=path, title=f"{a['title']} | Tadeáš Ujváry", desc=a["desc"], h1=a["title"],
                       lede=a["lede"], crumbs=[("Blog", "/blog/"), (a["nav"], path)], body=body, schema=schema,
-                      nav="/blog/", meta="Tadeáš Ujváry · 10. 12. 2026", og_type="article")
+                      nav="/blog/", meta="Tadeáš Ujváry · " + cz_date(a.get("date", "2026-12-10")), og_type="article")
 
 
 def build_blog_index():
     path = "/blog/"
-    items = [(f"/blog/{s}", a["title"], a["lede"]) for s, a in ARTICLES.items()]
+    newest = sorted(ARTICLES.items(), key=lambda kv: kv[1].get("date", "2026-12-10"), reverse=True)
+    items = [(f"/blog/{s}", a["title"], a["lede"]) for s, a in newest]
     schema = [{"@type": "Blog", "@id": f"{SITE}{path}#blog", "name": "Blog Tadeáše Ujváryho", "inLanguage": "cs-CZ",
                "author": {"@id": f"{SITE}/#person"},
                "blogPost": [{"@id": f"{SITE}/blog/{s}#article"} for s in ARTICLES]}]
     return path, page(path=path, title="Blog o webech pro firmy | Tadeáš Ujváry",
-                      desc="Články o tvorbě webů pro firmy a řemeslníky: WordPress nebo web na míru, co má mít web řemeslníka a co ovlivňuje cenu webu.",
+                      desc="Články o webech pro firmy a řemeslníky: cena webu, WordPress a stavebnice, doména a hosting, rychlost webu a jak dostat web do Googlu a na Seznam.",
                       h1="Blog", lede="Krátké články pro firmy, které řeší nový web. Bez žargonu.",
                       crumbs=[("Blog", path)], body=block("Články", link_list(items), ""), schema=schema, nav="/blog/")
 
