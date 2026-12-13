@@ -15,7 +15,7 @@ SITE = "https://tadeas-ujvary.cz"
 EMAIL = "taujvyk@gmail.com"
 PHONE = "+420723065427"
 PHONE_TXT = "+420 723 065 427"
-TODAY = "2026-12-12"
+TODAY = "2026-12-13"
 BEACON = 'ae2425b2f2ba46db842d1a4968dc9fb4'
 
 ARROW = ('<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
@@ -28,6 +28,7 @@ SERVICES = [
     ("/web-pro-remeslniky", "Web pro řemeslníky", "Weby pro servisy a řemeslné firmy, které mají přinášet telefonáty."),
     ("/redesign-webu", "Redesign webu", "Nový web místo starého WordPressu nebo stavebnice."),
     ("/automatizace", "Automatizace a AI", "E-maily, tabulky, CRM a AI propojené přes n8n."),
+    ("/aplikace-na-miru", "Aplikace na míru", "Zakázky, nabídky, faktury a připomínky v mobilu pro řemeslníky a malé firmy."),
     ("/produktove-fotky-a-videa", "Produktové fotky a videa", "Vizuály a videa pro e-shopy a sítě bez fotostudia."),
     ("/web-pro-skoly-a-skolky", "Web pro školy a školky", "Přehledný web, na kterém si škola sama spravuje jídelníček, akce a dokumenty."),
     ("/vicejazycny-web", "Vícejazyčný web", "Weby ve dvou a více jazycích pro firmy se zahraničními zákazníky."),
@@ -388,6 +389,29 @@ def build_services():
                            h1="Automatizace a AI pro firmy",
                            lede="Práci, kterou dnes někdo dělá ručně pořád dokola, nechám běžet samu. Propojím e-maily, tabulky, CRM a AI přes n8n.",
                            crumbs=[("Automatizace a AI", path)], body=body, schema=schema, nav="/tvorba-webu")))
+
+    # 4b. aplikace na miru
+    path = "/aplikace-na-miru"
+    faq = [
+        ("Kolik aplikace stojí?", "Záleží na tom, co má umět. Po krátkém hovoru vám pošlu nabídku s cenou. Začít se dá malou první verzí s tím nejdůležitějším a další věci přidávat postupně."),
+        ("Musím si něco instalovat?", "Ne. Aplikace běží v prohlížeči na mobilu i v počítači. Na telefonu si ji přidáte na plochu a otevírá se jako běžná aplikace, bez App Storu a Google Play."),
+        ("Komu patří data?", "Vám. Data jsou zálohovaná a kdykoliv je můžete vyexportovat, třeba do Excelu."),
+        ("Je to jen pro řemeslníky?", "Ne. Stejně to funguje pro salony, autoservisy, úklidové firmy, e-shopy nebo kancelář. Všude, kde se něco eviduje ručně a pořád dokola."),
+        ("Už používám fakturační program. Musím ho opustit?", "Nemusíte. Pokud vám stačí faktury, hotový program jako Fakturoid nebo iDoklad vám klidně doporučím. Aplikaci na míru se dá na takový program napojit, aby se nic nepřepisovalo dvakrát."),
+    ]
+    desc = "Aplikace na míru pro řemeslníky a malé firmy: zakázky, cenové nabídky a faktury z mobilu, fotky, připomínky servisů a revizí, objednávky z webu. Pro firmy z celé ČR."
+    body = (block("Co může aplikace umět", "<ul><li><strong>Nabídka a faktura z mobilu.</strong> U zákazníka nakliknete práci a materiál, přidáte fotky a pošlete hotové PDF. Když souhlasí, jedním klepnutím z nabídky uděláte fakturu.</li><li><strong>Zakázky na jednom místě.</strong> Adresa, kontakt, stav, poznámky a fotky před a po. Žádné hledání v Excelu, WhatsAppu a papírech.</li><li><strong>Připomínky.</strong> Kdy komu končí servis nebo revize, na kterou nabídku zákazník ještě neodpověděl, která faktura není zaplacená.</li><li><strong>Objednávky z webu.</strong> Zákazník vyplní formulář nebo si vybere termín v kalendáři, přiloží fotku problému a vy to máte rovnou v aplikaci.</li><li><strong>Lidé v terénu.</strong> Každý vidí svoje zakázky na den, zapíše hodiny a materiál a nafotí hotovou práci. Vy máte přehled bez telefonování.</li><li><strong>Sklad a materiál.</strong> Co máte na skladě, co dochází a co je potřeba objednat.</li></ul><p>Aplikace nemusí umět všechno. Udělám jen to, co opravdu použijete.</p>")
+            + block("Proč na míru", "<p>Velké programy umí stovky funkcí a vy jich použijete pět. Aplikace na míru má jen ty obrazovky, které potřebujete, a pojmenované tak, jak mluvíte ve vaší firmě. Nemusíte se ji učit a nemusíte měnit to, jak pracujete.</p><p>Pokud vám stačí faktury, řeknu vám to rovnou a doporučím hotový fakturační program. Ušetříte.</p>")
+            + block("Jak postupuju", "<ol><li>Zavoláme si nebo se potkáme a popíšete mi, jak teď pracujete a co vás zdržuje.</li><li>Navrhnu obrazovky a pošlu klikací návrh, který si vyzkoušíte v telefonu.</li><li>Postavím první verzi s tím nejdůležitějším a vyzkoušíte ji v práci.</li><li>Podle zkušeností ji doladíme a další funkce přidáváme, až když dávají smysl.</li></ol>")
+            + block("Na čem stavím", "<p>Aplikace píšu jako webové aplikace v <strong>Next.js</strong> s databází v <strong>Supabase</strong> a provozuju je na <strong>Cloudflare</strong>. Fungují v mobilu i v počítači, data jsou zálohovaná a přístup mají jen lidé, kterým ho dáte. Opakovanou práci kolem aplikace, třeba e-maily nebo tabulky, umím napojit přes <a href=\"/automatizace\">automatizace v n8n</a>.</p>")
+            + block("Moje vlastní projekty", "<ul><li><strong>MyLeady</strong> hlídá inzeráty samoprodejců, ocení nemovitost vůči trhu a připraví makléři oslovení.</li><li><strong>CopyCzech</strong> píše popisky produktů a SEO texty pro české e-shopy, včetně hromadných XML feedů pro Heureku a Zboží.cz.</li></ul>")
+            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Aplikace na míru pro řemeslníky a malé firmy", desc, "Vývoj softwaru na míru"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Aplikace na míru pro řemeslníky a malé firmy | Tadeáš Ujváry", desc=desc,
+                           h1="Aplikace na míru pro řemeslníky a malé firmy",
+                           lede="Zakázky, nabídky, faktury, fotky a termíny v jedné aplikaci v mobilu i v počítači. Udělám ji podle toho, jak opravdu pracujete, takže se nemusíte učit velký program.",
+                           crumbs=[("Aplikace na míru", path)], body=body, schema=schema, nav="/tvorba-webu")))
 
     # 5. produktove fotky a videa
     path = "/produktove-fotky-a-videa"

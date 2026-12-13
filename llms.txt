@@ -42,6 +42,7 @@ Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v os
 - [Web pro řemeslníky](https://tadeas-ujvary.cz/web-pro-remeslniky): weby pro servisy a řemeslné firmy.
 - [Redesign webu](https://tadeas-ujvary.cz/redesign-webu): přechod z WordPressu, Webnode nebo jiné stavebnice.
 - [Automatizace a AI](https://tadeas-ujvary.cz/automatizace): automatizace přes n8n a AI.
+- [Aplikace na míru](https://tadeas-ujvary.cz/aplikace-na-miru): webové aplikace pro řemeslníky a malé firmy (zakázky, nabídky, faktury, připomínky).
 - [Produktové fotky a videa](https://tadeas-ujvary.cz/produktove-fotky-a-videa): vizuály a videa pro e-shopy a sítě.
 - [Reference](https://tadeas-ujvary.cz/reference/): zadání a řešení ke každému webu pro klienta.
 - [Web pro školy a školky](https://tadeas-ujvary.cz/web-pro-skoly-a-skolky): web s administrací jídelníčku, akcí, aktualit a dokumentů.
