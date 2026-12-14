@@ -17,6 +17,8 @@ PHONE = "+420723065427"
 PHONE_TXT = "+420 723 065 427"
 GITHUB = "https://github.com/TadeasUjvary"
 FIRMY = "https://www.firmy.cz/detail/14112439-tadeas-ujvary-karlovy-vary-bohatice.html"
+LINKEDIN = "https://www.linkedin.com/in/tadeas-ujvary"
+DEVTO = "https://dev.to/tadeasujvary"
 BEACON = 'ae2425b2f2ba46db842d1a4968dc9fb4'
 
 # Sitemap lastmod for the hand-written pages. Generated pages carry their own date (UPDATED,
@@ -38,7 +40,7 @@ PERSON = {
     "image": {"@type": "ImageObject", "url": f"{SITE}/assets/portrait.webp", "width": 1464, "height": 1500,
               "caption": "Tadeáš Ujváry"},
     "jobTitle": "Web developer a designér", "worksFor": {"@id": f"{SITE}/#business"},
-    "knowsLanguage": ["cs", "en"], "sameAs": [GITHUB, FIRMY],
+    "knowsLanguage": ["cs", "en"], "sameAs": [GITHUB, LINKEDIN, DEVTO, FIRMY],
 }
 BUSINESS = {
     "@type": "ProfessionalService", "@id": f"{SITE}/#business", "name": "Tadeáš Ujváry",
@@ -279,7 +281,7 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
       <div><h2>Služby</h2><ul>{footer_services}</ul></div>
       <div><h2><a href="/reference/">Reference</a></h2><ul>{footer_refs}</ul></div>
       <div><h2><a href="/blog/">Blog</a></h2><ul>{footer_blog}</ul></div>
-      <div><h2>Tadeáš Ujváry</h2><ul><li><a href="/">Hlavní stránka</a></li><li><a href="/o-mne">O mně</a></li><li><a href="/obchodni-podminky">Obchodní podmínky</a></li><li><a href="{GITHUB}" rel="me noopener" target="_blank">GitHub</a></li></ul></div>
+      <div><h2>Tadeáš Ujváry</h2><ul><li><a href="/">Hlavní stránka</a></li><li><a href="/o-mne">O mně</a></li><li><a href="/obchodni-podminky">Obchodní podmínky</a></li><li><a href="{GITHUB}" rel="me noopener" target="_blank">GitHub</a></li><li><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a></li></ul></div>
     </div>
     <address class="wrap legal">© 2026 Tadeáš Ujváry, IČO 23468165, Dubová 470/5, Bohatice, 360 04 Karlovy Vary. Fyzická osoba podnikající dle živnostenského zákona. Neplátce DPH.</address>
   </footer>
@@ -828,6 +830,8 @@ def build_about():
                 ("Jazyky", "Čeština, angličtina")]), "")
             + block("Kde mě najdete", facts([
                 ("GitHub", f'<a class="ul" href="{GITHUB}" target="_blank" rel="me noopener">github.com/TadeasUjvary ↗</a>'),
+                ("LinkedIn", f'<a class="ul" href="{LINKEDIN}" target="_blank" rel="me noopener">linkedin.com/in/tadeas-ujvary ↗</a>'),
+                ("dev.to", f'<a class="ul" href="{DEVTO}" target="_blank" rel="me noopener">dev.to/tadeasujvary ↗</a>'),
                 ("Firmy.cz", f'<a class="ul" href="{FIRMY}" target="_blank" rel="noopener">Tadeáš Ujváry, Karlovy Vary ↗</a>'),
                 ("E-mail", f'<a class="ul" href="mailto:{EMAIL}">{EMAIL}</a>'),
                 ("Telefon", f'<a class="ul" href="tel:{PHONE}">{PHONE_TXT}</a>')]), "")
