@@ -29,6 +29,8 @@ jobs:
         if: steps.token.outputs.ok
         with:
           persist-credentials: false
+          # Full history, so the IndexNow step can diff against the previous push.
+          fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: steps.token.outputs.ok
         with:
@@ -37,3 +39,19 @@ jobs:
         if: steps.token.outputs.ok
         run: |
           npx --yes wrangler@4 deploy
+      # Ping IndexNow with the pages this push changed. A failed ping must not fail the deploy.
+      - name: IndexNow (Bing, Seznam)
+        if: steps.token.outputs.ok && github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || { echo "No previous commit to diff against, skipping."; exit 0; }
+          URLS=$(git diff --name-only "$BEFORE" HEAD -- '*.html' \
+            | grep -vE '^(demos/|404\.html|google.*\.html)' \
+            | sed -E 's#(^|/)index\.html$#\1#; s#\.html$##; s#^#https://tadeas-ujvary.cz/#' | jq -R . | jq -sc .)
+          [ "$URLS" = "[]" ] && { echo "No changed pages."; exit 0; }
+          echo "$URLS"
+          curl -sS -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"tadeas-ujvary.cz\",\"key\":\"a3f339e6bd97ffe9fc897ec881f5a18d\",\"keyLocation\":\"https://tadeas-ujvary.cz/a3f339e6bd97ffe9fc897ec881f5a18d.txt\",\"urlList\":$URLS}"

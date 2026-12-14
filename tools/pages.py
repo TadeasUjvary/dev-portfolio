@@ -15,8 +15,54 @@ SITE = "https://tadeas-ujvary.cz"
 EMAIL = "taujvyk@gmail.com"
 PHONE = "+420723065427"
 PHONE_TXT = "+420 723 065 427"
-TODAY = "2026-12-13"
+GITHUB = "https://github.com/TadeasUjvary"
+FIRMY = "https://www.firmy.cz/detail/14112439-tadeas-ujvary-karlovy-vary-bohatice.html"
 BEACON = 'ae2425b2f2ba46db842d1a4968dc9fb4'
+
+# Sitemap lastmod for the hand-written pages. Generated pages carry their own date (UPDATED,
+# REFS/ARTICLES "updated"): bump a date only when that page's content or JSON-LD really changes.
+HOME_LASTMOD = "2026-12-14"
+TERMS_LASTMOD = "2026-11-25"
+
+# Entity nodes repeated on every generated page, because Google does not follow an @id to
+# another URL. Keep the values in sync with the JSON-LD in index.html.
+WEBSITE = {
+    "@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Tadeáš Ujváry",
+    "alternateName": ["Tadeas Ujvary"],
+    "description": "Weby na míru psané od nuly, UI/UX návrh a automatizace přes n8n a AI.",
+    "inLanguage": "cs-CZ", "publisher": {"@id": f"{SITE}/#person"},
+}
+PERSON = {
+    "@type": "Person", "@id": f"{SITE}/#person", "name": "Tadeáš Ujváry", "alternateName": "Tadeas Ujvary",
+    "givenName": "Tadeáš", "familyName": "Ujváry", "url": f"{SITE}/",
+    "image": {"@type": "ImageObject", "url": f"{SITE}/assets/portrait.webp", "width": 1464, "height": 1500,
+              "caption": "Tadeáš Ujváry"},
+    "jobTitle": "Web developer a designér", "worksFor": {"@id": f"{SITE}/#business"},
+    "knowsLanguage": ["cs", "en"], "sameAs": [GITHUB, FIRMY],
+}
+BUSINESS = {
+    "@type": "ProfessionalService", "@id": f"{SITE}/#business", "name": "Tadeáš Ujváry",
+    "alternateName": "Tadeas Ujvary",
+    "description": "Tvorba webů na míru, UI/UX design a automatizace přes n8n a AI.",
+    "url": f"{SITE}/", "image": f"{SITE}/og.png", "logo": f"{SITE}/icon-512.png",
+    "telephone": PHONE, "email": EMAIL,
+    "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "23468165"},
+    "founder": {"@id": f"{SITE}/#person"},
+    "address": {"@type": "PostalAddress", "streetAddress": "Dubová 470/5", "addressLocality": "Karlovy Vary",
+                "postalCode": "360 04", "addressRegion": "Karlovarský kraj", "addressCountry": "CZ"},
+    "areaServed": [{"@type": "Country", "name": "Česko"}, {"@type": "AdministrativeArea", "name": "Karlovarský kraj"}],
+    "sameAs": [FIRMY],
+}
+
+# Real pixel sizes of images used as og:image and in srcset
+IMG_SIZE = {"og.png": (1200, 630), "work-kolotoce.jpg": (1280, 800), "work-extremeline.jpg": (1280, 800),
+            "work-msvrchlickeho.jpg": (1280, 800), "work-wilkes.jpg": (1600, 1000),
+            "work-oblaca.jpg": (1600, 1000), "work-aivideo.jpg": (1600, 1000)}
+OG_ALT = {"og.png": "Tadeáš Ujváry, web developer a designér, weby na míru",
+          "work-aivideo.jpg": "Před a po: obyčejná fotka hodinek z e-shopu a z ní vytvořený produktový vizuál"}
+
+# Shared page styles, inlined into every generated page (one request less)
+PAGE_CSS = (ROOT / "assets" / "page.css").read_text(encoding="utf-8").strip()
 
 ARROW = ('<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" '
          'aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>')
@@ -24,7 +70,7 @@ ARROW = ('<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColo
 # ---------------------------------------------------------------- shared data
 
 SERVICES = [
-    ("/tvorba-webu", "Tvorba webů na míru", "Firemní weby psané od nuly, bez šablon a bez WordPressu."),
+    ("/tvorba-webu", "Tvorba webových stránek", "Firemní webové stránky psané od nuly, bez šablon a bez WordPressu."),
     ("/web-pro-remeslniky", "Web pro řemeslníky", "Weby pro servisy a řemeslné firmy, které mají přinášet telefonáty."),
     ("/redesign-webu", "Redesign webu", "Nový web místo starého WordPressu nebo stavebnice."),
     ("/automatizace", "Automatizace a AI", "E-maily, tabulky, CRM a AI propojené přes n8n."),
@@ -32,8 +78,25 @@ SERVICES = [
     ("/produktove-fotky-a-videa", "Produktové fotky a videa", "Vizuály a videa pro e-shopy a sítě bez fotostudia."),
     ("/web-pro-skoly-a-skolky", "Web pro školy a školky", "Přehledný web, na kterém si škola sama spravuje jídelníček, akce a dokumenty."),
     ("/vicejazycny-web", "Vícejazyčný web", "Weby ve dvou a více jazycích pro firmy se zahraničními zákazníky."),
-    ("/tvorba-webu-karlovy-vary", "Tvorba webů Karlovy Vary", "Weby pro firmy z Karlových Varů a okolí, s možností osobní schůzky."),
+    ("/tvorba-webu-karlovy-vary", "Tvorba webových stránek Karlovy Vary", "Weby pro firmy z Karlových Varů a okolí, s možností osobní schůzky."),
 ]
+
+# Last real change of each service, index and about page (sitemap lastmod).
+# Seeded from git log (2026-12-13); all bumped on 2026-12-14 for the shared JSON-LD entities.
+UPDATED = {
+    "/tvorba-webu": "2026-12-14",
+    "/web-pro-remeslniky": "2026-12-14",
+    "/redesign-webu": "2026-12-14",
+    "/automatizace": "2026-12-14",
+    "/aplikace-na-miru": "2026-12-14",
+    "/produktove-fotky-a-videa": "2026-12-14",
+    "/web-pro-skoly-a-skolky": "2026-12-14",
+    "/vicejazycny-web": "2026-12-14",
+    "/tvorba-webu-karlovy-vary": "2026-12-14",
+    "/reference/": "2026-12-14",
+    "/blog/": "2026-12-14",
+    "/o-mne": "2026-12-14",
+}
 
 # ---------------------------------------------------------------- helpers
 
@@ -71,36 +134,66 @@ def webp(name):
     return name.rsplit(".", 1)[0] + ".webp"
 
 
+def img_set(name):
+    """srcset for a screenshot: the 800px WebP plus the full-size WebP."""
+    base = name.rsplit(".", 1)[0]
+    return f"/assets/{base}-800.webp 800w, /assets/{webp(name)} {IMG_SIZE[name][0]}w"
+
+
+def shot_img(name, alt, sizes, extra):
+    w, h = IMG_SIZE[name]
+    return (f'<img src="/assets/{webp(name)}" srcset="{img_set(name)}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" {extra} alt="{alt}">')
+
+
 def ref_cards(slugs):
     out = []
     for s in slugs:
         r = REFS[s]
-        out.append(f'<a class="card" href="/reference/{s}"><div class="shot"><img src="/assets/{webp(r["img"])}" '
-                   f'width="1280" height="800" loading="lazy" alt="Náhled webu {r["name"]}"></div>'
+        img = shot_img(r["img"], f'Náhled webu {r["name"]}', "(max-width: 860px) 92vw, 400px", 'loading="lazy"')
+        out.append(f'<a class="card" href="/reference/{s}"><div class="shot">{img}</div>'
                    f'<h3>{r["name"]}</h3><p>{nb(r["short"])}</p></a>')
     return '<div class="cards">' + "".join(out) + "</div>"
 
 
-def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta="", og_type="website", hero_img=None):
+def og_alt(img):
+    if img in OG_ALT:
+        return OG_ALT[img]
+    return next(f"Náhled webu {r['name']}" for r in REFS.values() if r["img"] == img)
+
+
+def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta="", og_type="website", hero_img=None,
+         page_type="WebPage", main_entity=None, webpage_extra=None, person=None, published=None, modified=None,
+         aside=""):
     url = SITE + path
     crumb_items = [("Domů", "/")] + crumbs
     crumb_html = "".join(
         f'<li><a href="{u}">{t}</a></li>' if i < len(crumb_items) - 1 else f'<li aria-current="page">{t}</li>'
         for i, (t, u) in enumerate(crumb_items))
+    webpage = {"@type": page_type, "@id": f"{url}#webpage", "url": url, "name": title, "description": desc,
+               "inLanguage": "cs-CZ", "isPartOf": {"@id": f"{SITE}/#website"}}
+    # A page about one thing (person, reference) names it as mainEntity instead of the business
+    webpage.update({"mainEntity": {"@id": main_entity}} if main_entity else {"about": {"@id": f"{SITE}/#business"}})
+    webpage["breadcrumb"] = {"@id": f"{url}#breadcrumb"}
+    webpage.update(webpage_extra or {})
     graph = [
-        {
-            "@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": desc,
-            "inLanguage": "cs-CZ", "isPartOf": {"@id": f"{SITE}/#website"},
-            "about": {"@id": f"{SITE}/#business"}, "breadcrumb": {"@id": f"{url}#breadcrumb"},
-        },
+        webpage,
         {
             "@type": "BreadcrumbList", "@id": f"{url}#breadcrumb",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, "item": SITE + u}
                                 for i, (t, u) in enumerate(crumb_items)],
         },
-    ] + schema
+    ] + schema + [WEBSITE, person or PERSON, BUSINESS]
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
-    og_img = f"{SITE}/assets/{hero_img}" if hero_img else f"{SITE}/og.png"
+    # Long titles get cut in results; drop the name suffix there (schema keeps the full title)
+    short_title = title.removesuffix(" | Tadeáš Ujváry") if len(title) > 60 else title
+    img = hero_img or "og.png"
+    og_img = f"{SITE}/assets/{img}" if hero_img else f"{SITE}/og.png"
+    og_w, og_h = IMG_SIZE[img]
+    og_mime = "image/png" if img.endswith(".png") else "image/jpeg"
+    og_article = "".join(f'\n  <meta property="article:{k}" content="{v}">'
+                         for k, v in (("published_time", published), ("modified_time", modified)) if v)
+    head_cls = "head wrap has-aside" if aside else "head wrap"
 
     def navlink(u, t, opt=False):
         cur = ' aria-current="page"' if nav == u else ""
@@ -118,17 +211,21 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Generated by tools/pages.py, edit the content there -->
-  <title>{html.escape(title)}</title>
+  <title>{html.escape(short_title)}</title>
   <meta name="description" content="{html.escape(desc)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="Tadeáš Ujváry">
   <meta property="og:locale" content="cs_CZ">
-  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:title" content="{html.escape(short_title)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{og_img}">
+  <meta property="og:image:type" content="{og_mime}">
+  <meta property="og:image:width" content="{og_w}">
+  <meta property="og:image:height" content="{og_h}">
+  <meta property="og:image:alt" content="{html.escape(og_alt(img))}">{og_article}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F4F3EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
@@ -143,8 +240,9 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
   <style>
     @font-face {{ font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/schibsted-grotesk-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF }}
     @font-face {{ font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/schibsted-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }}
+    /* assets/page.css, inlined by tools/pages.py */
+{PAGE_CSS}
   </style>
-  <link rel="stylesheet" href="/assets/page.css?v=1">
   <script type="application/ld+json">
 {ld}
   </script>
@@ -164,9 +262,9 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
 
   <main id="obsah">
     <nav class="crumbs wrap" aria-label="Drobečková navigace"><ol>{crumb_html}</ol></nav>
-    <header class="head wrap">
+    <header class="{head_cls}">
       <h1>{nb(h1)}</h1>
-      <p class="lede">{nb(lede)}</p>{f'<p class="meta">{meta}</p>' if meta else ""}
+      <p class="lede">{nb(lede)}</p>{f'<p class="meta">{meta}</p>' if meta else ""}{aside}
     </header>
 {body}
     <section class="cta wrap line" id="kontakt">
@@ -181,7 +279,7 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
       <div><h2>Služby</h2><ul>{footer_services}</ul></div>
       <div><h2><a href="/reference/">Reference</a></h2><ul>{footer_refs}</ul></div>
       <div><h2><a href="/blog/">Blog</a></h2><ul>{footer_blog}</ul></div>
-      <div><h2>Tadeáš Ujváry</h2><ul><li><a href="/">Hlavní stránka</a></li><li><a href="/#o-mne">O mně</a></li><li><a href="/obchodni-podminky">Obchodní podmínky</a></li><li><a href="https://github.com/TadeasUjvary" rel="me noopener" target="_blank">GitHub</a></li></ul></div>
+      <div><h2>Tadeáš Ujváry</h2><ul><li><a href="/">Hlavní stránka</a></li><li><a href="/o-mne">O mně</a></li><li><a href="/obchodni-podminky">Obchodní podmínky</a></li><li><a href="{GITHUB}" rel="me noopener" target="_blank">GitHub</a></li></ul></div>
     </div>
     <address class="wrap legal">© 2026 Tadeáš Ujváry, IČO 23468165, Dubová 470/5, Bohatice, 360 04 Karlovy Vary. Fyzická osoba podnikající dle živnostenského zákona. Neplátce DPH.</address>
   </footer>
@@ -216,7 +314,7 @@ REFS = {
                   ("Co jsem dělal", "Návrh, kód, spuštění"), ("Technologie", "HTML, CSS, JavaScript, bez frameworku")],
         "task": "<p>Pořadatel pouti nebo firemní akce potřebuje vědět tři věci: jaké atrakce firma má, jak vypadají naživo a jak ji poptat. Dřív to firma vysvětlovala po telefonu a posílala fotky jednotlivě.</p>",
         "solution": "<ul><li>Úvodní stránka s nabídkou atrakcí rozdělenou na rodinné kolotoče, adrenalinové atrakce a doplňky jako skákací hrady nebo cukrová vata.</li><li>Přehled akcí, na které firma jezdí: poutě, městské slavnosti, festivaly, firemní akce a dětské dny.</li><li>Fotogalerie z reálných akcí se zvětšením fotek, na samostatné stránce i jako náhled na úvodu.</li><li>Časté dotazy k pronájmu a organizaci a kontakt s tlačítkem pro poptávku a zavolání.</li><li>Statický web bez build kroku, fotky zmenšené pro rychlé načtení na mobilu.</li></ul>",
-        "service": "/tvorba-webu",
+        "service": "/tvorba-webu", "updated": "2026-12-14",
     },
     "extreme-line": {
         "name": "Extreme Line", "img": "work-extremeline.jpg", "url": "https://extremeline.cz",
@@ -228,7 +326,7 @@ REFS = {
                   ("Jazyky webu", "Čeština, angličtina"), ("Co jsem dělal", "Návrh, kód, spuštění")],
         "task": "<p>Lanový přístup je pro spoustu lidí neznámá věc. Web musel vysvětlit, proč je levnější a rychlejší než lešení, ukázat konkrétní služby a vést k poptávce. A celé to ve dvou jazycích.</p>",
         "solution": "<ul><li>Tmavý, technický vzhled, který sedí k práci ve výškách.</li><li>Sekce, která srovnává lanový přístup s lešením a plošinami: rychlejší start, nižší náklady, menší omezení provozu budovy.</li><li>Osm služeb od oprav fasád a spár po čištění oken a kontrolu střešních kotev.</li><li>Přepínač CZ/EN na každé stránce a tlačítko pro nezávaznou poptávku stále na očích.</li></ul>",
-        "service": "/web-pro-remeslniky",
+        "service": "/web-pro-remeslniky", "updated": "2026-12-14",
     },
     "ms-vrchlickeho": {
         "name": "MŠ Vrchlického", "img": "work-msvrchlickeho.jpg", "url": "https://msvrchlickeho80.cz",
@@ -240,7 +338,7 @@ REFS = {
                   ("Rozsah", "11 stránek a administrace"), ("Technologie", "Statické HTML, Cloudflare Workers a R2")],
         "task": "<p>Rodiče potřebují rychle najít jídelníček, akce, zápis a dokumenty. Školka chtěla aktuality a jídelníček přidávat sama, bez volání správci webu. A protože jde o veřejnou instituci, záleželo i na ochraně údajů.</p>",
         "solution": "<ul><li>Nová struktura: o školce, vzdělávání, pro rodiče, jídelna, aktuality, akce, dokumenty a kontakt.</li><li>Na úvodní stránce rozcestník na to, co rodiče hledají nejčastěji: jídelníček, kalendář akcí a zápis.</li><li>Vlastní administrace, ve které školka upravuje jídelníček, fotky jídel, kalendář akcí, aktuality i dokumenty.</li><li>Každé uložení se zálohuje, takže jde vrátit starší verzi.</li><li>Fonty uložené přímo na webu, bez načítání z Googlu.</li><li>Všechny texty, fotky a dokumenty převzaté z původního webu.</li></ul>",
-        "service": "/redesign-webu",
+        "service": "/redesign-webu", "updated": "2026-12-14",
     },
     "plynoservis-wilkes": {
         "name": "Plynoservis Wilkes", "img": "work-wilkes.jpg", "url": "https://plynoservis-wilkes.cz",
@@ -252,7 +350,7 @@ REFS = {
                   ("Co jsem dělal", "Návrh, kód, spuštění"), ("Technologie", "Next.js na Cloudflare")],
         "task": "<p>Kdo hledá servis kotle, většinou ho tlačí čas. Nechce číst, chce vědět, jestli firma dělá jeho značku, jestli přijede do jeho oblasti a jaké má číslo.</p>",
         "solution": "<ul><li>Jednostránkový web, kde je telefon v hlavičce, v úvodu, v pásu s údaji, v kontaktu i v patičce. Na mobilu stačí klepnout.</li><li>Hned v úvodu značky, pro které je servis autorizovaný: Vaillant, Protherm, Viessmann, Bosch a Junkers.</li><li>Oblast působnosti napsaná jasně: Poděbrady, Nymburk, Kolín, Praha.</li><li>Kontaktní formulář bez serveru: poskládá zprávu a otevře ji v e-mailu zákazníka, takže nic nemůže potichu zmizet.</li><li>Na webu jsou jen údaje, které firma potvrdila. Žádné vymyšlené roky praxe ani ceny.</li></ul>",
-        "service": "/web-pro-remeslniky",
+        "service": "/web-pro-remeslniky", "updated": "2026-12-14",
     },
     "oblaca": {
         "name": "Oblaca", "img": "work-oblaca.jpg", "url": "https://oblaca-navrh.mrakodrap.workers.dev",
@@ -261,10 +359,10 @@ REFS = {
         "desc": "Reference: web pro obchodní společnost Oblaca s.r.o. ve čtyřech jazycích, s vlastní administrací nabídky a poptávky zboží.",
         "lede": "Oblaca nakupuje a prodává zboží po celém světě. Nabídka se pořád mění, takže firma potřebovala web, který si upraví sama, a to ve čtyřech jazycích.",
         "facts": [("Klient", "Oblaca s.r.o."), ("Obor", "Mezinárodní obchod"),
-                  ("Jazyky webu", "Čeština, angličtina, němčina, polština"), ("Co jsem dělal", "Návrh, kód, administrace, spuštění")],
+                  ("Jazyky webu", "Čeština, angličtina, němčina, polština"), ("Co jsem dělal", "Návrh, kód, administrace")],
         "task": "<p>Zboží přichází a odchází po týdnech. Kdyby každou změnu musel dělat vývojář, web by byl pořád pozadu. Navíc obchodní partneři jsou z různých zemí.</p>",
         "solution": "<ul><li>Aktuální nabídka a aktuální poptávka jako přehledné karty se stavem, balením, původem a fotkami.</li><li>Detail každé položky s parametry a fotkami.</li><li>Vlastní administrace, ve které firma přidává, upravuje a maže zboží.</li><li>Čtyři jazyky s přepínačem vlajkami.</li><li>Bez košíku a registrace: zákazník rovnou napíše poptávku.</li></ul>",
-        "service": "/tvorba-webu",
+        "service": "/tvorba-webu", "updated": "2026-12-14",
     },
 }
 
@@ -274,22 +372,30 @@ def build_reference(slug, r):
     facts = "".join(f"<div><dt>{k}</dt><dd>{nb(v)}</dd></div>" for k, v in r["facts"])
     host = r["url"].split("//")[1].removeprefix("www.")
     facts += f'<div><dt>Web</dt><dd><a class="ul" href="{r["url"]}" target="_blank" rel="noopener">{host} ↗</a></dd></div>'
-    others = [s for s in REFS if s != slug][:3]
+    keys = list(REFS)
+    i = keys.index(slug)
+    others = (keys[i + 1:] + keys[:i])[:3]  # rotate so every reference gets linked
     svc = next(s for s in SERVICES if s[0] == r["service"])
-    body = (f'<div class="wrap hero-shot"><div class="shot"><img src="/assets/{webp(r["img"])}" width="1280" height="800" '
-            f'alt="Úvodní stránka webu {r["name"]}" fetchpriority="high"></div></div>'
+    hero = shot_img(r["img"], f'Úvodní stránka webu {r["name"]}', "(max-width: 1360px) 92vw, 1248px",
+                    'fetchpriority="high"')
+    body = (f'<div class="wrap hero-shot"><div class="shot">{hero}</div></div>'
             + block("Projekt", f'<dl class="facts">{facts}</dl>', "")
             + block("Zadání", nb(r["task"]))
             + block("Řešení", nb(r["solution"]))
             + block("Podobná služba", link_list([svc]), "")
             + block("Další reference", ref_cards(others), ""))
+    langs = dict(r["facts"]).get("Jazyky webu", "")
+    codes = [c for word, c in (("čeština", "cs"), ("angličtina", "en"), ("němčina", "de"), ("polština", "pl"))
+             if word in langs.lower()] or ["cs"]
     schema = [{
-        "@type": "CreativeWork", "@id": f"{SITE}{path}#work", "name": r["name"], "description": r["desc"],
-        "url": r["url"], "image": f"{SITE}/assets/{r['img']}", "creator": {"@id": f"{SITE}/#person"},
+        "@type": "CreativeWork", "@id": f"{SITE}{path}#work", "name": r["name"], "description": r["short"],
+        "url": r["url"], "image": f"{SITE}/assets/{r['img']}", "inLanguage": codes,
+        "creator": {"@id": f"{SITE}/#person"}, "mainEntityOfPage": {"@id": f"{SITE}{path}#webpage"},
     }]
-    return path, page(path=path, title=f"{r['title']} | Tadeáš Ujváry", desc=r["desc"], h1=r["name"],
+    return path, page(path=path, title=f"{r['title']} | Tadeáš Ujváry", desc=r["desc"], h1=r["title"],
                       lede=r["lede"], crumbs=[("Reference", "/reference/"), (r["name"], path)],
-                      body=body, schema=schema, nav="/reference/", hero_img=r["img"])
+                      body=body, schema=schema, nav="/reference/", hero_img=r["img"],
+                      main_entity=f"{SITE}{path}#work"), r["updated"]
 
 
 def build_reference_index():
@@ -299,11 +405,12 @@ def build_reference_index():
             + block("Fotky, videa a kampaně",
                     "<p>Kromě webů dělám produktové fotky, videa a kreativy do kampaní. Pro koho a jak, je na stránce "
                     "<a href=\"/produktove-fotky-a-videa\">Produktové fotky a videa</a>.</p>"))
-    schema = [{"@type": "CollectionPage", "@id": f"{SITE}{path}#collection", "name": "Reference",
-               "hasPart": [{"@id": f"{SITE}/reference/{s}#work"} for s in REFS]}]
-    return path, page(path=path, title="Reference: weby pro firmy | Tadeáš Ujváry", desc=desc, h1="Reference",
-                      lede="Weby, které jsem navrhl, naprogramoval a spustil pro klienty. U každého najdete zadání a řešení.",
-                      crumbs=[("Reference", path)], body=body, schema=schema, nav="/reference/")
+    parts = {"hasPart": [{"@id": f"{SITE}/reference/{s}#work"} for s in REFS]}
+    return path, page(path=path, title="Reference: weby pro firmy | Tadeáš Ujváry", desc=desc,
+                      h1="Reference: weby pro firmy",
+                      lede="Weby, které jsem navrhl a naprogramoval pro klienty. U každého najdete zadání a řešení.",
+                      crumbs=[("Reference", path)], body=body, schema=[], nav="/reference/",
+                      page_type="CollectionPage", webpage_extra=parts), UPDATED[path]
 
 # ---------------------------------------------------------------- services
 
@@ -319,18 +426,22 @@ def build_services():
         ("Kolik web stojí?", "Záleží na rozsahu. Pošlete pár vět o firmě a o tom, co má web umět, a dostanete nabídku s pevnou cenou. Co cenu ovlivňuje, popisuju v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
         ("Postaráte se i o doménu a vyhledávače?", "Ano. Web spustím na vaší doméně a přihlásím ho do Google Search Console a Seznam Webmaster, aby ho vyhledávače co nejdřív našly."),
     ]
-    desc = "Weby na míru pro firmy z celé ČR. Psané od nuly, bez šablon a bez WordPressu. Návrh, kód i spuštění dělá jeden člověk. Nezávazná nabídka e-mailem."
+    desc = "Tvorba webových stránek na míru pro firmy z celé ČR. Psané od nuly, bez šablon a bez WordPressu. Návrh, kód i spuštění v jedněch rukou."
     body = (block("Co dostanete", "<ul><li><strong>Návrh dřív než kód.</strong> Nejdřív vyřešíme strukturu a vzhled, programovat se začne až potom.</li><li><strong>Rychlý web na mobilu i počítači.</strong> Žádné zbytečné pluginy ani těžké šablony.</li><li><strong>Základ pro vyhledávače.</strong> Titulky, popisy, strukturovaná data, sitemap a napojení na Google i Seznam.</li><li><strong>Administrace tam, kde ji potřebujete.</strong> Aktuality, jídelníček nebo nabídku zboží si upravíte sami.</li><li><strong>Víc jazyků.</strong> Dělal jsem weby ve dvou i čtyřech jazycích.</li><li><strong>Spuštění na vaší doméně</strong> s HTTPS a měřením návštěvnosti bez cookie lišty.</li></ul>")
             + block("Jak to probíhá", "<ol><li>Napíšete pár vět o firmě a o tom, co má web umět.</li><li>Pošlu návrh řešení a cenovou nabídku, nezávazně.</li><li>Navrhnu vzhled a strukturu a doladíme je spolu.</li><li>Web naprogramuju a ukážu vám ho na testovací adrese.</li><li>Spustím ho na vaší doméně a přihlásím do vyhledávačů.</li></ol><p>Celou dobu mluvíte se mnou, s tím, kdo na webu opravdu pracuje. Žádný obchodník ani předávání mezi lidmi.</p>")
             + block("Odkud jsou klienti", "<p>Sídlím v Karlových Varech, ale pracuju pro firmy z celé republiky. Kolotoče Janeček jezdí po celém Česku, Plynoservis Wilkes je z Poděbrad a Oblaca obchoduje po celém světě. Osobně se potkat nemusíme, stačí e-mail a telefon.</p>")
+            + block("Co od vás budu potřebovat", nb("<p>Pár vět o firmě, texty v bodech, fotky z vaší práce, logo a přístup k doméně. Když něco chybí, doplníme to postupně. Podrobně v článku <a href=\"/blog/co-pripravit-pred-tvorbou-webu\">Co si připravit, než si objednáte web</a>.</p>"))
+            + block("Platba a připomínky", nb("<p>Cenu znáte předem z nabídky. Na začátku můžu chtít zálohu, zpravidla nejvýš polovinu ceny. Zbytek zaplatíte po předání webu. Faktury mají zpravidla splatnost 14 dní. V ceně jsou zpravidla dvě kola připomínek.</p>"))
+            + block("Jak dlouho to trvá", nb("<p>Orientační termín dodání najdete v nabídce. Když podklady dorazí později, termín se o odpovídající dobu posune.</p>"))
+            + block("Po spuštění", nb("<p>Web vám můžu dál spravovat a dělat drobné úpravy. Doména zůstává vaše. Na co si u domény a hostingu dát pozor, píšu v článku <a href=\"/blog/domena-a-hosting\">Doména a hosting: co si pohlídat</a>.</p>"))
             + block("Reference", ref_cards(["kolotoce-janecek", "extreme-line", "oblaca"]) + '<p style="margin-top:28px"><a class="ul" href="/reference/">Všechny reference</a></p>', "")
             + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
             + block("Časté otázky", faq_html(faq), ""))
-    schema = [service_schema(path, "Tvorba webů na míru", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
-    out.append((path, page(path=path, title="Tvorba webů na míru pro firmy z celé ČR | Tadeáš Ujváry", desc=desc,
-                           h1="Tvorba webů na míru",
-                           lede="Firemní weby psané od nuly, bez šablon a bez WordPressu. Navrhnu je, naprogramuju a spustím na vaší doméně. Pro firmy z celé republiky, většinou na dálku.",
-                           crumbs=[("Tvorba webů na míru", path)], body=body, schema=schema, nav=path)))
+    schema = [service_schema(path, "Tvorba webových stránek na míru", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Tvorba webových stránek na míru pro firmy | Tadeáš Ujváry", desc=desc,
+                           h1="Tvorba webových stránek na míru",
+                           lede="Firemní webové stránky psané od nuly, bez šablon a bez WordPressu. Navrhnu je, naprogramuju a spustím na vaší doméně. Pro firmy z celé republiky, většinou na dálku.",
+                           crumbs=[("Tvorba webových stránek", path)], body=body, schema=schema, nav=path)))
 
     # 2. web pro remeslniky
     path = "/web-pro-remeslniky"
@@ -426,8 +537,8 @@ def build_services():
             + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Produktové fotky a videa", desc, "Produktová fotografie a video"), faq_schema(faq, SITE + path)]
-    out.append((path, page(path=path, title="Produktové fotky a videa bez fotostudia | Tadeáš Ujváry", desc=desc,
-                           h1="Produktové fotky a videa bez fotostudia",
+    out.append((path, page(path=path, title="Produktové fotky a videa pro e-shopy bez fotostudia | Tadeáš Ujváry", desc=desc,
+                           h1="Produktové fotky a videa pro e-shopy bez fotostudia",
                            lede="Z běžné fotky produktu udělám reklamní vizuál nebo krátké video na web a sítě. Bez ateliéru a bez focení.",
                            crumbs=[("Produktové fotky a videa", path)], body=body, schema=schema, nav="/tvorba-webu",
                            hero_img="work-aivideo.jpg")))
@@ -485,9 +596,9 @@ def build_services():
         ("Kolik web stojí?", "Záleží na rozsahu. Pošlete pár vět o firmě a dostanete nabídku s pevnou cenou. Co cenu ovlivňuje, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
     ]
     desc = "Tvorba webových stránek v Karlových Varech a okolí. Weby na míru pro firmy, řemeslníky a školy ze Sokolova, Chebu, Ostrova a celého Karlovarského kraje."
-    body = (block("Web od někoho z Varů", "<p>Jsem z Karlových Varů a weby dělám sám: navrhnu je, naprogramuju a spustím na vaší doméně. Nejste u agentury, kde zakázku předává obchodník grafikovi a ten programátorovi. Celou dobu mluvíte se mnou.</p><p>S firmami z Varů a okolí se můžu sejít osobně. Podívám se, co děláte, a web pak nevypadá jako šablona, ale jako vaše firma.</p>")
-            + block("Pro koho weby dělám", "<ul><li><strong>Řemeslníci a servisy.</strong> Web, který vede k telefonátu. Víc na stránce <a href=\"/web-pro-remeslniky\">Web pro řemeslníky</a>.</li><li><strong>Firmy a živnostníci.</strong> Prezentace služeb, reference a poptávka. Víc na stránce <a href=\"/tvorba-webu\">Tvorba webů na míru</a>.</li><li><strong>Školy, školky a spolky.</strong> Web s administrací, kterou zvládne každý. Víc na stránce <a href=\"/web-pro-skoly-a-skolky\">Web pro školy a školky</a>.</li><li><strong>Firmy se starým webem.</strong> Přechod z WordPressu nebo Webnode. Víc na stránce <a href=\"/redesign-webu\">Redesign webu</a>.</li></ul>")
-            + block("Kde působím", "<p>Karlovy Vary, Sokolov, Cheb, Ostrov, Chodov, Nejdek, Mariánské Lázně, Františkovy Lázně, Aš a další města Karlovarského kraje. A na dálku pro firmy z celé republiky.</p>")
+    body = (block("Webdesignér a vývojář z Karlových Varů", "<p>Jsem z Karlových Varů a weby dělám sám: navrhnu je, naprogramuju a spustím na vaší doméně. Nejste u agentury, kde zakázku předává obchodník grafikovi a ten programátorovi. Celou dobu mluvíte se mnou.</p><p>S firmami z Varů a okolí se můžu sejít osobně. Podívám se, co děláte, a web pak nevypadá jako šablona, ale jako vaše firma.</p>")
+            + block("Pro koho weby dělám", "<ul><li><strong>Řemeslníci a servisy.</strong> Web, který vede k telefonátu. Víc na stránce <a href=\"/web-pro-remeslniky\">Web pro řemeslníky</a>.</li><li><strong>Firmy a živnostníci.</strong> Prezentace služeb, reference a poptávka. Víc na stránce <a href=\"/tvorba-webu\">Tvorba webových stránek na míru</a>.</li><li><strong>Školy, školky a spolky.</strong> Web s administrací, kterou zvládne každý. Víc na stránce <a href=\"/web-pro-skoly-a-skolky\">Web pro školy a školky</a>.</li><li><strong>Firmy se starým webem.</strong> Přechod z WordPressu nebo Webnode. Víc na stránce <a href=\"/redesign-webu\">Redesign webu</a>.</li></ul>")
+            + block("Kde působím", "<p>Karlovy Vary, <a href=\"/reference/ms-vrchlickeho\">Sokolov</a>, Cheb, Ostrov, Chodov, Nejdek, Mariánské Lázně, Františkovy Lázně, Aš a další města Karlovarského kraje. A na dálku pro firmy z celé republiky.</p>")
             + block("Aby vás v kraji našli", "<p>Místní zákazník hledá „instalatér Sokolov“ nebo „kadeřnictví Karlovy Vary“. Aby našel vás, musí web vyhledávačům jasně říct, co děláte a kde. U každého webu proto řeším:</p><ul><li>obor a města, kde působíte, v textu i ve strukturovaných datech,</li><li>přihlášení webu do Google Search Console a Seznam Webmaster,</li><li>rychlé načítání na mobilu,</li><li>firemní profil na Googlu a zápis na Firmy.cz, se kterými poradím.</li></ul>")
             + block("Ukázka z regionu", "<p>Mateřská škola Sokolov, Vrchlického 80 přešla z Webnode na vlastní web. Rodiče na něm hned najdou jídelníček, akce a zápis a školka si obsah spravuje sama. <a href=\"/reference/ms-vrchlickeho\">Celá reference</a></p>" + ref_cards(["ms-vrchlickeho", "extreme-line", "plynoservis-wilkes"]) + '<p style="margin-top:28px"><a class="ul" href="/reference/">Všechny reference</a></p>')
             + block("Časté otázky", faq_html(faq), ""))
@@ -499,14 +610,14 @@ def build_services():
     out.append((path, page(path=path, title="Tvorba webových stránek Karlovy Vary a okolí | Tadeáš Ujváry", desc=desc,
                            h1="Tvorba webových stránek v Karlových Varech",
                            lede="Weby na míru pro firmy, řemeslníky a školy z Karlových Varů, Sokolova, Chebu a celého kraje. Navrhnu, naprogramuju a spustím. A když chcete, sejdeme se osobně.",
-                           crumbs=[("Tvorba webů Karlovy Vary", path)], body=body, schema=schema, nav="/tvorba-webu")))
-    return out
+                           crumbs=[("Tvorba webových stránek Karlovy Vary", path)], body=body, schema=schema, nav="/tvorba-webu")))
+    return [(p, doc, UPDATED[p]) for p, doc in out]
 
 # ---------------------------------------------------------------- blog
 
 ARTICLES = {
     "web-na-miru-nebo-wordpress": {
-        "nav": "Web na míru, nebo WordPress?",
+        "nav": "Web na míru, nebo WordPress?", "date": "2026-12-10", "updated": "2026-12-14",
         "title": "Web na míru, nebo WordPress? Co se hodí pro firmu",
         "desc": "Srovnání webu na míru a WordPressu pro firemní web: rychlost, údržba, bezpečnost, cena a úpravy. Kdy se hodí jedno a kdy druhé.",
         "lede": "WordPress pohání velkou část internetu, ale pro malý firemní web často není nejlepší volba. Kdy se hodí a kdy ne.",
@@ -515,11 +626,11 @@ ARTICLES = {
             ("Kde WordPress zlobí", "<ul><li><strong>Aktualizace.</strong> Jádro, šablona i pluginy se musí pravidelně aktualizovat. Když se to zanedbá, web je zranitelný. Když se to udělá, občas se něco rozbije.</li><li><strong>Rychlost.</strong> Šablony a pluginy načítají kód, který váš web vůbec nepotřebuje. Na mobilu je to znát.</li><li><strong>Šablona.</strong> Web vypadá jako tisíce jiných a úpravy mimo možnosti šablony bývají pracné.</li><li><strong>Administrace.</strong> Pro člověka, který chce jen změnit otevírací dobu, je zbytečně složitá.</li></ul>"),
             ("Co nabízí web na míru", "<ul><li>Obsahuje jen to, co opravdu potřebujete, takže je rychlý.</li><li>Žádné pluginy k aktualizaci a méně míst, kudy se dá web napadnout.</li><li>Vzhled vychází z vaší firmy, ne z šablony.</li><li>Administraci dostanete jen na to, co se mění: aktuality, jídelníček, nabídku zboží.</li></ul>"),
             ("Na co si dát pozor", "<p>U webu na míru jdou větší změny struktury přes vývojáře. Než si ho necháte udělat, zeptejte se, kde web poběží, kdo má přístup k doméně a co se stane, když budete chtít přejít k někomu jinému. Doména by měla být vždycky vaše.</p>"),
-            ("Jak se rozhodnout", "<p>Pokud máte firmu, která potřebuje přehledně ukázat, co dělá, a přivést poptávky, web na míru vám ušetří starosti s údržbou a bude rychlejší. Pokud budete denně publikovat články s více autory, WordPress dává smysl.</p><p>Nevíte? Napište mi, co má web dělat, a řeknu vám upřímně, co se hodí víc. Víc o tom, jak weby stavím, je na stránce <a href=\"/tvorba-webu\">Tvorba webů na míru</a>.</p>"),
+            ("Jak se rozhodnout", "<p>Pokud máte firmu, která potřebuje přehledně ukázat, co dělá, a přivést poptávky, web na míru vám ušetří starosti s údržbou a bude rychlejší. Pokud budete denně publikovat články s více autory, WordPress dává smysl.</p><p>Nevíte? Napište mi, co má web dělat, a řeknu vám upřímně, co se hodí víc. Víc o tom, jak weby stavím, je na stránce <a href=\"/tvorba-webu\">Tvorba webových stránek na míru</a>.</p>"),
         ],
     },
     "co-ma-mit-web-remeslnika": {
-        "nav": "Co má mít web řemeslníka",
+        "nav": "Co má mít web řemeslníka", "date": "2026-12-10", "updated": "2026-12-14",
         "title": "Co má mít web řemeslníka: 10 věcí, které přinášejí zakázky",
         "desc": "Kontrolní seznam pro web řemeslníka nebo servisní firmy: telefon, obor, oblast, fotky, služby, recenze a vyhledávače. Co přináší telefonáty a co ne.",
         "lede": "Člověk, který hledá instalatéra, elektrikáře nebo servis kotle, se na webu rozhoduje během pár vteřin. Tohle je deset věcí, které rozhodují, jestli zavolá vám.",
@@ -538,7 +649,7 @@ ARTICLES = {
         ],
     },
     "co-ovlivnuje-cenu-webu": {
-        "nav": "Co ovlivňuje cenu webu",
+        "nav": "Co ovlivňuje cenu webu", "date": "2026-12-10", "updated": "2026-12-14",
         "title": "Co ovlivňuje cenu webu na míru",
         "desc": "Na čem závisí cena firemního webu: počet stránek, texty a fotky, administrace, jazyky, napojení na další systémy a provoz. Jak získat přesnou nabídku.",
         "lede": "„Kolik stojí web?“ je jako „kolik stojí auto?“. Tady je, co cenu webu opravdu ovlivňuje, ať víte, na co se ptát.",
@@ -549,11 +660,20 @@ ARTICLES = {
             ("Jazyky", "<p>Každý další jazyk znamená překlad, kontrolu a přepínání. U webů ve dvou nebo čtyřech jazycích je to znát.</p>"),
             ("Napojení na další systémy", "<p>Rezervace, platby, CRM, e-mailový marketing nebo automatizace poptávek. Každé napojení je samostatný kus práce.</p>"),
             ("Provoz po spuštění", "<p>Kromě samotného webu počítejte s doménou, případně hostingem a s úpravami v budoucnu. Statický web na moderní platformě bývá v provozu výrazně levnější než WordPress s placenými pluginy.</p>"),
-            ("Jak získat přesnou cenu", "<p>Pošlete mi pár vět: co firma dělá, co má web umět, jestli máte texty a fotky a jestli potřebujete administraci. Do nabídky napíšu pevnou cenu a co přesně za ni dostanete. Nezávazně.</p><p>Jak weby stavím, najdete na stránce <a href=\"/tvorba-webu\">Tvorba webů na míru</a>.</p>"),
+            ("Tři typické rozsahy", "<p>Ceny tu neuvádím, protože každá zakázka je jinak velká. Pro představu tři rozsahy z mých referencí:</p><ul><li><strong>Jednostránkový web.</strong> Všechno podstatné na jedné stránce: co firma dělá, kde působí a jak jí zavolat. Takový web má <a href=\"/reference/plynoservis-wilkes\">Plynoservis Wilkes</a>.</li><li><strong>Web s administrací.</strong> Víc stránek a administrace, ve které si obsah upravujete sami. <a href=\"/reference/ms-vrchlickeho\">MŠ Vrchlického</a> má 11 stránek a sama si mění jídelníček, akce, aktuality i dokumenty.</li><li><strong>Vícejazyčný web.</strong> Každý jazyk znamená překlad a kontrolu navíc. <a href=\"/reference/oblaca\">Oblaca</a> má web ve čtyřech jazycích a vlastní administraci zboží.</li></ul><p>Čím víc stránek, jazyků a napojení, tím víc práce. Přesnou cenu pro váš web najdete v nabídce.</p>"),
+            ("Jak probíhá platba", "<p>Cenu znáte předem z nabídky. Na začátku můžu chtít zálohu, zpravidla nejvýš polovinu ceny. Zbytek zaplatíte po předání webu. Faktury mají zpravidla splatnost 14 dní. V ceně jsou zpravidla dvě kola připomínek, rozsáhlé změny zadání nad rámec nabídky se počítají jako vícepráce. Podrobně to popisují <a href=\"/obchodni-podminky\">obchodní podmínky</a>.</p>"),
+            ("Jak získat přesnou cenu", "<p>Pošlete mi pár vět: co firma dělá, co má web umět, jestli máte texty a fotky a jestli potřebujete administraci. Do nabídky napíšu pevnou cenu a co přesně za ni dostanete. Nezávazně.</p><p>Jak weby stavím, najdete na stránce <a href=\"/tvorba-webu\">Tvorba webových stránek na míru</a>.</p>"),
+        ],
+        "faq": [
+            ("Proč na webu nemáte ceník?", "Každý web je jinak velký. Pošlete pár vět o firmě a o tom, co má web umět, a dostanete nabídku s pevnou cenou. Nezávazně."),
+            ("Jak se platí?", "Bankovním převodem na fakturu se splatností 14 dní. Na začátku můžu chtít zálohu, zpravidla nejvýš polovinu ceny. Zbytek zaplatíte po předání webu."),
+            ("Připočítáváte DPH?", "Ne. Nejsem plátce DPH, takže se k ceně z nabídky DPH nepřičítá."),
+            ("Kolik kol připomínek je v ceně?", "Zpravidla dvě. Rozsáhlé změny zadání nad rámec nabídky se počítají jako vícepráce."),
+            ("Co když budu chtít něco navíc?", "Rozsah se dá po dohodě změnit i po odsouhlasení nabídky. Může se tím ale změnit cena i termín dodání."),
         ],
     },
     "jak-dostat-web-do-googlu-a-seznamu": {
-        "nav": "Jak dostat web do Googlu a na Seznam", "date": "2026-12-12",
+        "nav": "Jak dostat web do Googlu a na Seznam", "date": "2026-12-12", "updated": "2026-12-14",
         "title": "Jak dostat nový web do Googlu a na Seznam",
         "desc": "Nový web se ve vyhledávačích neobjeví sám. Postup krok za krokem: Google Search Console, Seznam Webmaster, sitemap, IndexNow, firemní profil a Firmy.cz.",
         "lede": "Spustili jste web a ve vyhledávání není? To je normální. Vyhledávače o něm zatím nevědí. Tady je postup, jak jim to říct.",
@@ -566,11 +686,11 @@ ARTICLES = {
             ("5. Firemní profil na Googlu a Firmy.cz", "<p>U místních firem přichází velká část zákazníků z map, ne z klasických výsledků. Založte si firemní profil na Googlu a zápis na Firmy.cz, vyplňte je celé a přidejte odkaz na web. Je to zdarma a vyhledávače díky tomu vědí, že web patří skutečné firmě na konkrétní adrese.</p>"),
             ("6. Odkazy odjinud", "<p>Každý odkaz z jiného webu je pro vyhledávač cesta k vám i doporučení. Začněte tím, co je po ruce: profil na sociálních sítích, oborové katalogy, web dodavatele nebo partnera, stránka obce se seznamem místních firem.</p>"),
             ("Jak dlouho to trvá", "<p>První stránky se v Googlu obvykle objeví během několika dní, na Seznamu to bývá o něco déle. Dobré pozice na obecná slova jako „instalatér“ ale přicházejí postupně, v řádu měsíců. Rychleji se web prosadí na konkrétní dotazy, třeba „servis plynových kotlů Poděbrady“. Proto má být na webu jasně napsaný obor a oblast.</p>"),
-            ("Jak to dělám já", "<p>Každý web, který spouštím, přihlásím do Google Search Console a Seznam Webmaster, odešlu sitemapu a zkontroluju, že se stránky indexují. Víc na stránce <a href=\"/tvorba-webu\">Tvorba webů na míru</a>.</p>"),
+            ("Jak to dělám já", "<p>Každý web, který spouštím, přihlásím do Google Search Console a Seznam Webmaster, odešlu sitemapu a zkontroluju, že se stránky indexují. Víc na stránce <a href=\"/tvorba-webu\">Tvorba webových stránek na míru</a>.</p>"),
         ],
     },
     "stavebnice-nebo-web-na-miru": {
-        "nav": "Webnode, Wix, nebo web na míru?", "date": "2026-12-12",
+        "nav": "Webnode, Wix, nebo web na míru?", "date": "2026-12-12", "updated": "2026-12-14",
         "title": "Webnode, Wix, nebo web na míru? Kdy stačí stavebnice",
         "desc": "Srovnání webových stavebnic jako Webnode nebo Wix s webem na míru: cena, rychlost, omezení a přenositelnost. Kdy stavebnice stačí a kdy už brzdí.",
         "lede": "Stavebnice slibují web za odpoledne a bez programátora. Někdy je to přesně to, co potřebujete. A někdy vás po roce začne brzdit.",
@@ -584,7 +704,7 @@ ARTICLES = {
         ],
     },
     "co-pripravit-pred-tvorbou-webu": {
-        "nav": "Co si připravit před tvorbou webu", "date": "2026-12-12",
+        "nav": "Co si připravit před tvorbou webu", "date": "2026-12-12", "updated": "2026-12-14",
         "title": "Co si připravit, než si objednáte web",
         "desc": "Kontrolní seznam podkladů pro nový web: cíl webu, texty, fotky, logo, doména a přístupy. Co mít připravené, aby web vznikl rychleji a levněji.",
         "lede": "Web vzniká rychleji a vyjde levněji, když má dodavatel od začátku dobré podklady. Tohle si připravte. A když něco nemáte, nevadí, jen je dobré to vědět předem.",
@@ -601,7 +721,7 @@ ARTICLES = {
         ],
     },
     "domena-a-hosting": {
-        "nav": "Doména a hosting: co si pohlídat", "date": "2026-12-12",
+        "nav": "Doména a hosting: co si pohlídat", "date": "2026-12-12", "updated": "2026-12-14",
         "title": "Doména a hosting: co si pohlídat, aby web patřil vám",
         "desc": "Rozdíl mezi doménou a hostingem, na koho má být doména napsaná, jaké přístupy chtít od dodavatele a jak nepřijít o web ani o e-maily.",
         "lede": "Firmy nejčastěji nepřijdou o web kvůli hackerům, ale kvůli tomu, že doména je napsaná na někoho jiného. Co si pohlídat hned na začátku.",
@@ -616,7 +736,7 @@ ARTICLES = {
         ],
     },
     "rychlost-webu": {
-        "nav": "Rychlost webu: jak ji změřit", "date": "2026-12-12",
+        "nav": "Rychlost webu: jak ji změřit", "date": "2026-12-12", "updated": "2026-12-14",
         "title": "Rychlost webu: proč na ní záleží a jak ji změřit",
         "desc": "Pomalý web stojí zákazníky i pozice ve vyhledávání. Jak rychlost změřit zdarma v PageSpeed Insights, co znamenají LCP, INP a CLS a co web nejčastěji zpomaluje.",
         "lede": "Když se web načítá dlouho, lidé odejdou dřív, než uvidí, co nabízíte. Rychlost si přitom každý změří sám a zdarma.",
@@ -637,50 +757,116 @@ def cz_date(iso):
     return f"{int(d)}. {int(m)}. {y}"
 
 
+ABOUT_AUTHOR = ("<p>Tadeáš Ujváry navrhuje a programuje weby na míru pro firmy z celé ČR. Sídlí v Karlových Varech "
+                "a každý web dělá sám, od návrhu po spuštění. <a href=\"/o-mne\">Víc o autorovi</a></p>")
+
+
 def build_article(slug, a):
     path = f"/blog/{slug}"
+    updated = a.get("updated", a["date"])
     body = "".join(block(h, nb(b)) for h, b in a["body"])
-    others = [(f"/blog/{s}", o["nav"], o["lede"]) for s, o in ARTICLES.items() if s != slug][:4]
-    body += block("Další články", link_list(others), "")
     schema = [{
         "@type": "BlogPosting", "@id": f"{SITE}{path}#article", "headline": a["title"], "description": a["desc"],
         "url": SITE + path, "mainEntityOfPage": {"@id": f"{SITE}{path}#webpage"}, "inLanguage": "cs-CZ",
-        "datePublished": a.get("date", "2026-12-10"), "dateModified": a.get("date", "2026-12-10"), "image": f"{SITE}/og.png",
+        "datePublished": a["date"], "dateModified": updated, "image": f"{SITE}/og.png",
         "author": {"@id": f"{SITE}/#person"}, "publisher": {"@id": f"{SITE}/#person"},
     }]
+    if a.get("faq"):
+        body += block("Časté otázky", faq_html(a["faq"]), "")
+        schema.append(faq_schema(a["faq"], SITE + path))
+    body += block("O autorovi", nb(ABOUT_AUTHOR))
+    keys = list(ARTICLES)
+    i = keys.index(slug)
+    # rotate so every article gets linked from somewhere
+    others = [(f"/blog/{s}", ARTICLES[s]["nav"], ARTICLES[s]["lede"]) for s in (keys[i + 1:] + keys[:i])[:4]]
+    body += block("Další články", link_list(others), "")
+    meta = f'<a class="ul" href="/o-mne">Tadeáš Ujváry</a> · {cz_date(a["date"])}'
     return path, page(path=path, title=f"{a['title']} | Tadeáš Ujváry", desc=a["desc"], h1=a["title"],
                       lede=a["lede"], crumbs=[("Blog", "/blog/"), (a["nav"], path)], body=body, schema=schema,
-                      nav="/blog/", meta="Tadeáš Ujváry · " + cz_date(a.get("date", "2026-12-10")), og_type="article")
+                      nav="/blog/", meta=meta, og_type="article", published=a["date"], modified=updated), updated
 
 
 def build_blog_index():
     path = "/blog/"
-    newest = sorted(ARTICLES.items(), key=lambda kv: kv[1].get("date", "2026-12-10"), reverse=True)
+    newest = sorted(ARTICLES.items(), key=lambda kv: kv[1]["date"], reverse=True)
     items = [(f"/blog/{s}", a["title"], a["lede"]) for s, a in newest]
     schema = [{"@type": "Blog", "@id": f"{SITE}{path}#blog", "name": "Blog Tadeáše Ujváryho", "inLanguage": "cs-CZ",
                "author": {"@id": f"{SITE}/#person"},
                "blogPost": [{"@id": f"{SITE}/blog/{s}#article"} for s in ARTICLES]}]
     return path, page(path=path, title="Blog o webech pro firmy | Tadeáš Ujváry",
                       desc="Články o webech pro firmy a řemeslníky: cena webu, WordPress a stavebnice, doména a hosting, rychlost webu a jak dostat web do Googlu a na Seznam.",
-                      h1="Blog", lede="Krátké články pro firmy, které řeší nový web. Bez žargonu.",
-                      crumbs=[("Blog", path)], body=block("Články", link_list(items), ""), schema=schema, nav="/blog/")
+                      h1="Blog o webech pro firmy", lede="Krátké články pro firmy, které řeší nový web. Bez žargonu.",
+                      crumbs=[("Blog", path)], body=block("Články", link_list(items), ""), schema=schema,
+                      nav="/blog/"), UPDATED[path]
+
+# ---------------------------------------------------------------- about
+
+def build_about():
+    path = "/o-mne"
+    links = [f'<a href="/reference/{s}">{r["name"]}</a>' for s, r in REFS.items()]
+    refs = ", ".join(links[:-1]) + " a " + links[-1]
+
+    def facts(rows):
+        return '<dl class="facts">' + "".join(f"<div><dt>{nb(k)}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl>"
+
+    portrait = ('<picture class="portrait">'
+                '<source srcset="/assets/portrait-dark-744.webp 744w, /assets/portrait-dark.webp 1464w" '
+                'sizes="(max-width: 860px) 260px, 420px" media="(prefers-color-scheme: dark)" width="1464" height="1500">'
+                '<img src="/assets/portrait.webp" srcset="/assets/portrait-744.webp 744w, /assets/portrait.webp 1464w" '
+                'sizes="(max-width: 860px) 260px, 420px" width="1464" height="1500" fetchpriority="high" '
+                'alt="Tadeáš Ujváry z profilu, černobílý portrét"></picture>')
+    body = (block("Co dělám", nb("<p>Weby na míru pro firmy, <a href=\"/web-pro-remeslniky\">řemeslníky</a> a <a href=\"/web-pro-skoly-a-skolky\">školy</a>, <a href=\"/redesign-webu\">redesigny</a> starých webů a <a href=\"/vicejazycny-web\">vícejazyčné weby</a>. K tomu <a href=\"/aplikace-na-miru\">webové aplikace</a> pro řemeslníky a malé firmy, <a href=\"/automatizace\">automatizace přes n8n a AI</a> a <a href=\"/produktove-fotky-a-videa\">produktové fotky a videa</a> pro e-shopy.</p>"))
+            + block("Jak pracuju", nb("<ul><li><strong>Návrh dřív než kód.</strong> Nejdřív vyřešíme strukturu a vzhled, programovat začnu až potom.</li><li><strong>Bez šablon a bez WordPressu.</strong> Každý web píšu od nuly, takže obsahuje jen kód, který opravdu potřebuje.</li><li><strong>Mluvíte přímo se mnou.</strong> Web navrhuju, programuju i spouštím sám. Žádný obchodník ani předávání mezi lidmi.</li><li><strong>Jen ověřené údaje.</strong> Značky, certifikace a roky praxe dávám na web, jen když jsou ověřené.</li></ul><p>Pracuju většinou na dálku přes e-mail, telefon a videohovor. S firmami z Karlových Varů a okolí se rád sejdu osobně.</p>"))
+            + block("Pro koho jsem pracoval", nb(f"<ul><li><strong>Weby:</strong> {refs}.</li><li><strong>Stěhování webu na nový hosting:</strong> ATP HEAT.</li><li><strong>Produktové fotky a videa:</strong> Dr. Jungle, Auto Stojčín, FRUWE, Jsemfit.cz a Vitestin (NATURA IMUNECO).</li><li><strong>Další klienti:</strong> Ordinace-čekárny.cz, Autodílos a PH Professional.</li></ul><p><a href=\"/reference/\">Všechny reference</a> se zadáním a řešením.</p>"))
+            + block("S&nbsp;čím pracuju", facts([
+                ("Weby a aplikace", "React, Next.js, TypeScript, Tailwind CSS"),
+                ("Jednodušší weby", "HTML, CSS a JavaScript bez frameworku"),
+                ("Data", "Supabase, Firebase"),
+                ("Provoz", "Cloudflare, Vercel"),
+                ("Automatizace", "n8n, AI"),
+                ("Návrh", "Figma"),
+                ("Jazyky", "Čeština, angličtina")]), "")
+            + block("Kde mě najdete", facts([
+                ("GitHub", f'<a class="ul" href="{GITHUB}" target="_blank" rel="me noopener">github.com/TadeasUjvary ↗</a>'),
+                ("Firmy.cz", f'<a class="ul" href="{FIRMY}" target="_blank" rel="noopener">Tadeáš Ujváry, Karlovy Vary ↗</a>'),
+                ("E-mail", f'<a class="ul" href="mailto:{EMAIL}">{EMAIL}</a>'),
+                ("Telefon", f'<a class="ul" href="tel:{PHONE}">{PHONE_TXT}</a>')]), "")
+            + block("Fakturační údaje", facts([
+                ("Jméno", "Tadeáš Ujváry"),
+                ("IČO", "23468165"),
+                ("Sídlo", "Dubová 470/5, Bohatice, 360&nbsp;04 Karlovy Vary"),
+                ("Forma", "Fyzická osoba podnikající dle živnostenského zákona"),
+                ("DPH", "Neplátce DPH"),
+                ("Podmínky", '<a class="ul" href="/obchodni-podminky">Obchodní podmínky</a>')]), ""))
+    person = {**PERSON,
+              "description": "Tadeáš Ujváry je vývojář a designér z Karlových Varů. Dělá weby na míru, webové aplikace "
+                             "a automatizace přes n8n a AI pro firmy z celé ČR.",
+              "knowsAbout": ["Tvorba webů na míru", "Webdesign", "Frontend vývoj", "Next.js", "React", "TypeScript",
+                             "Tailwind CSS", "Supabase", "Firebase", "Cloudflare", "Vercel", "Figma", "UI/UX Design",
+                             "Automatizace", "n8n", "AI"]}
+    return path, page(path=path, title="Tadeáš Ujváry: vývojář a designér webů z Karlových Varů", h1="O mně",
+                      desc="Tadeáš Ujváry, vývojář a designér z Karlových Varů. Jak pracuju, pro koho jsem dělal, "
+                           "technologie a fakturační údaje.",
+                      lede="Jsem Tadeáš Ujváry. Navrhuju a programuju weby na míru pro firmy z celé republiky. Sídlím v Karlových Varech a na každém webu pracuju sám, od návrhu po spuštění.",
+                      crumbs=[("O mně", path)], body=body, schema=[], page_type="ProfilePage",
+                      main_entity=f"{SITE}/#person", person=person, aside=portrait), UPDATED[path]
 
 # ---------------------------------------------------------------- main
 
 def main():
-    pages = build_services()
+    pages = build_services() + [build_about()]
     pages += [build_reference(s, r) for s, r in REFS.items()] + [build_reference_index()]
     pages += [build_article(s, a) for s, a in ARTICLES.items()] + [build_blog_index()]
-    for path, doc in pages:
+    for path, doc, _ in pages:
         f = ROOT / path.lstrip("/") / "index.html" if path.endswith("/") else ROOT / (path.lstrip("/") + ".html")
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(doc, encoding="utf-8")
         print("wrote", f.relative_to(ROOT))
     # sitemap: home + legal + generated pages
-    urls = [("/", "1.0", "monthly"), ("/obchodni-podminky", "0.3", "yearly")]
-    urls += [(p, "0.9" if p in [s[0] for s in SERVICES] else "0.7", "monthly") for p, _ in pages]
-    rows = "\n".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{TODAY if p != '/obchodni-podminky' else '2026-11-25'}</lastmod>\n"
-                     f"    <changefreq>{c}</changefreq>\n    <priority>{pr}</priority>\n  </url>" for p, pr, c in urls)
+    urls = [("/", "1.0", "monthly", HOME_LASTMOD), ("/obchodni-podminky", "0.3", "yearly", TERMS_LASTMOD)]
+    urls += [(p, "0.9" if p in [s[0] for s in SERVICES] else "0.7", "monthly", d) for p, _, d in pages]
+    rows = "\n".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{d}</lastmod>\n"
+                     f"    <changefreq>{c}</changefreq>\n    <priority>{pr}</priority>\n  </url>" for p, pr, c, d in urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n',
         encoding="utf-8")

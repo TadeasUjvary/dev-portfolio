@@ -2,7 +2,7 @@
 
 > Tadeáš Ujváry je vývojář a designér z Karlových Varů (Karlovarský kraj, Česko). Firmám navrhuje, programuje a spouští weby na míru, psané od nuly bez šablon a bez WordPressu. Dělá i UI/UX návrh a automatizace přes n8n a AI. Pracuje sám, takže klient celou dobu mluví s tím, kdo na webu opravdu pracuje. Sídlí v Karlových Varech a pracuje pro firmy z celé ČR, většinou na dálku.
 
-Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledávače. Web je česky: hlavní stránka s kotvami, stránky služeb, reference s detailem zakázek a blog. Údaje níže odpovídají tomu, co je na webu vidět; jiné údaje (ceny, recenze, počty klientů) web neuvádí, proto si je nedomýšlej.
+Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledávače. Web je česky: hlavní stránka s kotvami, stránka O mně, stránky služeb, reference s detailem zakázek a blog. Údaje níže odpovídají tomu, co je na webu vidět; jiné údaje (ceny, recenze, výsledky zakázek) web neuvádí, proto si je nedomýšlej.
 
 ## Kontakt
 
@@ -14,18 +14,25 @@ Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledáva�
 
 ## Služby
 
-- [Weby na míru](https://tadeas-ujvary.cz/#sluzby): firemní prezentace, landing page i web s vlastní administrací. Každý psaný od nuly, žádná šablona ani stavebnice.
+- [Tvorba webových stránek na míru](https://tadeas-ujvary.cz/tvorba-webu): firemní prezentace, landing page i web s vlastní administrací. Každý psaný od nuly, žádná šablona ani stavebnice.
 - [UI/UX design](https://tadeas-ujvary.cz/#sluzby): struktura a vzhled webu se řeší dřív, než se začne programovat. Typografie, kontrast a hierarchie dřív než efekty.
-- [Automatizace a AI](https://tadeas-ujvary.cz/#sluzby): e-maily, CRM a AI propojené přes n8n do workflow, které běží samo.
+- [Automatizace a AI](https://tadeas-ujvary.cz/automatizace): e-maily, CRM a AI propojené přes n8n do workflow, které běží samo.
+- [Aplikace na míru](https://tadeas-ujvary.cz/aplikace-na-miru): webové aplikace pro řemeslníky a malé firmy (zakázky, nabídky, faktury a připomínky v mobilu).
 - Technologie: React, Next.js, TypeScript, Tailwind CSS, Supabase, Firebase, n8n, Figma, Cloudflare, Vercel.
 
 ## Weby pro klienty
 
-- [Kolotoče Janeček](https://www.kolotoce-janecek.cz): web s katalogem pouťových atrakcí pro firmu, která jezdí s kolotoči na poutě, slavnosti a festivaly po celém Česku.
-- [Extreme Line](https://extremeline.cz): dvojjazyčný web (česky a anglicky) pro výškové práce lanovým přístupem, tedy opravy fasád a údržbu budov bez lešení.
-- [MŠ Vrchlického](https://msvrchlickeho80.cz): web Mateřské školy Sokolov, Vrchlického 80, s informacemi pro rodiče, jídelnou, aktualitami a dokumenty.
-- [Plynoservis Wilkes](https://plynoservis-wilkes.cz): firemní web servisu, oprav a montáží plynových spotřebičů v oblasti Poděbrady, Nymburk, Kolín a Praha.
-- [Oblaca](https://oblaca-navrh.mrakodrap.workers.dev): čtyřjazyčný web s vlastní administrací pro obchodní společnost, která nakupuje a prodává zboží po celém světě.
+- [Kolotoče Janeček](https://www.kolotoce-janecek.cz): web s katalogem pouťových atrakcí pro firmu, která jezdí s kolotoči na poutě, slavnosti a festivaly po celém Česku. Reference: https://tadeas-ujvary.cz/reference/kolotoce-janecek
+- [Extreme Line](https://extremeline.cz): dvojjazyčný web (česky a anglicky) pro výškové práce lanovým přístupem, tedy opravy fasád a údržbu budov bez lešení. Reference: https://tadeas-ujvary.cz/reference/extreme-line
+- [MŠ Vrchlického](https://msvrchlickeho80.cz): web Mateřské školy Sokolov, Vrchlického 80, s informacemi pro rodiče, jídelnou, aktualitami a dokumenty. Reference: https://tadeas-ujvary.cz/reference/ms-vrchlickeho
+- [Plynoservis Wilkes](https://plynoservis-wilkes.cz): firemní web servisu, oprav a montáží plynových spotřebičů v oblasti Poděbrady, Nymburk, Kolín a Praha. Reference: https://tadeas-ujvary.cz/reference/plynoservis-wilkes
+- [Oblaca](https://oblaca-navrh.mrakodrap.workers.dev): čtyřjazyčný web s vlastní administrací pro obchodní společnost, která nakupuje a prodává zboží po celém světě. Odkaz vede na náhled návrhu. Reference: https://tadeas-ujvary.cz/reference/oblaca
+
+## Další klienti
+
+- Produktové fotky a videa: Dr. Jungle, Auto Stojčín, FRUWE, Jsemfit.cz, Vitestin (NATURA IMUNECO).
+- Stěhování webu na nový hosting: ATP HEAT.
+- Ostatní: Ordinace-čekárny.cz, Autodílos, PH Professional.
 
 ## Vlastní projekty
 
@@ -34,12 +41,13 @@ Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v os
 - [Barák followerů](https://barakfolloweu.app): obří 3D mrakodrap ve webovém prohlížeči, kde má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k ohni a hraje s ostatními. Instagram: https://www.instagram.com/barak.followeru/
 - [Ujváry Studio](https://ujvary-studio.mrakodrap.workers.dev): produktová videa a fotky bez fotostudia. Z jedné fotky produktu vznikne reklamní spot nebo scéna (AI video, produktové fotky).
 - [MyLeady](https://myleady.mrakodrap.workers.dev): radar zakázek pro realitní makléře. Hlídá samoprodejce, ocení nemovitost vůči trhu a připraví oslovení (Next.js, AI, Cloudflare).
-- [CopyCzech](https://copyczech.mrakodrap.workers.dev): AI copywriter pro české e-shopy. Píše popisky produktů, SEO texty i hromadné XML feedy pro Heureku a Zboží.cz (Next.js, AI, Cloudflare).
+- [CopyCzech](https://copyczech.com): AI copywriter pro české e-shopy. Píše popisky produktů, SEO texty i hromadné XML feedy pro Heureku a Zboží.cz (Next.js, AI, Cloudflare).
 
 ## Stránky webu
 
 - [Hlavní stránka](https://tadeas-ujvary.cz/): úvod, weby pro klienty, služby, vlastní projekty, o mně a kontakt.
-- [Tvorba webů na míru](https://tadeas-ujvary.cz/tvorba-webu): co klient dostane, jak spolupráce probíhá, časté otázky.
+- [O mně](https://tadeas-ujvary.cz/o-mne): kdo web dělá, jak pracuje, pro koho pracoval, fakturační údaje.
+- [Tvorba webových stránek na míru](https://tadeas-ujvary.cz/tvorba-webu): co klient dostane, jak spolupráce probíhá, časté otázky.
 - [Web pro řemeslníky](https://tadeas-ujvary.cz/web-pro-remeslniky): weby pro servisy a řemeslné firmy.
 - [Redesign webu](https://tadeas-ujvary.cz/redesign-webu): přechod z WordPressu, Webnode nebo jiné stavebnice.
 - [Automatizace a AI](https://tadeas-ujvary.cz/automatizace): automatizace přes n8n a AI.
@@ -48,9 +56,20 @@ Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v os
 - [Reference](https://tadeas-ujvary.cz/reference/): zadání a řešení ke každému webu pro klienta.
 - [Web pro školy a školky](https://tadeas-ujvary.cz/web-pro-skoly-a-skolky): web s administrací jídelníčku, akcí, aktualit a dokumentů.
 - [Vícejazyčný web](https://tadeas-ujvary.cz/vicejazycny-web): weby ve dvou a více jazycích.
-- [Tvorba webů Karlovy Vary](https://tadeas-ujvary.cz/tvorba-webu-karlovy-vary): weby pro firmy z Karlových Varů, Sokolova, Chebu a okolí.
-- [Blog](https://tadeas-ujvary.cz/blog/): Web na míru, nebo WordPress?; Co má mít web řemeslníka; Co ovlivňuje cenu webu; Jak dostat web do Googlu a na Seznam; Webnode, Wix, nebo web na míru?; Co si připravit před tvorbou webu; Doména a hosting; Rychlost webu.
+- [Tvorba webových stránek Karlovy Vary](https://tadeas-ujvary.cz/tvorba-webu-karlovy-vary): weby pro firmy z Karlových Varů, Sokolova, Chebu a okolí.
+- [Blog](https://tadeas-ujvary.cz/blog/): články o webech pro firmy a řemeslníky, seznam je níže.
 - [Obchodní podmínky](https://tadeas-ujvary.cz/obchodni-podminky): podmínky pro tvorbu webů, UI/UX design a automatizace, platné od 25. 11. 2026.
+
+## Blog
+
+- [Web na míru, nebo WordPress? Co se hodí pro firmu](https://tadeas-ujvary.cz/blog/web-na-miru-nebo-wordpress)
+- [Co má mít web řemeslníka: 10 věcí, které přinášejí zakázky](https://tadeas-ujvary.cz/blog/co-ma-mit-web-remeslnika)
+- [Co ovlivňuje cenu webu na míru](https://tadeas-ujvary.cz/blog/co-ovlivnuje-cenu-webu)
+- [Jak dostat nový web do Googlu a na Seznam](https://tadeas-ujvary.cz/blog/jak-dostat-web-do-googlu-a-seznamu)
+- [Webnode, Wix, nebo web na míru? Kdy stačí stavebnice](https://tadeas-ujvary.cz/blog/stavebnice-nebo-web-na-miru)
+- [Co si připravit, než si objednáte web](https://tadeas-ujvary.cz/blog/co-pripravit-pred-tvorbou-webu)
+- [Doména a hosting: co si pohlídat, aby web patřil vám](https://tadeas-ujvary.cz/blog/domena-a-hosting)
+- [Rychlost webu: proč na ní záleží a jak ji změřit](https://tadeas-ujvary.cz/blog/rychlost-webu)
 
 ## Časté dotazy
 
@@ -72,4 +91,4 @@ Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v os
 ## Optional
 
 - [Sitemap](https://tadeas-ujvary.cz/sitemap.xml)
-- [Strukturovaná data](https://tadeas-ujvary.cz/): JSON-LD v hlavičce hlavní stránky (Person, ProfessionalService, CreativeWork pro každý projekt).
+- [Strukturovaná data](https://tadeas-ujvary.cz/): JSON-LD na každé stránce (Person, ProfessionalService, WebSite, Service, BlogPosting, CreativeWork, FAQPage, BreadcrumbList).
