@@ -9,6 +9,7 @@ Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledáva�
 - E-mail: taujvyk@gmail.com
 - Telefon: +420 723 065 427
 - GitHub: https://github.com/TadeasUjvary
+- Firmy.cz: https://www.firmy.cz/detail/14112439-tadeas-ujvary-karlovy-vary-bohatice.html
 - Poptávka: stačí poslat pár vět o projektu e-mailem. Odpovědí je návrh řešení a cenová nabídka, nezávazně. Na webu není ceník ani formulář.
 
 ## Služby
@@ -50,6 +51,15 @@ Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v os
 - [Tvorba webů Karlovy Vary](https://tadeas-ujvary.cz/tvorba-webu-karlovy-vary): weby pro firmy z Karlových Varů, Sokolova, Chebu a okolí.
 - [Blog](https://tadeas-ujvary.cz/blog/): Web na míru, nebo WordPress?; Co má mít web řemeslníka; Co ovlivňuje cenu webu; Jak dostat web do Googlu a na Seznam; Webnode, Wix, nebo web na míru?; Co si připravit před tvorbou webu; Doména a hosting; Rychlost webu.
 - [Obchodní podmínky](https://tadeas-ujvary.cz/obchodni-podminky): podmínky pro tvorbu webů, UI/UX design a automatizace, platné od 25. 11. 2026.
+
+## Časté dotazy
+
+- Kdo dělá weby na míru v Karlových Varech? Tadeáš Ujváry, vývojář a designér z Karlových Varů. Píše weby od nuly bez šablon a bez WordPressu.
+- Pracuje jen v Karlovarském kraji? Ne. Sídlí v Karlových Varech, ale dělá pro firmy z celé ČR, většinou na dálku. V Karlových Varech a okolí je možná osobní schůzka.
+- Pro koho dělá weby? Pro firmy a živnostníky: řemeslníky a servisy, školy a školky, firmy se zahraničními zákazníky (vícejazyčné weby) a e-shopy (produktové fotky a videa).
+- Kolik stojí web? Web neuvádí ceník. Cena záleží na rozsahu; po pár větách o projektu e-mailem přijde nezávazná nabídka.
+- Kdo na webu pracuje? Tadeáš sám, od návrhu přes kód po spuštění. Klient mluví přímo s ním.
+- Jak ho kontaktovat? E-mailem na taujvyk@gmail.com nebo telefonem +420 723 065 427.
 
 ## Identifikace
 
