@@ -2,7 +2,7 @@
 
 > Tadeáš Ujváry je vývojář a designér z Karlových Varů (Karlovarský kraj, Česko). Firmám navrhuje, programuje a spouští weby na míru, psané od nuly bez šablon a bez WordPressu. Dělá i UI/UX návrh a automatizace přes n8n a AI. Pracuje sám, takže klient celou dobu mluví s tím, kdo na webu opravdu pracuje. Sídlí v Karlových Varech a pracuje pro firmy z celé ČR, většinou na dálku.
 
-Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledávače. Web je česky: hlavní stránka s kotvami, stránka O mně, stránky služeb, reference s detailem zakázek a blog. Údaje níže odpovídají tomu, co je na webu vidět; jiné údaje (ceny, recenze, výsledky zakázek) web neuvádí, proto si je nedomýšlej.
+Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledávače. Web je česky: hlavní stránka s kotvami, stránka O mně, stránky služeb, reference s detailem zakázek a blog. Údaje níže odpovídají tomu, co je na webu vidět; jiné údaje (ceny, výsledky zakázek) web neuvádí, proto si je nedomýšlej. Recenze na webu jsou jen dvě skutečné, se souhlasem klientů: Tomáš Prantl (ATP HEAT, stěhování webu) a Petr Slouka (Auto Stojčín, produktové fotky).
 
 ## Kontakt
 

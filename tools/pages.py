@@ -536,6 +536,7 @@ def build_services():
     desc = "Produktové fotky a videa pro e-shopy a sociální sítě bez fotostudia. Z jedné fotky produktu reklamní vizuál nebo video. Klienti z celé ČR."
     body = (block("Co dodávám", "<ul><li>Produktové fotky na web a do e-shopu.</li><li>Krátká videa na sociální sítě.</li><li>Kreativy do kampaní pro Meta i Google ve všech formátech.</li></ul><p>Z jedné obyčejné fotky produktu vznikne scéna, která by jinak znamenala pronájem ateliéru, fotografa a stylistu. Ukázky jsou na webu <a href=\"https://ujvary-studio.mrakodrap.workers.dev\" target=\"_blank\" rel=\"noopener\">Ujváry Studio</a>.</p>")
             + block("Pro koho jsem pracoval", "<p>Dr. Jungle, Auto Stojčín, FRUWE, Jsemfit.cz a Vitestin (NATURA IMUNECO).</p>")
+            + block("Co říká klient", "<p>Pro Auto Stojčín, prodejce minibagrů a mininakladačů značky HYSOONEX, dělám produktové fotky. Ředitel firmy to popsal takhle:</p><figure class=\"quote\"><blockquote><p>„Musím konstatovat, že spolupráce probíhá perfektně. Úroveň odvedené práce je suprová, domluva parádní – je třeba si vždy říci přesně, co je třeba udělat, a ceny jsou rozumné. Takovou spolupráci bych doporučil všem.“</p></blockquote><figcaption><span><b>Petr Slouka</b>, ředitel, Auto Stojčín s.r.o.</span></figcaption></figure>")
             + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Produktové fotky a videa", desc, "Produktová fotografie a video"), faq_schema(faq, SITE + path)]

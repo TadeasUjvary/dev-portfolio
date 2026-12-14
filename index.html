@@ -476,9 +476,10 @@
     .logos .word { font-size: 21px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; opacity: .8 }
     .logos .with { font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; opacity: .85 }
 
-    /* one real client review, quoted word for word with the client's consent */
+    /* real client reviews, quoted word for word with each client's consent */
+    .quotes { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: stretch }
     .quote {
-      margin-top: clamp(48px, 6vw, 80px); max-width: 860px; position: relative;
+      position: relative; display: flex; flex-direction: column;
       background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--card-shadow);
       padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 52px) clamp(24px, 3.5vw, 40px);
     }
@@ -487,7 +488,8 @@
       font-size: clamp(96px, 12vw, 150px); line-height: 1; font-weight: 600; color: var(--accent); opacity: .18;
     }
     .quote .kicker { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 16px }
-    .quote blockquote p { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; letter-spacing: -.015em; max-width: 46ch }
+    .quote blockquote { flex: 1 }
+    .quote blockquote p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.45; letter-spacing: -.01em; max-width: 52ch }
     .quote figcaption { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted) }
     .quote figcaption b { font-weight: 500; color: var(--ink) }
 
@@ -626,6 +628,7 @@
     }
 
     @media (max-width: 960px) {
+      .quotes { grid-template-columns: 1fr }
       .top .role { display: none }
       .top .name { grid-column: 1 / 6 }
       .top nav { grid-column: 6 / 13 }
@@ -730,11 +733,18 @@
             <li><span class="lg"><span class="word">PH Professional</span></span></li>
           </ul>
         </div>
-        <figure class="quote">
-          <p class="kicker">Recenze klienta</p>
-          <blockquote><p>„Pan Ujváry nám převedl web na nový hosting, zkontroloval ho kvůli bezpečnostním zranitelnostem, převedl na aktuální PHP a&nbsp;odezvu webu zkrátil z&nbsp;přibližně 2&nbsp;sekund na necelou desetinu. Celý přesun proběhl bez výpadku webu i&nbsp;pošty. Oceňuji, že každý krok srozumitelně vysvětlil, hlídal bezpečnost přístupů a&nbsp;na závěr předal přehlednou dokumentaci. Spolupráci můžu doporučit.“</p></blockquote>
-          <figcaption><b>Tomáš Prantl</b>, jednatel, ATP HEAT s.r.o.</figcaption>
-        </figure>
+        <div class="quotes">
+          <figure class="quote">
+            <p class="kicker">Recenze klienta</p>
+            <blockquote><p>„Pan Ujváry nám převedl web na nový hosting, zkontroloval ho kvůli bezpečnostním zranitelnostem, převedl na aktuální PHP a&nbsp;odezvu webu zkrátil z&nbsp;přibližně 2&nbsp;sekund na necelou desetinu. Celý přesun proběhl bez výpadku webu i&nbsp;pošty. Oceňuji, že každý krok srozumitelně vysvětlil, hlídal bezpečnost přístupů a&nbsp;na závěr předal přehlednou dokumentaci. Spolupráci můžu doporučit.“</p></blockquote>
+            <figcaption><b>Tomáš Prantl</b>, jednatel, ATP HEAT s.r.o.</figcaption>
+          </figure>
+          <figure class="quote">
+            <p class="kicker">Recenze klienta</p>
+            <blockquote><p>„V&nbsp;letošním roce 2026 jsme jako prodejci mini nakladačů a&nbsp;mini bagrů a&nbsp;příslušenství k&nbsp;nim navázali spolupráci s&nbsp;Tadeášem a&nbsp;musím konstatovat, že spolupráce probíhá perfektně. Úroveň odvedené práce je suprová, domluva parádní – je třeba si vždy říci přesně, co je třeba udělat, a&nbsp;ceny jsou rozumné. Takovou spolupráci bych doporučil všem.“</p></blockquote>
+            <figcaption><b>Petr Slouka</b>, ředitel, Auto Stojčín s.r.o. (značka HYSOONEX)</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
