@@ -476,6 +476,21 @@
     .logos .word { font-size: 21px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; opacity: .8 }
     .logos .with { font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; opacity: .85 }
 
+    /* one real client review, quoted word for word with the client's consent */
+    .quote {
+      margin-top: clamp(48px, 6vw, 80px); max-width: 860px; position: relative;
+      background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--card-shadow);
+      padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 52px) clamp(24px, 3.5vw, 40px);
+    }
+    .quote::before {
+      content: "\201C"; position: absolute; right: clamp(20px, 3vw, 40px); top: clamp(4px, 1vw, 12px);
+      font-size: clamp(96px, 12vw, 150px); line-height: 1; font-weight: 600; color: var(--accent); opacity: .18;
+    }
+    .quote .kicker { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 16px }
+    .quote blockquote p { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.4; letter-spacing: -.015em; max-width: 46ch }
+    .quote figcaption { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted) }
+    .quote figcaption b { font-weight: 500; color: var(--ink) }
+
     /* client work: one wide case, then a 2x2 grid. Each picture is the client's colour (or a photo from their trade)
        with the real website in a window on top, so the photo never pretends to be the site. */
     .work { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap) }
@@ -715,6 +730,11 @@
             <li><span class="lg"><span class="word">PH Professional</span></span></li>
           </ul>
         </div>
+        <figure class="quote">
+          <p class="kicker">Recenze klienta</p>
+          <blockquote><p>„Pan Ujváry nám převedl web na nový hosting, zkontroloval ho kvůli bezpečnostním zranitelnostem, převedl na aktuální PHP a&nbsp;odezvu webu zkrátil z&nbsp;přibližně 2&nbsp;sekund na necelou desetinu. Celý přesun proběhl bez výpadku webu i&nbsp;pošty. Oceňuji, že každý krok srozumitelně vysvětlil, hlídal bezpečnost přístupů a&nbsp;na závěr předal přehlednou dokumentaci. Spolupráci můžu doporučit.“</p></blockquote>
+          <figcaption><b>Tomáš Prantl</b>, jednatel, ATP HEAT s.r.o.</figcaption>
+        </figure>
       </div>
     </section>
 
