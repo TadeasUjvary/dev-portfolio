@@ -477,20 +477,20 @@
     .logos .with { font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; opacity: .85 }
 
     /* real client reviews, quoted word for word with each client's consent */
-    .quotes { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: stretch }
+    .quotes { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: stretch }
     .quote {
       position: relative; display: flex; flex-direction: column;
       background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--card-shadow);
-      padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 52px) clamp(24px, 3.5vw, 40px);
+      padding: clamp(28px, 3vw, 40px) clamp(24px, 2.6vw, 36px) clamp(24px, 2.6vw, 32px);
     }
     .quote::before {
       content: "\201C"; position: absolute; right: clamp(20px, 3vw, 40px); top: clamp(4px, 1vw, 12px);
-      font-size: clamp(96px, 12vw, 150px); line-height: 1; font-weight: 600; color: var(--accent); opacity: .18;
+      font-size: clamp(80px, 8vw, 120px); line-height: 1; font-weight: 600; color: var(--accent); opacity: .18;
     }
     .quote .kicker { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 16px }
     .quote blockquote { flex: 1 }
-    .quotes .quote:last-child:nth-child(odd) { grid-column: 1 / -1 }
-    .quote blockquote p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.45; letter-spacing: -.01em; max-width: 52ch }
+    @media (max-width: 1180px) { .quotes { grid-template-columns: 1fr } .quote blockquote p { max-width: 62ch } }
+    .quote blockquote p { font-size: clamp(1rem, 1.15vw, 1.1rem); line-height: 1.5; letter-spacing: -.01em; max-width: 52ch }
     .quote figcaption { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted) }
     .quote figcaption b { font-weight: 500; color: var(--ink) }
 
