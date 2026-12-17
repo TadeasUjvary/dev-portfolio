@@ -32,7 +32,7 @@ TERMS_LASTMOD = "2026-11-25"
 WEBSITE = {
     "@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Tadeáš Ujváry",
     "alternateName": ["Tadeas Ujvary"],
-    "description": "Weby na míru psané od nuly, UI/UX návrh a automatizace přes n8n a AI.",
+    "description": "Weby, automatizace a aplikace na míru pro firmy a řemeslníky z celé ČR.",
     "inLanguage": "cs-CZ", "publisher": {"@id": f"{SITE}/#person"},
 }
 PERSON = {
@@ -46,7 +46,7 @@ PERSON = {
 BUSINESS = {
     "@type": "ProfessionalService", "@id": f"{SITE}/#business", "name": "Tadeáš Ujváry",
     "alternateName": "Tadeas Ujvary",
-    "description": "Tvorba webů na míru, UI/UX design a automatizace přes n8n a AI.",
+    "description": "Weby, automatizace a aplikace na míru pro firmy a řemeslníky z celé ČR.",
     "url": f"{SITE}/", "image": f"{SITE}/og.png", "logo": f"{SITE}/icon-512.png",
     "telephone": PHONE, "email": EMAIL,
     "identifier": {"@type": "PropertyValue", "propertyID": "IČO", "value": "23468165"},
@@ -61,7 +61,7 @@ BUSINESS = {
 IMG_SIZE = {"og.png": (1200, 630), "work-kolotoce.jpg": (1280, 800), "work-extremeline.jpg": (1280, 800),
             "work-msvrchlickeho.jpg": (1280, 800), "work-wilkes.jpg": (1600, 1000),
             "work-oblaca.jpg": (1600, 1000), "work-aivideo.jpg": (1600, 1000)}
-OG_ALT = {"og.png": "Tadeáš Ujváry, web developer a designér, weby na míru",
+OG_ALT = {"og.png": "Tadeáš Ujváry: Vytvořím vám web, automatizaci nebo aplikaci",
           "work-aivideo.jpg": "Před a po: obyčejná fotka hodinek z e-shopu a z ní vytvořený produktový vizuál"}
 
 # Shared page styles, inlined into every generated page (one request less)
@@ -448,7 +448,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Tvorba webových stránek na míru", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Tvorba webových stránek na míru pro firmy | Tadeáš Ujváry", desc=desc,
-                           h1="Tvorba webových stránek na míru",
+                           h1="Vytvořím vám webové stránky na míru",
                            lede="Web vám navrhnu, naprogramuju a spustím na vaší doméně. Celou dobu to řešíte se mnou, ať jste z Varů, nebo z druhého konce republiky.",
                            crumbs=[("Tvorba webových stránek", path)], body=body, schema=schema, nav=path)))
 
@@ -467,7 +467,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Web pro řemeslníky a servisní firmy", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Web pro řemeslníky a servisní firmy | Tadeáš Ujváry", desc=desc,
-                           h1="Web pro řemeslníky a servisní firmy",
+                           h1="Vytvořím web pro řemeslníky a servisní firmy",
                            lede="Když někomu teče voda nebo netopí kotel, nebude si číst o vaší firemní filozofii. Chce vědět, jestli to opravíte, jestli přijedete a jaké máte číslo.",
                            crumbs=[("Web pro řemeslníky", path)], body=body, schema=schema, nav="/tvorba-webu")))
 
@@ -487,7 +487,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Redesign webu", desc, "Redesign webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Redesign webu a přechod z WordPressu nebo stavebnice | Tadeáš Ujváry", desc=desc,
-                           h1="Redesign webu",
+                           h1="Předělám vám starý web",
                            lede="Máte web, který byste nejradši nikomu neukazovali? Udělám vám nový. Texty, fotky i adresu si necháte.",
                            crumbs=[("Redesign webu", path)], body=body, schema=schema, nav="/tvorba-webu")))
 
@@ -506,7 +506,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Automatizace a AI pro firmy", desc, "Automatizace podnikových procesů"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Automatizace pro firmy přes n8n a AI | Tadeáš Ujváry", desc=desc,
-                           h1="Automatizace a AI pro firmy",
+                           h1="Vytvořím vám automatizaci na míru",
                            lede="Přepisujete poptávky z e-mailu do tabulky nebo každý měsíc stahujete stejné faktury? Nastavím to tak, aby se to dělalo samo.",
                            crumbs=[("Automatizace a AI", path)], body=body, schema=schema, nav="/tvorba-webu")))
 
@@ -529,7 +529,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Aplikace na míru pro řemeslníky a malé firmy", desc, "Vývoj softwaru na míru"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Aplikace na míru pro řemeslníky a malé firmy | Tadeáš Ujváry", desc=desc,
-                           h1="Aplikace na míru pro řemeslníky a malé firmy",
+                           h1="Vytvořím vám aplikaci na míru",
                            lede="Zakázky v sešitě, fotky ve WhatsAppu a faktury v Excelu? Dám vám to do jedné aplikace, kterou máte v telefonu.",
                            crumbs=[("Aplikace na míru", path)], body=body, schema=schema, nav="/tvorba-webu")))
 
@@ -548,7 +548,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Produktové fotky a videa", desc, "Produktová fotografie a video"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Produktové fotky a videa pro e-shopy bez fotostudia | Tadeáš Ujváry", desc=desc,
-                           h1="Produktové fotky a videa pro e-shopy bez fotostudia",
+                           h1="Vytvořím vám produktové fotky a videa",
                            lede="Pošlete mi obyčejnou fotku produktu, klidně z telefonu. Udělám z ní reklamní fotku nebo krátké video.",
                            crumbs=[("Produktové fotky a videa", path)], body=body, schema=schema, nav="/tvorba-webu",
                            hero_img="work-aivideo.jpg")))
@@ -570,7 +570,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Web pro školy a školky", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Web pro školy a mateřské školy s administrací | Tadeáš Ujváry", desc=desc,
-                           h1="Web pro školy a školky",
+                           h1="Vytvořím web pro vaši školu nebo školku",
                            lede="Rodič chce vědět, co je k obědu a kdy je besídka. Na webu to najde hned a vy to tam zvládnete dát bez ajťáka.",
                            crumbs=[("Web pro školy a školky", path)], body=body, schema=schema, nav="/tvorba-webu",
                            hero_img="work-msvrchlickeho.jpg")))
@@ -592,7 +592,7 @@ def build_services():
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Vícejazyčný web", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Vícejazyčný web pro firmy: čeština, angličtina, němčina | Tadeáš Ujváry", desc=desc,
-                           h1="Vícejazyčný web",
+                           h1="Vytvořím vám vícejazyčný web",
                            lede="Máte zákazníky v Německu, Polsku nebo ještě dál? Udělám vám web, kterému budou rozumět a který najdou i ve svém vyhledávači.",
                            crumbs=[("Vícejazyčný web", path)], body=body, schema=schema, nav="/tvorba-webu",
                            hero_img="work-extremeline.jpg")))
@@ -618,7 +618,7 @@ def build_services():
         + [{"@type": "AdministrativeArea", "name": "Karlovarský kraj"}]
     schema = [local_schema, faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Tvorba webových stránek Karlovy Vary a okolí | Tadeáš Ujváry", desc=desc,
-                           h1="Tvorba webových stránek v Karlových Varech",
+                           h1="Vytvořím vám webové stránky v Karlových Varech",
                            lede="Dělám weby pro firmy, řemeslníky a školy z Varů, Sokolova, Chebu a okolí. Jsem odsud, takže se klidně můžeme sejít.",
                            crumbs=[("Tvorba webových stránek Karlovy Vary", path)], body=body, schema=schema, nav="/tvorba-webu")))
     return [(p, doc, UPDATED[p]) for p, doc in out]
@@ -859,7 +859,7 @@ def build_about():
     return path, page(path=path, title="Tadeáš Ujváry: vývojář a designér webů z Karlových Varů", h1="O mně",
                       desc="Tadeáš Ujváry z Karlových Varů. Dělám weby pro firmy, řemeslníky a školy. Jak pracuju, "
                            "pro koho jsem dělal, kontakt a fakturační údaje.",
-                      lede="Jsem Tadeáš, jsem z Karlových Varů a dělám weby. Od prvního návrhu po spuštění na nich pracuju sám.",
+                      lede="Jsem Tadeáš z Karlových Varů a dělám weby, automatizace a aplikace. Od prvního návrhu po spuštění na nich pracuju sám.",
                       crumbs=[("O mně", path)], body=body, schema=[], page_type="ProfilePage",
                       main_entity=f"{SITE}/#person", person=person, aside=portrait), UPDATED[path]
 
