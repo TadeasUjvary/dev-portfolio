@@ -62,6 +62,11 @@ p { text-wrap: pretty }
 .top nav { display: flex; gap: 24px }
 .top nav a { color: var(--ink-2); transition: color .2s }
 .top nav a:hover, .top nav a[aria-current] { color: var(--accent) }
+/* call button */
+.tel { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 600 }
+.tel svg { width: 15px; height: 15px; flex: none }
+.top nav a.tel { color: var(--accent) }
+.top nav a.tel:hover { color: var(--ink) }
 
 /* page head */
 .crumbs { font-size: 14px; color: var(--muted); padding-top: clamp(40px, 6vw, 88px) }
@@ -169,6 +174,7 @@ footer .legal { padding-block: 16px 40px; font-size: 13.5px; line-height: 1.55 }
   body { font-size: 16px }
   .top nav { gap: 16px }
   .top nav a.opt { display: none }
+  .top nav a.tel { padding-block: 10px; margin-block: -10px }
   .facts div { grid-template-columns: 1fr; gap: 2px }
 }
 @media (prefers-reduced-motion: reduce) {

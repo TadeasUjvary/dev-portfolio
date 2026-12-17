@@ -1,6 +1,6 @@
 # Tadeáš Ujváry
 
-> Tadeáš Ujváry je vývojář a designér z Karlových Varů (Karlovarský kraj, Česko). Firmám navrhuje, programuje a spouští weby na míru, psané od nuly bez šablon a bez WordPressu. Dělá i UI/UX návrh a automatizace přes n8n a AI. Pracuje sám, takže klient celou dobu mluví s tím, kdo na webu opravdu pracuje. Sídlí v Karlových Varech a pracuje pro firmy z celé ČR, většinou na dálku.
+> Tadeáš Ujváry z Karlových Varů dělá weby pro firmy, řemeslníky a školy z celé ČR. Navrhuje je, programuje a spouští sám a klient všechno řeší přímo s ním. WordPress ani hotové šablony nepoužívá. Dělá i aplikace na míru, automatizace přes n8n a AI a produktové fotky a videa.
 
 Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledávače. Web je česky: hlavní stránka s kotvami, stránka O mně, stránky služeb, reference s detailem zakázek a blog. Údaje níže odpovídají tomu, co je na webu vidět; jiné údaje (ceny, výsledky zakázek) web neuvádí, proto si je nedomýšlej. Recenze na webu jsou jen tři skutečné, se souhlasem klientů: Tomáš Prantl (ATP HEAT, stěhování webu), Petr Slouka (Auto Stojčín, produktové fotky) a JungleMania s.r.o. (kampaň).
 
@@ -12,13 +12,13 @@ Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledáva�
 - LinkedIn: https://www.linkedin.com/in/tadeas-ujvary
 - dev.to (články anglicky): https://dev.to/tadeasujvary
 - Firmy.cz: https://www.firmy.cz/detail/14112439-tadeas-ujvary-karlovy-vary-bohatice.html
-- Poptávka: stačí poslat pár vět o projektu e-mailem. Odpovědí je návrh řešení a cenová nabídka, nezávazně. Na webu není ceník ani formulář.
+- Poptávka: nejrychlejší je zavolat, nebo poslat pár vět e-mailem. Odpovědí je návrh řešení a cena, nezávazně. Na webu není ceník ani formulář.
 
 ## Služby
 
-- [Tvorba webových stránek na míru](https://tadeas-ujvary.cz/tvorba-webu): firemní prezentace, landing page i web s vlastní administrací. Každý psaný od nuly, žádná šablona ani stavebnice.
-- [UI/UX design](https://tadeas-ujvary.cz/#sluzby): struktura a vzhled webu se řeší dřív, než se začne programovat. Typografie, kontrast a hierarchie dřív než efekty.
-- [Automatizace a AI](https://tadeas-ujvary.cz/automatizace): e-maily, CRM a AI propojené přes n8n do workflow, které běží samo.
+- [Tvorba webových stránek na míru](https://tadeas-ujvary.cz/tvorba-webu): od jedné stránky s kontaktem po web, do kterého si klient přidává obsah sám.
+- [UI/UX design](https://tadeas-ujvary.cz/#sluzby): nejdřív vznikne návrh, programuje se až po jeho schválení.
+- [Automatizace a AI](https://tadeas-ujvary.cz/automatizace): poptávky, faktury a e-maily propojené přes n8n, aby se nemusely přepisovat ručně.
 - [Aplikace na míru](https://tadeas-ujvary.cz/aplikace-na-miru): webové aplikace pro řemeslníky a malé firmy (zakázky, nabídky, faktury a připomínky v mobilu).
 - Technologie: React, Next.js, TypeScript, Tailwind CSS, Supabase, Firebase, n8n, Figma, Cloudflare, Vercel.
 
@@ -38,7 +38,7 @@ Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledáva�
 
 ## Vlastní projekty
 
-Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v ostrém provozu.
+Nejsou to zakázky, Tadeáš je dělá sám pro sebe.
 
 - [Barák followerů](https://barakfolloweu.app): obří 3D mrakodrap ve webovém prohlížeči, kde má každý follower Instagramu zdarma svůj byt. Najde ho podle nicku, zařídí si ho, sedne si k ohni a hraje s ostatními. Instagram: https://www.instagram.com/barak.followeru/
 - [Ujváry Studio](https://ujvary-studio.mrakodrap.workers.dev): produktová videa a fotky bez fotostudia. Z jedné fotky produktu vznikne reklamní spot nebo scéna (AI video, produktové fotky).
@@ -75,12 +75,12 @@ Nejsou to zakázky. Tadeáš je staví pro sebe, aby si techniku vyzkoušel v os
 
 ## Časté dotazy
 
-- Kdo dělá weby na míru v Karlových Varech? Tadeáš Ujváry, vývojář a designér z Karlových Varů. Píše weby od nuly bez šablon a bez WordPressu.
+- Kdo dělá weby na míru v Karlových Varech? Tadeáš Ujváry z Karlových Varů. Weby píše ručně, WordPress ani hotové šablony nepoužívá.
 - Pracuje jen v Karlovarském kraji? Ne. Sídlí v Karlových Varech, ale dělá pro firmy z celé ČR, většinou na dálku. V Karlových Varech a okolí je možná osobní schůzka.
 - Pro koho dělá weby? Pro firmy a živnostníky: řemeslníky a servisy, školy a školky, firmy se zahraničními zákazníky (vícejazyčné weby) a e-shopy (produktové fotky a videa).
-- Kolik stojí web? Web neuvádí ceník. Cena záleží na rozsahu; po pár větách o projektu e-mailem přijde nezávazná nabídka.
+- Kolik stojí web? Web neuvádí ceník. Cena záleží na rozsahu; po telefonátu nebo pár větách e-mailem přijde nezávazná nabídka s pevnou cenou.
 - Kdo na webu pracuje? Tadeáš sám, od návrhu přes kód po spuštění. Klient mluví přímo s ním.
-- Jak ho kontaktovat? E-mailem na taujvyk@gmail.com nebo telefonem +420 723 065 427.
+- Jak ho kontaktovat? Telefonem na +420 723 065 427 nebo e-mailem na taujvyk@gmail.com.
 
 ## Identifikace
 
