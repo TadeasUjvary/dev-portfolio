@@ -310,7 +310,7 @@
       .hero > :not(picture) { position: relative; z-index: 1 }
       .hero picture { position: absolute; z-index: 0; top: 8px; right: calc((100% - 100vw) / 2); width: auto; pointer-events: none }
       .portrait { height: 380px; width: auto; max-width: none; opacity: .3; transform: translateX(30%) }
-      .top nav a:not(.tel):not(:first-child) { display: none }
+      .top nav a:not(.tel):not([href="#recenze"]) { display: none }
     }
     @media (max-width: 640px) {
       body { font-size: 16px }
@@ -320,6 +320,9 @@
       .case-lg .media { aspect-ratio: 4 / 3 }
       .case-lg .win { left: 14%; top: 14%; width: 92% }
       .actions .btn, .actions .btn-2 { flex: 1 1 auto; justify-content: center }
+    }
+    @media (max-width: 380px) {
+      .top, .top nav { gap: 12px }
     }
   </style>
 </head>
@@ -331,6 +334,7 @@
     <nav aria-label="Hlavní navigace">
       <a href="#prace">Práce</a>
       <a href="#sluzby">Služby</a>
+      <a href="#recenze">Recenze</a>
       <a href="#o-mne">O mně</a>
       <a href="#kontakt">Kontakt</a>
       <a class="tel" href="tel:+420723065427" aria-label="Zavolat +420 723 065 427"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>723&nbsp;065&nbsp;427</a>

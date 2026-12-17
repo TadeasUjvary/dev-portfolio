@@ -183,3 +183,7 @@ footer .legal { padding-block: 16px 40px; font-size: 13.5px; line-height: 1.55 }
 @media (prefers-reduced-motion: reduce) {
   .shot img, .list .arrow { transition: none }
 }
+
+@media (max-width: 380px) {
+  .top, .top nav { gap: 12px }
+}

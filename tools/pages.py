@@ -261,7 +261,8 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
   <header class="top wrap">
     <a class="name" href="/">Tadeáš Ujváry</a>
     <nav aria-label="Hlavní navigace">
-      {navlink("/tvorba-webu", "Služby")}
+      {navlink("/tvorba-webu", "Služby", True)}
+      <a href="/#recenze">Recenze</a>
       {navlink("/reference/", "Reference", True)}
       {navlink("/blog/", "Blog", True)}
       <a class="opt" href="#kontakt">Kontakt</a>
