@@ -79,7 +79,7 @@ body {
 }
 a { color: inherit; text-decoration: none }
 img { display: block; max-width: 100%; height: auto }
-h1, h2, h3 { font-weight: 500; text-wrap: balance }
+h1, h2, h3 { font-weight: 600; text-wrap: balance }
 p { text-wrap: pretty }
 ::selection { background: var(--accent); color: var(--bg) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px }
@@ -87,7 +87,8 @@ p { text-wrap: pretty }
 .skip { position: absolute; left: var(--pad); top: -60px; z-index: 10; background: var(--ink); color: var(--bg); padding: 10px 14px; font-size: 15px }
 .skip:focus { top: 12px }
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad) }
-.line { background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2 * var(--pad)) 1px }
+/* sections are separated by space and background, not by rules */
+.line { background: none }
 
 .ul, .prose a {
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
@@ -113,14 +114,15 @@ p { text-wrap: pretty }
 .crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--line) }
 .crumbs a:hover { color: var(--accent) }
 .head { padding-block: 20px clamp(48px, 7vw, 96px) }
-.head h1 { font-size: clamp(2.4rem, 5.6vw, 4.8rem); line-height: 1.08; letter-spacing: -.045em; max-width: 16ch }
+.head h1 { font-size: clamp(2.2rem, 4.4vw, 3.7rem); line-height: 1.08; letter-spacing: -.035em; max-width: 18ch }
 .head .lede { margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--ink-2); max-width: 46ch }
 .head .meta { margin-top: 18px; font-size: 15px; color: var(--muted) }
 
-/* content blocks: label left, text right */
-.blk { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap); padding-block: 22px 64px }
-.blk > h2 { font-size: 17px; line-height: 1.45; padding-right: 24px }
-.blk > .body { max-width: 64ch }
+/* content blocks: heading on top, text below */
+.blk { padding-block: 0 clamp(48px, 6vw, 80px) }
+.blk > h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 16px; max-width: 30ch }
+.blk > .body { max-width: 68ch }
+.blk > .body:not(.prose) { max-width: none }
 .prose p, .prose ul, .prose ol { color: var(--ink-2); margin-bottom: 16px }
 .prose ul, .prose ol { padding-left: 20px }
 .prose li { margin-bottom: 8px }
@@ -136,13 +138,13 @@ p { text-wrap: pretty }
 .facts dt { color: var(--muted) }
 
 /* screenshot */
-.shot { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-2); border-radius: 3px }
+.shot { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--bg-2); border-radius: 14px }
 .shot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--shot-edge); pointer-events: none }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .9s var(--ease) }
 .hero-shot { margin-bottom: clamp(48px, 6vw, 88px) }
 
 /* review */
-.quote { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 3vw, 40px); margin-bottom: 16px }
+.quote { margin: 8px 0 24px }
 .quote blockquote p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.32; letter-spacing: -.015em; color: var(--ink); margin: 0 }
 .quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 15px; color: var(--muted) }
 .quote figcaption img { height: 24px; width: auto; max-width: 110px; object-fit: contain; opacity: .7 }
@@ -155,10 +157,11 @@ p { text-wrap: pretty }
 .card p { font-size: 15px; color: var(--muted); margin-top: 2px }
 .card:hover .shot img { transform: scale(1.02) }
 .card:hover h3 { color: var(--accent) }
-.list li { border-top: 1px solid var(--line) }
-.list li:last-child { border-bottom: 1px solid var(--line) }
-.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding-block: 20px }
-.list h3 { font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: -.02em; line-height: 1.25 }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--gap) }
+.list li { background: var(--bg-2); border-radius: 16px; transition: transform .3s var(--ease) }
+.list li:hover { transform: translateY(-3px) }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: clamp(20px, 2.2vw, 26px); height: 100% }
+.list h3 { font-size: clamp(1.08rem, 1.4vw, 1.2rem); letter-spacing: -.015em; line-height: 1.25 }
 .list p { grid-column: 1; color: var(--ink-2); font-size: 15px; max-width: 60ch }
 .list .arrow { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; color: var(--muted); margin-top: 6px; transition: transform .35s var(--ease) }
 .list a:hover h3, .list a:hover .arrow { color: var(--accent) }
@@ -175,10 +178,12 @@ ul.list { list-style: none }
 .faq details p { margin: 10px 0 0; color: var(--ink-2) }
 
 /* call to action */
-.cta { padding-block: 22px clamp(80px, 10vw, 140px) }
-.cta .big { font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.24; letter-spacing: -.025em; max-width: 30ch }
-.cta .mail { display: inline-block; margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.7rem, 4.6vw, 3.8rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 500; text-decoration-thickness: 2px; overflow-wrap: anywhere }
-.cta .alt { margin-top: 20px; font-size: 15px; color: var(--ink-2) }
+.cta { text-align: center; padding-block: clamp(64px, 8vw, 112px) }
+.cta .big { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.12; letter-spacing: -.03em; margin-inline: auto }
+.cta .sub { margin: 14px auto 0; max-width: 46ch; font-size: clamp(1.02rem, 1.3vw, 1.15rem); color: var(--ink-2) }
+.cta .mail { display: inline-block; margin-top: clamp(24px, 3vw, 40px); font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.04em; font-weight: 600; text-decoration: none; transition: color .2s }
+.cta .mail:hover { color: var(--accent) }
+.cta .alt { margin-top: 24px; font-size: 15px; color: var(--ink-2) }
 
 /* about page: portrait beside the heading */
 .has-aside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: var(--gap) }
@@ -193,7 +198,7 @@ ul.list { list-style: none }
 }
 
 /* footer */
-footer { font-size: 14px; color: var(--muted) }
+footer { font-size: 14px; color: var(--muted); background: var(--bg-2) }
 footer .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gap); padding-block: 28px }
 footer h2 { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 8px }
 footer ul { list-style: none }
@@ -203,8 +208,6 @@ footer a:hover { color: var(--accent) }
 footer .legal { padding-block: 16px 40px; font-size: 13.5px; line-height: 1.55 }
 
 @media (max-width: 860px) {
-  .blk { grid-template-columns: 1fr; padding-bottom: 44px }
-  .blk > h2 { margin-bottom: 14px }
   footer .cols { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .has-aside { grid-template-columns: 1fr; grid-template-rows: none }
   .has-aside .portrait { grid-column: 1; grid-row: auto; justify-self: start; width: min(100%, 260px); margin-top: 32px }
@@ -396,7 +399,8 @@ footer .legal { padding-block: 16px 40px; font-size: 13.5px; line-height: 1.55 }
     </header>
 <section class="blk wrap line"><h2>Komu stačí</h2><div class="body prose"><p>Když začínáte, nemáte peníze nazbyt a&nbsp;potřebujete na internet dát telefon a&nbsp;otevírací dobu. Je to rychlé, levné a&nbsp;moc se toho nedá pokazit. Na první rok bych se toho nebál.</p></div></section><section class="blk wrap line"><h2>Kde to začne vadit</h2><div class="body prose"><p>Vlastní doména a&nbsp;web bez reklam bývají až v&nbsp;placeném tarifu a&nbsp;ten platíte pořád. Za pár let vás to může vyjít podobně jako web na míru.</p><p>Vzhled si vybíráte z&nbsp;hotových šablon a&nbsp;moc s&nbsp;nimi nepohnete. Web bývá na mobilu pomalejší, protože se načítají i&nbsp;funkce, které nepoužíváte.</p><p>A&nbsp;hlavně si ho obvykle nemůžete odnést. Když chcete od stavebnice odejít, děláte web znovu.</p></div></section><section class="blk wrap line"><h2>Co je jinak u webu na míru</h2><div class="body prose"><p>Zaplatíte víc na začátku, provoz pak bývá levný. Web se dělá podle toho, co u&nbsp;vás lidé hledají, a&nbsp;kód i&nbsp;doména jsou vaše, takže ho může převzít kdokoliv jiný.</p><p>Nevýhoda je, že na větší změny potřebujete programátora.</p></div></section><section class="blk wrap line"><h2>Příklad ze Sokolova</h2><div class="body prose"><p>Mateřská škola Sokolov, Vrchlického 80 měla web na Webnode. Všechno na něm bylo, jen se to špatně hledalo. Na novém mají rodiče jídelníček, akce a&nbsp;zápis hned na úvodu a&nbsp;školka si obsah mění sama. <a href="/reference/ms-vrchlickeho">Víc o&nbsp;webu školky</a></p></div></section><section class="blk wrap line"><h2>Kdy je čas na změnu</h2><div class="body prose"><ul><li>Web se na mobilu dlouho načítá.</li><li>Chcete něco upravit a&nbsp;stavebnice to neumí.</li><li>Lidé volají a&nbsp;ptají se na věci, které mají být na webu.</li><li>Nechcete web posílat větším zákazníkům.</li></ul></div></section><section class="blk wrap line"><h2>Jak přejít jinam</h2><div class="body prose"><p>Texty, fotky i&nbsp;dokumenty se dají přenést a&nbsp;doména zůstane stejná. Staré adresy se přesměrují, aby fungovaly odkazy. Do té doby normálně běží starý web. Jak to dělám já, je na stránce <a href="/redesign-webu">Redesign webu</a>.</p></div></section><section class="blk wrap line"><h2>O autorovi</h2><div class="body prose"><p>Jsem Tadeáš Ujváry z&nbsp;Karlových Varů a&nbsp;dělám weby pro firmy z&nbsp;celé republiky. <a href="/o-mne">Víc o&nbsp;mně</a></p></div></section><section class="blk wrap line"><h2>Další články</h2><div class="body "><ul class="list"><li><a href="/blog/co-pripravit-pred-tvorbou-webu"><h3>Co si připravit před tvorbou webu</h3><p>Nic z&nbsp;toho není povinné. Čím víc toho ale budete mít, tím rychleji bude web hotový a&nbsp;tím míň za něj zaplatíte.</p><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a href="/blog/domena-a-hosting"><h3>Doména a hosting: co si pohlídat</h3><p>Doménu vám před lety zařídil známý a&nbsp;dnes nevíte, na koho je napsaná? Zjistěte to radši dřív, než ji budete potřebovat.</p><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a href="/blog/rychlost-webu"><h3>Rychlost webu: jak ji změřit</h3><p>Vypněte si na mobilu wi-fi a&nbsp;otevřete svůj web. Jestli vás to čekání štve, vaše zákazníky taky.</p><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li><li><a href="/blog/web-na-miru-nebo-wordpress"><h3>Web na míru, nebo WordPress?</h3><p>Weby na WordPressu nedělám, takže ode mě nečekejte úplně nestranný pohled. I&nbsp;tak jsou situace, kdy bych vám ho doporučil.</p><svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></li></ul></div></section>
     <section class="cta wrap line" id="kontakt">
-      <p class="big">Zavolejte nebo mi napište, co potřebujete. Řeknu vám, jak bych to udělal a&nbsp;kolik to bude stát.</p>
+      <h2 class="big">Zavolejte, domluvíme se.</h2>
+      <p class="sub">Nebo mi napište pár vět, co potřebujete. Mrknu na to a&nbsp;do 24&nbsp;hodin se vám ozvu.</p>
       <a class="mail ul" href="tel:+420723065427">723&nbsp;065&nbsp;427</a>
       <p class="alt"><a class="ul" href="mailto:taujvyk@gmail.com">taujvyk@gmail.com</a> &nbsp;·&nbsp; Karlovy Vary a&nbsp;celá ČR</p>
     </section>

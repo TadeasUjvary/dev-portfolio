@@ -277,7 +277,8 @@ def page(*, path, title, desc, h1, lede, crumbs, body, schema, nav=None, meta=""
     </header>
 {body}
     <section class="cta wrap line" id="kontakt">
-      <p class="big">Zavolejte nebo mi napište, co potřebujete. Řeknu vám, jak bych to udělal a&nbsp;kolik to bude stát.</p>
+      <h2 class="big">Zavolejte, domluvíme se.</h2>
+      <p class="sub">Nebo mi napište pár vět, co potřebujete. Mrknu na to a&nbsp;do 24&nbsp;hodin se vám ozvu.</p>
       <a class="mail ul" href="tel:{PHONE}">{PHONE_SHORT}</a>
       <p class="alt"><a class="ul" href="mailto:{EMAIL}">{EMAIL}</a> &nbsp;·&nbsp; Karlovy Vary a&nbsp;celá ČR</p>
     </section>
@@ -432,12 +433,12 @@ def build_services():
         ("Děláte weby i mimo Karlovarský kraj?", "Ano, po celé republice. Většinu věcí vyřešíme po telefonu a e-mailem. Třeba Plynoservis Wilkes je z Poděbrad."),
         ("Proč nepoužíváte WordPress?", "Většina menších firem ho nepotřebuje. Musí se pořád aktualizovat a načítá spoustu věcí, které na webu nevyužijete. Když chcete psát hodně článků a má na webu pracovat víc lidí, smysl dává. Rozepsal jsem to v článku <a href=\"/blog/web-na-miru-nebo-wordpress\">Web na míru, nebo WordPress?</a>"),
         ("Budu si moct web upravovat sám?", "Ano, když budete chtít. Udělám vám administraci na to, co se opravdu mění, třeba aktuality nebo nabídku zboží. Školka v Sokolově si takhle sama mění jídelníček a akce."),
-        ("Kolik web stojí?", "Podle toho, co na něm má být. Zavolejte nebo napište pár vět o firmě a pošlu vám pevnou cenu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
+        ("Kolik web stojí?", "Záleží na tom, jak velká je firma, co má web umět, jestli chcete administraci a jestli to spěchá. Zavolejte mi a řekneme si to. Návrh je zdarma a pevnou cenu znáte dopředu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
         ("Vyřešíte i doménu a Google?", "Ano. Web spustím na vaší doméně a přihlásím ho do Googlu a Seznamu."),
     ]
     desc = "Tvorba webových stránek na míru pro firmy a živnostníky z celé ČR. Web navrhnu, naprogramuju a spustím. Celou dobu to řešíte přímo se mnou."
     body = (block("Co za to máte", nb("<p>Web, který se rychle načte a dobře se ovládá na mobilu. Nejdřív vám ukážu návrh a programovat začnu, až se na něm shodneme.</p><p>Pokud si chcete obsah měnit sami, udělám k webu administraci. Zvládnu i víc jazyků, zatím jsem dělal weby ve dvou a ve čtyřech.</p><p>Web pak spustím na vaší doméně a přihlásím ho do Googlu a Seznamu. Návštěvnost měřím bez cookies, takže na vás nebude vyskakovat lišta se souhlasem.</p>"))
-            + block("Jak to probíhá", nb("<ol><li>Zavoláte nebo napíšete, co děláte a co od webu chcete.</li><li>Pošlu vám, jak bych to udělal a kolik to bude stát. K ničemu vás to nezavazuje.</li><li>Připravím návrh a společně ho doladíme.</li><li>Web naprogramuju a pošlu vám odkaz, kde si ho v klidu projdete.</li><li>Spustíme ho na vaší doméně.</li></ol>"))
+            + block("Jak to probíhá", nb("<ol><li>Zavoláte mi, nebo se ozvu já. Řeknete mi, co děláte a co od webu potřebujete.</li><li>Připravím návrh, jak by web mohl vypadat. Je zdarma.</li><li>Návrh společně doladíme a zaplatíte polovinu ceny.</li><li>Web dodělám a spustím na vaší doméně. Zbytek zaplatíte až potom.</li></ol>"))
             + block("Pro koho dělám", nb("<p>Jsem z Karlových Varů, ale klienty mám po celé republice. Kolotoče Janeček jezdí po celém Česku, Plynoservis Wilkes je z Poděbrad a Oblaca obchoduje se zahraničím. Potkat se kvůli tomu nemusíme.</p>"))
             + block("Co od vás budu potřebovat", nb("<p>Pár vět o firmě, texty třeba jen v bodech, fotky z práce, logo a přístup k doméně. Když něco nemáte, doplníme to cestou. Celý seznam je v článku <a href=\"/blog/co-pripravit-pred-tvorbou-webu\">Co si připravit, než si objednáte web</a>.</p>"))
             + block("Platba a připomínky", nb("<p>Cenu víte dopředu z nabídky. Na začátku můžu chtít zálohu, zpravidla nejvýš polovinu, a zbytek platíte po předání webu. Faktury mají zpravidla splatnost 14 dní. V ceně jsou zpravidla dvě kola připomínek.</p>"))
@@ -456,7 +457,7 @@ def build_services():
     path = "/web-pro-remeslniky"
     faq = [
         ("Nemám dobré fotky, nevadí to?", "Nevadí. Pošlete, co máte v telefonu, já z toho něco vyberu a upravím. I obyčejná fotka z vaší práce je lepší než koupená z fotobanky."),
-        ("Potřebuju web, když mám Facebook?", "Na Facebooku vás najdou hlavně lidé, kteří vás už znají. Kdo zadá do Googlu „instalatér“ a svoje město, ten najde spíš weby a firemní profily."),
+        ("Potřebuju web, když mám Facebook?", "Facebook nemá zdaleka takový dosah. Většina lidí nejdřív hledá na Googlu a na Facebook jde až potom. Web vám navíc funguje jako portfolio, které si kdokoliv najde."),
         ("Najdou mě i v jiných městech, než kde sídlím?", "Můžou. Na webu musí být napsané, kam jezdíte, a pomůže vyplněný profil na Googlu a na Firmy.cz. S obojím vám poradím."),
     ]
     desc = "Weby pro řemeslníky, servisy a stavební firmy z celé ČR. Zákazník hned uvidí, co děláte, kam jezdíte a kam má zavolat."
@@ -603,7 +604,7 @@ def build_services():
         ("Můžeme se potkat osobně?", "Jasně. Jsem z Karlových Varů, takže po Varech a okolí se rád sejdu. Když nemáte čas, vyřešíme to po telefonu."),
         ("Děláte i pro firmy ze Sokolova, Chebu nebo Ostrova?", "Ano, po celém kraji. V Sokolově jsem dělal web pro Mateřskou školu Vrchlického 80."),
         ("Pomůžete i s Googlem a Firmy.cz?", "Ano. Web do vyhledávačů přihlásím sám a s profilem na Googlu a zápisem na Firmy.cz vám poradím."),
-        ("Kolik web stojí?", "Podle toho, co na něm má být. Zavolejte nebo napište pár vět a pošlu vám pevnou cenu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
+        ("Kolik web stojí?", "Záleží na tom, jak velká je firma, co má web umět, jestli chcete administraci a jestli to spěchá. Zavolejte mi a řekneme si to. Návrh je zdarma a pevnou cenu znáte dopředu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
     ]
     desc = "Tvorba webových stránek v Karlových Varech, Sokolově, Chebu, Ostrově a okolí. Weby pro firmy, řemeslníky a školy. Rád se s vámi sejdu."
     body = (block("Kdo weby dělá", nb("<p>Já sám. Jsem z Karlových Varů, web vám navrhnu, naprogramuju i spustím. Neposílám zakázku dál a nikdo další do ní nemluví.</p><p>S firmami z okolí se rád sejdu přímo u nich. Uvidím, jak pracujete, a podle toho se web dělá líp než podle e-mailu.</p>"))
@@ -826,7 +827,8 @@ def build_about():
                 'sizes="(max-width: 860px) 260px, 420px" width="1464" height="1500" fetchpriority="high" '
                 'alt="Tadeáš Ujváry z profilu, černobílý portrét"></picture>')
     body = (block("Co dělám", nb("<p>Hlavně weby pro firmy, <a href=\"/web-pro-remeslniky\">řemeslníky</a> a <a href=\"/web-pro-skoly-a-skolky\">školy</a>. Buď úplně nové, nebo <a href=\"/redesign-webu\">místo starých</a>, a když je potřeba, tak i <a href=\"/vicejazycny-web\">ve více jazycích</a>.</p><p>Vedle toho programuju <a href=\"/aplikace-na-miru\">aplikace</a>, <a href=\"/automatizace\">automatizace přes n8n a AI</a> a dělám <a href=\"/produktove-fotky-a-videa\">produktové fotky a videa</a> pro e-shopy.</p>"))
-            + block("Jak pracuju", nb("<p>Sám. Web navrhnu, naprogramuju i spustím, takže když máte otázku, voláte rovnou mně.</p><p>Nejdřív vždycky ukážu návrh a teprve pak programuju. WordPress ani hotové šablony nepoužívám. A na web nepíšu věci, které nejsou pravda, třeba vymyšlené roky praxe.</p><p>Většinu zakázek vyřeším po telefonu a e-mailem. S firmami z Varů a okolí se rád sejdu.</p>"))
+            + block("Jak jsem začal", nb("<p>Moje první zakázka nebyl web, ale aplikace. Stavební deník pro klienta, který se mi ozval na příspěvek na Facebooku. Od té doby jsem dělal pro řemeslníky, obchodní firmy, e-shopy i školku.</p><p>Ve volném čase programuju vlastní aplikace, zkouším, co všechno jde udělat s umělou inteligencí, a učím se nové věci.</p>"))
+            + block("Jak pracuju", nb("<p>Sám. Kdo s vámi mluví, ten vám web i udělá.</p><p>Nejdřív vám zdarma ukážu návrh. Když se vám líbí, zaplatíte polovinu, a zbytek až po spuštění. Na zprávy a maily odpovídám do 24 hodin.</p><p>WordPress ani hotové šablony nepoužívám. A na web nepíšu věci, které nejsou pravda, třeba vymyšlené roky praxe.</p><p>Většinu zakázek vyřeším po telefonu a e-mailem. S firmami z Varů a okolí se rád sejdu.</p>"))
             + block("Pro koho jsem pracoval", nb(f"<ul><li><strong>Weby:</strong> {refs}.</li><li><strong>Stěhování webu na nový hosting:</strong> ATP HEAT.</li><li><strong>Produktové fotky a videa:</strong> Dr. Jungle, Auto Stojčín, FRUWE, Jsemfit.cz a Vitestin (NATURA IMUNECO).</li><li><strong>Další klienti:</strong> Ordinace-čekárny.cz, Autodílos a PH Professional.</li></ul><p>Víc o jednotlivých webech je v <a href=\"/reference/\">referencích</a>.</p>"))
             + block("S&nbsp;čím pracuju", facts([
                 ("Weby a aplikace", "React, Next.js, TypeScript, Tailwind CSS"),
@@ -859,7 +861,7 @@ def build_about():
     return path, page(path=path, title="Tadeáš Ujváry: vývojář a designér webů z Karlových Varů", h1="O mně",
                       desc="Tadeáš Ujváry z Karlových Varů. Dělám weby pro firmy, řemeslníky a školy. Jak pracuju, "
                            "pro koho jsem dělal, kontakt a fakturační údaje.",
-                      lede="Jsem Tadeáš z Karlových Varů a dělám weby, automatizace a aplikace. Od prvního návrhu po spuštění na nich pracuju sám.",
+                      lede="Jmenuju se Tadeáš Ujváry, jsem z Karlových Varů a studuju informační technologie. Weby, aplikace a automatizace dělám vedle školy pro firmy z celé republiky.",
                       crumbs=[("O mně", path)], body=body, schema=[], page_type="ProfilePage",
                       main_entity=f"{SITE}/#person", person=person, aside=portrait), UPDATED[path]
 

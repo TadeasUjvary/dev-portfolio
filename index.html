@@ -57,421 +57,125 @@
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/schibsted-grotesk-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF }
-    @font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/schibsted-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
-  </style>
-
-  <!-- Structured data: one @graph that links the site, the person, the business and every
-       project shown on the page (CreativeWork + ItemList), so search engines and AI tools
-       can tell who made what without reading pixels. Keep it in sync with the visible cards. -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://tadeas-ujvary.cz/#website",
-      "url": "https://tadeas-ujvary.cz/",
-      "name": "Tadeáš Ujváry",
-      "alternateName": ["Tadeas Ujvary"],
-      "description": "Weby, automatizace a aplikace na míru pro firmy a řemeslníky z celé ČR.",
-      "inLanguage": "cs-CZ",
-      "publisher": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://tadeas-ujvary.cz/#webpage",
-      "url": "https://tadeas-ujvary.cz/",
-      "name": "Tadeáš Ujváry | Weby na míru",
-      "description": "Portfolio a nabídka služeb Tadeáše Ujváryho: weby pro klienty, vlastní projekty, služby a kontakt.",
-      "isPartOf": { "@id": "https://tadeas-ujvary.cz/#website" },
-      "inLanguage": "cs-CZ",
-      "about": { "@id": "https://tadeas-ujvary.cz/#business" },
-      "mainEntity": { "@id": "https://tadeas-ujvary.cz/#person" },
-      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://tadeas-ujvary.cz/og.png", "width": 1200, "height": 630 }
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://tadeas-ujvary.cz/#business",
-      "name": "Tadeáš Ujváry",
-      "alternateName": "Tadeas Ujvary",
-      "description": "Weby, automatizace a aplikace na míru pro firmy a řemeslníky z celé ČR.",
-      "url": "https://tadeas-ujvary.cz/",
-      "email": "taujvyk@gmail.com",
-      "telephone": "+420723065427",
-      "image": "https://tadeas-ujvary.cz/og.png",
-      "logo": "https://tadeas-ujvary.cz/icon-512.png",
-      "identifier": { "@type": "PropertyValue", "propertyID": "IČO", "value": "23468165" },
-      "founder": { "@id": "https://tadeas-ujvary.cz/#person" },
-      "sameAs": ["https://www.firmy.cz/detail/14112439-tadeas-ujvary-karlovy-vary-bohatice.html"],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Dubová 470/5",
-        "addressLocality": "Karlovy Vary",
-        "postalCode": "360 04",
-        "addressRegion": "Karlovarský kraj",
-        "addressCountry": "CZ"
-      },
-      "areaServed": [
-        { "@type": "Country", "name": "Česko" },
-        { "@type": "AdministrativeArea", "name": "Karlovarský kraj" }
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Služby",
-        "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/tvorba-webu#service", "@type": "Service", "name": "Tvorba webových stránek na míru", "url": "https://tadeas-ujvary.cz/tvorba-webu", "description": "Firemní prezentace, landing page i web s vlastní administrací, psané od nuly bez šablon." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/web-pro-remeslniky#service", "@type": "Service", "name": "Web pro řemeslníky a servisní firmy", "url": "https://tadeas-ujvary.cz/web-pro-remeslniky", "description": "Weby pro servisy a řemeslné firmy, které mají přinášet telefonáty." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/redesign-webu#service", "@type": "Service", "name": "Redesign webu", "url": "https://tadeas-ujvary.cz/redesign-webu", "description": "Nový web místo starého WordPressu nebo stavebnice, bez ztráty obsahu a pozic ve vyhledávání." } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UI/UX design", "description": "Návrh struktury a vzhledu webu před programováním." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/automatizace#service", "@type": "Service", "name": "Automatizace a AI pro firmy", "url": "https://tadeas-ujvary.cz/automatizace", "description": "Propojení e-mailů, CRM a AI přes n8n do automatických workflow." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/aplikace-na-miru#service", "@type": "Service", "name": "Aplikace na míru pro řemeslníky a malé firmy", "url": "https://tadeas-ujvary.cz/aplikace-na-miru", "description": "Webové aplikace na míru pro řemeslníky a malé firmy: zakázky, nabídky, faktury a připomínky v mobilu." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/produktove-fotky-a-videa#service", "@type": "Service", "name": "Produktové fotky a videa", "url": "https://tadeas-ujvary.cz/produktove-fotky-a-videa", "description": "Produktové vizuály a videa pro e-shopy a sítě bez fotostudia." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/web-pro-skoly-a-skolky#service", "@type": "Service", "name": "Web pro školy a školky", "url": "https://tadeas-ujvary.cz/web-pro-skoly-a-skolky", "description": "Přehledný web, na kterém si škola sama spravuje jídelníček, akce a dokumenty." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/vicejazycny-web#service", "@type": "Service", "name": "Vícejazyčný web", "url": "https://tadeas-ujvary.cz/vicejazycny-web", "description": "Weby ve dvou a více jazycích pro firmy se zahraničními zákazníky." } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://tadeas-ujvary.cz/tvorba-webu-karlovy-vary#service", "@type": "Service", "name": "Tvorba webových stránek Karlovy Vary", "url": "https://tadeas-ujvary.cz/tvorba-webu-karlovy-vary", "description": "Weby pro firmy z Karlových Varů a okolí, s možností osobní schůzky." } }
-        ]
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://tadeas-ujvary.cz/#person",
-      "name": "Tadeáš Ujváry",
-      "alternateName": "Tadeas Ujvary",
-      "givenName": "Tadeáš",
-      "familyName": "Ujváry",
-      "image": { "@type": "ImageObject", "url": "https://tadeas-ujvary.cz/assets/portrait.webp", "width": 1464, "height": 1500, "caption": "Tadeáš Ujváry" },
-      "jobTitle": "Web developer a designér",
-      "description": "Tadeáš Ujváry je vývojář a designér z Karlových Varů. Dělá weby na míru, webové aplikace a automatizace přes n8n a AI pro firmy z celé ČR.",
-      "worksFor": { "@id": "https://tadeas-ujvary.cz/#business" },
-      "url": "https://tadeas-ujvary.cz/",
-      "email": "taujvyk@gmail.com",
-      "telephone": "+420723065427",
-      "knowsAbout": ["Tvorba webů na míru", "Webdesign", "Frontend vývoj", "Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Firebase", "Cloudflare", "Vercel", "Figma", "UI/UX Design", "Automatizace", "n8n", "AI"],
-      "knowsLanguage": ["cs", "en"],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Karlovy Vary",
-        "addressRegion": "Karlovarský kraj",
-        "addressCountry": "CZ"
-      },
-      "mainEntityOfPage": { "@id": "https://tadeas-ujvary.cz/#webpage" },
-      "sameAs": ["https://github.com/TadeasUjvary", "https://www.linkedin.com/in/tadeas-ujvary", "https://dev.to/tadeasujvary", "https://www.firmy.cz/detail/14112439-tadeas-ujvary-karlovy-vary-bohatice.html"]
-    },
-
-    {
-      "@type": "ItemList",
-      "@id": "https://tadeas-ujvary.cz/#client-work",
-      "name": "Weby pro klienty",
-      "description": "Weby, které Tadeáš Ujváry navrhl a naprogramoval pro klienty.",
-      "numberOfItems": 5,
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@id": "https://tadeas-ujvary.cz/reference/kolotoce-janecek#work" } },
-        { "@type": "ListItem", "position": 2, "item": { "@id": "https://tadeas-ujvary.cz/reference/extreme-line#work" } },
-        { "@type": "ListItem", "position": 3, "item": { "@id": "https://tadeas-ujvary.cz/reference/ms-vrchlickeho#work" } },
-        { "@type": "ListItem", "position": 4, "item": { "@id": "https://tadeas-ujvary.cz/reference/plynoservis-wilkes#work" } },
-        { "@type": "ListItem", "position": 5, "item": { "@id": "https://tadeas-ujvary.cz/reference/oblaca#work" } }
-      ]
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/reference/kolotoce-janecek#work",
-      "name": "Kolotoče Janeček",
-      "genre": "Firemní web",
-      "description": "Web s katalogem pouťových atrakcí pro firmu Kolotoče Janeček, která jezdí s kolotoči na poutě, městské slavnosti a festivaly po celé České republice.",
-      "url": "https://www.kolotoce-janecek.cz",
-      "image": "https://tadeas-ujvary.cz/assets/work-kolotoce.jpg",
-      "inLanguage": "cs",
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/reference/extreme-line#work",
-      "name": "Extreme Line",
-      "genre": "Firemní web",
-      "description": "Dvojjazyčný firemní web (čeština a angličtina) pro výškové práce lanovým přístupem: opravy fasád, revize a údržba budov bez lešení.",
-      "url": "https://extremeline.cz",
-      "image": "https://tadeas-ujvary.cz/assets/work-extremeline.jpg",
-      "inLanguage": ["cs", "en"],
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/reference/ms-vrchlickeho#work",
-      "name": "MŠ Vrchlického",
-      "genre": "Web mateřské školy",
-      "description": "Web Mateřské školy Sokolov, Vrchlického 80. Informace o školce, vzdělávání, jídelně, aktuality, akce a dokumenty pro rodiče.",
-      "url": "https://msvrchlickeho80.cz",
-      "image": "https://tadeas-ujvary.cz/assets/work-msvrchlickeho.jpg",
-      "inLanguage": "cs",
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/reference/plynoservis-wilkes#work",
-      "name": "Plynoservis Wilkes",
-      "genre": "Firemní web",
-      "description": "Firemní web servisu, oprav a montáží plynových spotřebičů pro oblast Poděbrady, Nymburk, Kolín a Praha.",
-      "url": "https://plynoservis-wilkes.cz",
-      "image": "https://tadeas-ujvary.cz/assets/work-wilkes.jpg",
-      "inLanguage": "cs",
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/reference/oblaca#work",
-      "name": "Oblaca",
-      "genre": "Firemní web s administrací",
-      "description": "Čtyřjazyčný web s vlastní administrací pro obchodní společnost Oblaca, která nakupuje a prodává zboží po celém světě.",
-      "url": "https://oblaca-navrh.mrakodrap.workers.dev",
-      "image": "https://tadeas-ujvary.cz/assets/work-oblaca.jpg",
-      "inLanguage": ["cs", "en", "de", "pl"],
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-
-    {
-      "@type": "ItemList",
-      "@id": "https://tadeas-ujvary.cz/#own-projects",
-      "name": "Vlastní projekty",
-      "description": "Produkty, které Tadeáš Ujváry staví pro sebe, ne na zakázku.",
-      "numberOfItems": 4,
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@id": "https://tadeas-ujvary.cz/#work-barak" } },
-        { "@type": "ListItem", "position": 2, "item": { "@id": "https://tadeas-ujvary.cz/#work-ujvary-studio" } },
-        { "@type": "ListItem", "position": 3, "item": { "@id": "https://tadeas-ujvary.cz/#work-myleady" } },
-        { "@type": "ListItem", "position": 4, "item": { "@id": "https://tadeas-ujvary.cz/#work-copyczech" } }
-      ]
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/#work-barak",
-      "name": "Barák followerů",
-      "genre": "3D webová hra",
-      "description": "3D mrakodrap, kde má každý follower z Instagramu zdarma svůj byt. Najdete ho podle přezdívky, zařídíte si ho a potkáte tam ostatní.",
-      "url": "https://barakfolloweu.app",
-      "image": "https://tadeas-ujvary.cz/assets/work-barak.jpg",
-      "inLanguage": "cs",
-      "sameAs": ["https://www.instagram.com/barak.followeru/"],
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/#work-ujvary-studio",
-      "name": "Ujváry Studio",
-      "genre": "Web služby",
-      "description": "Produktové fotky a videa, které dělám pomocí AI. Stačí na to jedna obyčejná fotka.",
-      "url": "https://ujvary-studio.mrakodrap.workers.dev",
-      "image": "https://tadeas-ujvary.cz/assets/work-aivideo.jpg",
-      "inLanguage": "cs",
-      "keywords": "AI video, produktové fotky",
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/#work-myleady",
-      "name": "MyLeady",
-      "genre": "Webová aplikace (SaaS)",
-      "description": "Pro realitní makléře. Hlídá inzeráty lidí, kteří prodávají sami, porovná cenu s trhem a připraví zprávu.",
-      "url": "https://myleady.mrakodrap.workers.dev",
-      "image": "https://tadeas-ujvary.cz/assets/work-myleady.jpg",
-      "inLanguage": "cs",
-      "keywords": "Next.js, AI, Cloudflare, reality",
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    },
-    {
-      "@type": "CreativeWork",
-      "@id": "https://tadeas-ujvary.cz/#work-copyczech",
-      "name": "CopyCzech",
-      "genre": "Webová aplikace (SaaS)",
-      "description": "Píše popisky produktů a SEO texty pro české e-shopy. Umí i hromadné XML feedy pro Heureku a Zboží.cz.",
-      "url": "https://copyczech.com",
-      "image": "https://tadeas-ujvary.cz/assets/work-copyczech.jpg",
-      "inLanguage": "cs",
-      "keywords": "Next.js, AI, Cloudflare, e-shop, copywriting",
-      "creator": { "@id": "https://tadeas-ujvary.cz/#person" }
-    }
-  ]
-}
-</script>
-
-  <style>
     :root {
       --bg: #F4F3EE;
-      --bg-2: #E9E7E0;
+      --bg-2: #EAE8E1;
       --ink: #161614;
       --ink-2: #4A4945;
       --muted: #6B6962;
       --line: #D9D6CD;
       --accent: #A8461F;
       --shot-edge: rgba(22, 22, 20, .07);
-      --card: #FBFAF7;
-      --card-shadow: 0 1px 2px rgba(22, 22, 20, .04), 0 24px 48px -28px rgba(22, 22, 20, .28);
+      --tile: #FBFAF7;
 
       --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
-      --max: 1360px;
-      --pad: clamp(20px, 4vw, 56px);
-      --gap: clamp(16px, 2vw, 28px);
+      --max: 1240px;
+      --pad: clamp(20px, 4vw, 48px);
+      --gap: clamp(16px, 2vw, 24px);
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #121210;
-        --bg-2: #1C1C19;
+        --bg-2: #1A1A17;
         --ink: #ECEBE6;
         --ink-2: #B2B0A9;
-        --muted: #807E77;
+        --muted: #8A887F;
         --line: #2D2C29;
         --accent: #E3825A;
         --shot-edge: rgba(255, 255, 255, .06);
-        --card: #1B1B18;
-        --card-shadow: 0 24px 48px -28px rgba(0, 0, 0, .7);
+        --tile: #22221F;
       }
       .logos img { filter: invert(1) }
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
-
     body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     }
-
     a { color: inherit; text-decoration: none }
     img { display: block; max-width: 100%; height: auto }
-    ul { list-style: none }
+    ul, ol { list-style: none }
     address { font-style: normal }
-    h1, h2, h3 { font-weight: 500; text-wrap: balance }
+    h1, h2, h3 { font-weight: 600; text-wrap: balance }
     p { text-wrap: pretty }
     ::selection { background: var(--accent); color: var(--bg) }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px }
-
-    .skip {
-      position: absolute; left: var(--pad); top: -60px; z-index: 10;
-      background: var(--ink); color: var(--bg); padding: 10px 14px; font-size: 15px;
-    }
+    .skip { position: absolute; left: var(--pad); top: -60px; z-index: 10; background: var(--ink); color: var(--bg); padding: 10px 14px; font-size: 15px }
     .skip:focus { top: 12px }
-
     .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad) }
-    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap) }
 
-    /* text links */
     .ul {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: .22em;
-      text-decoration-color: var(--line);
-      transition: text-decoration-color .2s, color .2s;
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+      text-decoration-color: var(--line); transition: text-decoration-color .2s, color .2s;
     }
     .ul:hover { text-decoration-color: currentColor; color: var(--accent) }
-
     .arrow { width: .8em; height: .8em; flex: none; transition: transform .35s var(--ease) }
 
+    /* buttons */
+    .btn, .btn-2 {
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+      font-weight: 600; font-size: 16px; line-height: 1; padding: 15px 22px; border-radius: 999px;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .btn { background: var(--accent); color: var(--bg) }
+    .btn:hover { background: var(--ink) }
+    .btn svg { width: 17px; height: 17px; flex: none }
+    .btn-2 { border: 1px solid var(--line); color: var(--ink) }
+    .btn-2:hover { border-color: var(--ink) }
+
     /* header */
-    .top { padding-block: 22px; align-items: baseline; font-size: 15px }
-    .top .name { grid-column: 1 / 4; font-weight: 600; letter-spacing: -.01em }
-    .top .role { grid-column: 4 / 7; color: var(--muted) }
-    .top nav { grid-column: 7 / 13; display: flex; justify-content: flex-end; gap: 24px }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 18px; font-size: 15px }
+    .top .name { font-weight: 600; letter-spacing: -.01em; white-space: nowrap }
+    .top nav { display: flex; align-items: center; gap: 24px }
     .top nav a { color: var(--ink-2); transition: color .2s }
     .top nav a:hover { color: var(--accent) }
     .tel { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 600 }
     .tel svg { width: 15px; height: 15px; flex: none }
     .top nav a.tel { color: var(--accent) }
     .top nav a.tel:hover { color: var(--ink) }
-    /* main call button in the hero */
-    .call {
-      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
-      background: var(--accent); color: var(--bg); font-weight: 600; font-size: 17px; line-height: 1;
-      padding: 16px 22px; margin-bottom: 14px; border-radius: 3px; transition: background .2s, color .2s;
-    }
-    .call svg { width: 18px; height: 18px; flex: none }
-    .call:hover { background: var(--ink); color: var(--bg) }
 
-    /* hero */
+    /* hero: text left, portrait right */
     main { overflow-x: clip }
-    .hero { position: relative; padding-block: clamp(64px, 10vw, 150px) clamp(48px, 5vw, 80px) }
-    .hero > :not(picture) { position: relative; z-index: 1 }
-    /* B&W studio portrait cut out of its backdrop (light and dark variants);
-       only the hoodie fades out, at the bottom and the sides */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--gap);
+      padding-block: clamp(32px, 6vw, 80px) clamp(40px, 5vw, 64px);
+    }
+    .hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.08; letter-spacing: -.035em; max-width: 15ch }
+    .hero .lede { margin-top: 24px; font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--ink-2); max-width: 40ch }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px }
+    .hero .note { margin-top: 18px; font-size: 15px; color: var(--muted) }
+    .hero picture { justify-self: end; width: 100% }
     .portrait {
-      position: absolute; z-index: 0; pointer-events: none;
-      right: var(--pad); top: clamp(8px, 2vw, 32px);
-      height: min(92%, 760px); width: auto;
-      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 92%), linear-gradient(to right, transparent, #000 22%, #000 88%, transparent);
+      width: 100%; max-width: 520px; margin-left: auto;
+      -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 96%), linear-gradient(to right, transparent, #000 18%, #000 88%, transparent);
       -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to bottom, #000 55%, transparent 92%), linear-gradient(to right, transparent, #000 22%, #000 88%, transparent);
+      mask-image: linear-gradient(to bottom, #000 60%, transparent 96%), linear-gradient(to right, transparent, #000 18%, #000 88%, transparent);
       mask-composite: intersect;
     }
-    .hero h1 {
-      grid-column: 1 / -1;
-      font-size: clamp(min(2.7rem, 12.8vw), 7vw, 6.2rem);
-      line-height: 1.08;
-      letter-spacing: -.047em;
-      max-width: 12ch;
-    }
-    .hero-lede {
-      grid-column: 4 / 10;
-      margin-top: clamp(40px, 5vw, 72px);
-      font-size: clamp(1.1rem, 1.5vw, 1.3rem);
-      line-height: 1.5;
-      color: var(--ink-2);
-      max-width: 34ch;
-    }
-    .hero-contact {
-      grid-column: 10 / 13;
-      margin-top: clamp(40px, 5vw, 72px);
-      align-self: end;
-      justify-self: end;
-      text-align: right;
-      font-size: 15px;
-      line-height: 1.8;
-    }
 
-    /* sections */
-    /* hairline drawn inside the padding so it lines up with the content edge */
-    .sec, footer .wrap {
-      background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2 * var(--pad)) 1px;
-    }
-    .sec { padding-block: 20px clamp(96px, 12vw, 176px) }
-    .sec-label {
-      grid-column: 1 / 4;
-      display: flex; gap: 10px; align-items: baseline;
-      font-size: 15px; line-height: 1.4;
-    }
-    .sec-label h2 { font-size: inherit; font-weight: 500 }
-    .sec-label .count { color: var(--muted); font-variant-numeric: tabular-nums }
-    .sec-body { grid-column: 4 / 13 }
-    .sec-wide .sec-body { grid-column: 1 / -1; margin-top: clamp(48px, 6vw, 88px) }
-    .sec-wide .sec-label { grid-column: 1 / -1 }
-
-    .big {
-      font-size: clamp(1.45rem, 2.3vw, 2.05rem);
-      line-height: 1.24;
-      letter-spacing: -.025em;
-      max-width: 30ch;
-    }
-    .intro { color: var(--ink-2); max-width: 46ch; margin-bottom: clamp(40px, 5vw, 64px) }
-    .more { grid-column: 1 / -1; font-size: 15px; color: var(--ink-2) }
+    /* sections: a heading on top, background changes instead of rules */
+    .sec { padding-block: clamp(72px, 9vw, 128px) }
+    .band { background: var(--bg-2) }
+    .sec-head { max-width: 720px; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center }
+    .sec-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.12; letter-spacing: -.03em }
+    .sec-head p { margin-top: 14px; font-size: clamp(1.02rem, 1.3vw, 1.15rem); color: var(--ink-2) }
+    .center { text-align: center }
+    .more { margin-top: clamp(36px, 4vw, 56px); font-size: 15px; color: var(--ink-2) }
 
     /* clients: logo strip */
-    /* label sits beside the logo strip, so the logos make it above the fold */
-    #klienti .sec-label { padding-top: 18px }
+    .clients { padding-block: 36px 40px }
+    .clients .label { text-align: center; font-size: 15px; color: var(--muted); margin-bottom: 18px }
     .logos {
       display: flex; overflow: hidden; padding-bottom: 26px; margin-bottom: -26px;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
       mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     }
-    .logos ul {
-      display: flex; flex: none; align-items: center;
-      gap: clamp(44px, 5vw, 80px); padding-right: clamp(44px, 5vw, 80px);
-      animation: logos 70s linear infinite;
-    }
+    .logos ul { display: flex; flex: none; align-items: center; gap: clamp(44px, 5vw, 80px); padding-right: clamp(44px, 5vw, 80px); animation: logos 70s linear infinite }
     .logos:hover ul, .logos:focus-within ul { animation-play-state: paused }
     @keyframes logos { to { transform: translateX(-100%) } }
     .logos li { flex: none; color: var(--ink-2) }
@@ -482,209 +186,148 @@
       font-size: 13px; color: var(--accent); opacity: 0; transition: opacity .2s, transform .25s var(--ease);
     }
     .logos a.lg:hover::after, .logos a.lg:focus-visible::after { opacity: 1; transform: translate(-50%, 0) }
-    /* logos are black cut-outs; dimmed on paper, inverted in dark mode */
     .logos img { height: var(--h, 36px); width: auto; opacity: .66; transition: opacity .25s }
     .logos a.lg:hover img, .logos a.lg:focus-visible img { opacity: 1 }
     .logos .word { font-size: 21px; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; opacity: .8 }
     .logos .with { font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; opacity: .85 }
 
-    /* real client reviews, quoted word for word with each client's consent */
-    .quotes { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); align-items: stretch }
-    .quote {
-      position: relative; display: flex; flex-direction: column;
-      background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--card-shadow);
-      padding: clamp(28px, 3vw, 40px) clamp(24px, 2.6vw, 36px) clamp(24px, 2.6vw, 32px);
-    }
-    .quote::before {
-      content: "\201C"; position: absolute; right: clamp(20px, 3vw, 40px); top: clamp(4px, 1vw, 12px);
-      font-size: clamp(80px, 8vw, 120px); line-height: 1; font-weight: 600; color: var(--accent); opacity: .18;
-    }
-    .quote .kicker { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 16px }
-    .quote blockquote { flex: 1 }
-    @media (max-width: 1180px) { .quotes { grid-template-columns: 1fr } .quote blockquote p { max-width: 62ch } }
-    .quote blockquote p { font-size: clamp(1rem, 1.15vw, 1.1rem); line-height: 1.5; letter-spacing: -.01em; max-width: 52ch }
-    .quote figcaption { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted) }
-    .quote figcaption b { font-weight: 500; color: var(--ink) }
-
-    /* client work: one wide case, then a 2x2 grid. Each picture is the client's colour (or a photo from their trade)
-       with the real website in a window on top, so the photo never pretends to be the site. */
-    .work { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 88px) var(--gap) }
-    #prace .more { margin-top: clamp(40px, 5vw, 64px) }
+    /* client work */
+    .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) var(--gap) }
     .case-lg { grid-column: 1 / -1 }
-    /* the title link stretches over the whole card and opens the case study;
-       the live-site link sits above it, so links are never nested */
     .case { position: relative }
     .case-link::after { content: ""; position: absolute; inset: 0; z-index: 4 }
     .case-link:focus-visible { outline: none }
-    .case-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px }
-    .media {
-      position: relative; overflow: hidden; isolation: isolate;
-      aspect-ratio: 4 / 3; border-radius: 4px;
-      background: var(--tone, var(--bg-2));
-    }
+    .case-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 16px }
+    .media { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 3; border-radius: 16px; background: var(--tone, var(--bg-2)) }
     .case-lg .media { aspect-ratio: 21 / 9 }
-    /* fine film grain so flat colour doesn't look like a placeholder */
-    .media::before {
-      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-    .media::after {
-      content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit;
-      box-shadow: inset 0 0 0 1px var(--shot-edge); pointer-events: none;
-    }
+    .media::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--shot-edge); pointer-events: none }
     .media .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease) }
-    /* browser window with the live site, bleeding off the bottom right corner */
     .win {
       position: absolute; z-index: 2; left: 14%; top: 14%; width: 92%; bottom: -1px;
-      display: flex; flex-direction: column;
-      border-radius: 6px 0 0 0; overflow: hidden; background: #fff;
-      box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 40px 80px -30px rgba(0,0,0,.55), 0 12px 24px -12px rgba(0,0,0,.35);
+      display: flex; flex-direction: column; border-radius: 8px 0 0 0; overflow: hidden; background: #fff;
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.5), 0 10px 20px -12px rgba(0,0,0,.3);
       transition: transform .9s var(--ease);
     }
     .win::before {
-      content: ""; display: block; height: clamp(14px, 1.6vw, 22px); background: #EEEDE9;
+      content: ""; display: block; flex: none; height: clamp(14px, 1.6vw, 22px); background: #EEEDE9;
       background-image: radial-gradient(circle, #D3D1CB 3px, transparent 3.5px), radial-gradient(circle, #D3D1CB 3px, transparent 3.5px), radial-gradient(circle, #D3D1CB 3px, transparent 3.5px);
       background-size: 14px 100%; background-repeat: no-repeat; background-position: 10px 50%, 24px 50%, 38px 50%;
     }
-    .win::before { flex: none }
     .win img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top }
     .case-lg .win { left: 22%; top: 12%; width: 74% }
-    /* with a photo the window steps back into the corner */
     .media.has-photo .win { left: 46%; top: 40%; width: 60% }
     .case-lg .media.has-photo .win { left: 56%; top: 30%; width: 46% }
     .case:hover .win, .own-link:hover .win { transform: translate(-6px, -6px) }
     .case:hover .ph { transform: scale(1.02) }
-
-    .case-cap {
-      display: grid; grid-template-columns: 2.5ch minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline;
-      margin-top: 18px; font-size: 15px; line-height: 1.45;
-    }
-    .case-cap .no { color: var(--muted); font-variant-numeric: tabular-nums; grid-row: 1 / span 2 }
-    .case-cap h3 { font-size: 16px; font-weight: 500 }
-    .case-cap p { color: var(--muted); grid-column: 2 }
-    .case-cap .host { position: relative; z-index: 5; grid-column: 3; grid-row: 1; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; transition: color .2s }
-    .case-cap .arrow { width: 12px; height: 12px; transition: transform .3s var(--ease) }
-    .case-cap .host:hover, .case-cap .host:focus-visible { color: var(--accent) }
+    .case-cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-top: 16px }
+    .case-cap h3 { font-size: 18px; letter-spacing: -.01em }
+    .case-cap p { flex-basis: 100%; order: 3; color: var(--ink-2); font-size: 15.5px }
+    .case-cap .host { position: relative; z-index: 5; color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 6px; transition: color .2s }
+    .case-cap .arrow { width: 12px; height: 12px }
+    .case-cap .host:hover { color: var(--accent) }
     .case-cap .host:hover .arrow { transform: translate(2px, -2px) }
 
-    /* services */
-    .svc li {
-      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap);
-      padding-block: 28px 32px;
-      border-top: 1px solid var(--line);
-    }
-    .svc li:first-child { border-top: 0; padding-top: 0 }
-    .svc h3 { grid-column: 1 / 5; font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -.02em; line-height: 1.2 }
-    .svc p { grid-column: 5 / 10; color: var(--ink-2); max-width: 40ch }
-    .stack {
-      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap);
-      padding-top: 28px; border-top: 1px solid var(--line);
-      font-size: 15px;
-    }
-    .stack span { grid-column: 1 / 5; color: var(--muted) }
-    .stack p { grid-column: 5 / 10; color: var(--ink-2) }
+    /* tiles: services, reasons, steps, articles */
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) }
+    .tiles-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .tiles-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+    .tile { background: var(--tile); border-radius: 16px; padding: clamp(22px, 2.4vw, 30px) }
+    .band .tile { background: var(--bg) }
+    .tile h3 { font-size: clamp(1.1rem, 1.4vw, 1.25rem); letter-spacing: -.015em; line-height: 1.25 }
+    .tile p { margin-top: 8px; color: var(--ink-2); font-size: 15.5px }
+    a.tile { display: block; transition: transform .3s var(--ease) }
+    a.tile:hover { transform: translateY(-3px) }
+    a.tile:hover h3 { color: var(--accent) }
+    .stack { margin-top: clamp(32px, 4vw, 48px); text-align: center; font-size: 15px; color: var(--muted) }
 
-    /* own products: 2x2 cards, screenshot window on a quiet surface */
-    .own { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gap); margin-top: clamp(32px, 4vw, 48px) }
+    /* reviews: quoted word for word, no boxes */
+    .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(32px, 5vw, 72px) }
+    .quote:first-child { grid-column: 1 / -1; max-width: 900px; margin-inline: auto; text-align: center }
+    .quote blockquote p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55 }
+    .quote:first-child blockquote p { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.4; letter-spacing: -.015em }
+    .quote figcaption { margin-top: 16px; font-size: 15px; color: var(--muted) }
+    .quote figcaption b { font-weight: 600; color: var(--ink) }
+
+    /* own products */
+    .own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gap) }
     .own-link { display: block }
     .own-media { aspect-ratio: 16 / 11 }
     .own-media .win { left: 10%; top: 12%; width: 96% }
-    .own h3 { font-size: clamp(1.15rem, 1.7vw, 1.35rem); letter-spacing: -.02em; line-height: 1.2; margin-top: 18px; display: flex; align-items: center; gap: 8px }
-    .own h3 .arrow { width: 13px; height: 13px; color: var(--muted); transition: transform .3s var(--ease), color .2s }
-    .own-link:hover h3 .arrow { color: var(--accent); transform: translate(2px, -2px) }
-    .own li > p { color: var(--ink-2); margin-top: 8px; max-width: 46ch; font-size: 15.5px }
-    .own li > .meta { color: var(--muted); font-size: 14px; margin-top: 10px }
+    .own h3 { font-size: clamp(1.1rem, 1.5vw, 1.25rem); letter-spacing: -.015em; margin-top: 16px; display: flex; align-items: center; gap: 8px }
+    .own h3 .arrow { width: 13px; height: 13px; color: var(--muted) }
+    .own-link:hover h3 { color: var(--accent) }
+    .own li > p { color: var(--ink-2); margin-top: 6px; max-width: 46ch; font-size: 15.5px }
+    .own li > .meta { color: var(--muted); font-size: 14px; margin-top: 8px }
 
     /* about */
-    .facts {
-      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap);
-      margin-top: clamp(48px, 6vw, 80px); font-size: 15px;
-    }
-    .facts div { grid-column: span 3; padding: 14px 0; border-top: 1px solid var(--line) }
-    .facts dt { color: var(--muted) }
-    .facts dd { color: var(--ink) }
+    .about { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: start }
+    .about h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.12; letter-spacing: -.03em }
+    .about .text p { margin-top: 18px; color: var(--ink-2); font-size: clamp(1.02rem, 1.3vw, 1.15rem); max-width: 52ch }
+    .about .text p:first-of-type { color: var(--ink) }
+    .about dl { background: var(--bg-2); border-radius: 16px; padding: clamp(22px, 2.4vw, 30px); display: grid; gap: 16px; font-size: 15.5px }
+    .about dt { color: var(--muted); font-size: 14px }
+    .band .about dl { background: var(--bg) }
 
     /* contact */
-    .mail {
-      display: inline-block;
-      margin-top: clamp(32px, 4vw, 56px);
-      font-size: clamp(1.9rem, 5.4vw, 4.6rem);
-      line-height: 1.05;
-      letter-spacing: -.04em;
-      font-weight: 500;
-      text-decoration-thickness: 2px;
-      overflow-wrap: anywhere;
-    }
-    .contact-alt { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 28px; font-size: 15px; color: var(--ink-2) }
+    .contact { text-align: center }
+    .contact .phone { display: inline-block; margin-top: clamp(28px, 3vw, 40px); font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.04em; font-weight: 600; color: var(--ink); transition: color .2s }
+    .contact .phone:hover { color: var(--accent) }
+    .contact-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 28px; font-size: 15px; color: var(--ink-2) }
 
     /* footer */
     footer { font-size: 13.5px; color: var(--muted) }
-    footer .wrap { padding-block: 22px 40px }
-    footer .row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px }
+    footer .wrap { padding-block: 28px 40px }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px }
     footer .row span:last-child { display: flex; flex-wrap: wrap; gap: 8px 20px }
     footer a { color: var(--ink-2); transition: color .2s }
     footer a:hover { color: var(--accent) }
-    footer .legal { grid-column: 1 / 9; margin-top: 14px; line-height: 1.55 }
+    footer .legal { margin-top: 14px; line-height: 1.55; max-width: 80ch }
 
     /* reveal */
-    .js .rv { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .6s var(--ease) }
+    .js .rv { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease) }
     .js .rv.in { opacity: 1; transform: none }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto }
       .js .rv { opacity: 1; transform: none; transition: none }
-      .shot img, .arrow, .win, .media .ph { transition: none }
-      /* no scrolling strip: show every logo once, wrapped */
+      .arrow, .win, .media .ph, a.tile { transition: none }
       .logos { -webkit-mask-image: none; mask-image: none }
-      .logos ul { animation: none; flex: 1 1 auto; flex-wrap: wrap; row-gap: 24px; padding-right: 0 }
+      .logos ul { animation: none; flex: 1 1 auto; flex-wrap: wrap; justify-content: center; row-gap: 24px; padding-right: 0 }
       .logos ul[aria-hidden] { display: none }
     }
 
-    @media (max-width: 960px) {
-      .quotes { grid-template-columns: 1fr }
-      .top .role { display: none }
-      .top .name { grid-column: 1 / 6 }
-      .top nav { grid-column: 6 / 13 }
-      .hero-lede { grid-column: 1 / 9 }
-      .hero-contact { grid-column: 9 / 13 }
-      .sec-label { grid-column: 1 / -1 }
-      .sec-body { grid-column: 1 / -1; margin-top: 40px }
-      .svc li, .stack, .facts { grid-template-columns: repeat(12, minmax(0, 1fr)) }
-      .case-lg .media { aspect-ratio: 16 / 9 }
-      .svc h3, .stack span { grid-column: 1 / 6 }
-      .svc p, .stack p { grid-column: 6 / 13 }
-      .facts div { grid-column: span 6 }
-      footer .legal { grid-column: 1 / -1 }
-      #klienti .sec-label { padding-top: 0 }
-      #klienti .sec-body { margin-top: 24px }
+    @media (max-width: 1080px) {
+      .tiles-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     }
-
+    @media (max-width: 960px) {
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .case-lg .media { aspect-ratio: 16 / 9 }
+      .about { grid-template-columns: 1fr }
+    }
+    @media (max-width: 760px) {
+      /* phone: portrait fades in behind the text, face side only */
+      .hero { display: block; position: relative }
+      .hero > :not(picture) { position: relative; z-index: 1 }
+      .hero picture { position: absolute; z-index: 0; top: 8px; right: calc((100% - 100vw) / 2); width: auto; pointer-events: none }
+      .portrait { height: 380px; width: auto; max-width: none; opacity: .3; transform: translateX(30%) }
+      .top nav a:not(.tel):not(:first-child) { display: none }
+    }
     @media (max-width: 640px) {
-      /* phone: only the face side, the back of the head runs off the screen */
-      .portrait { height: 380px; top: 48px; opacity: .3; right: calc((100% - 100vw) / 2); transform: translateX(30%) }
       body { font-size: 16px }
       .top nav { gap: 16px }
-      .top nav a:not(:last-child):not(:first-child) { display: none }
-      .hero-lede, .hero-contact { grid-column: 1 / -1 }
-      .hero-contact { justify-self: start; text-align: left; margin-top: 28px; font-size: 16px }
-      .work, .own { grid-template-columns: minmax(0, 1fr); gap: 48px 0 }
+      .tiles, .tiles-2, .tiles-4, .quotes, .work, .own { grid-template-columns: minmax(0, 1fr) }
+      .quote:first-child { text-align: left }
       .case-lg .media { aspect-ratio: 4 / 3 }
       .case-lg .win { left: 14%; top: 14%; width: 92% }
-      .case-cap .host { display: none }
-      .svc h3, .svc p, .stack span, .stack p { grid-column: 1 / -1 }
-      .svc p, .stack p { margin-top: 8px }
-      .facts div { grid-column: 1 / -1 }
+      .actions .btn, .actions .btn-2 { flex: 1 1 auto; justify-content: center }
     }
   </style>
 </head>
-
 <body>
   <script>document.documentElement.classList.add('js')</script>
   <a class="skip" href="#obsah">Přejít k obsahu</a>
-
-  <header class="top wrap grid">
+  <header class="top wrap">
     <a class="name" href="/">Tadeáš Ujváry</a>
-    <p class="role">Karlovy Vary a&nbsp;celá ČR</p>
     <nav aria-label="Hlavní navigace">
       <a href="#prace">Práce</a>
       <a href="#sluzby">Služby</a>
@@ -693,27 +336,28 @@
       <a class="tel" href="tel:+420723065427" aria-label="Zavolat +420 723 065 427"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>723&nbsp;065&nbsp;427</a>
     </nav>
   </header>
-
   <main id="obsah">
-    <section class="hero wrap grid" aria-label="Úvod">
+    <section class="hero wrap" aria-label="Úvod">
+      <div>
+        <h1>Vytvořím vám web, automatizaci nebo aplikaci.</h1>
+        <p class="lede">Web, který bude fungovat, automatizaci, která vám ušetří čas, a&nbsp;aplikaci, kterou budete chtít mít v&nbsp;telefonu. Jsem Tadeáš z&nbsp;Karlových Varů a&nbsp;pracuju pro firmy a&nbsp;řemeslníky z&nbsp;celé republiky.</p>
+        <div class="actions">
+          <a class="btn" href="tel:+420723065427"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Zavolat 723&nbsp;065&nbsp;427</a>
+          <a class="btn-2" href="#prace">Ukázky webů</a>
+        </div>
+        <p class="note">Návrh je zdarma. Ozvu se vám do 24 hodin.</p>
+      </div>
       <picture>
         <source srcset="assets/portrait-dark-744.webp" media="(max-width: 640px) and (prefers-color-scheme: dark)" width="744" height="763">
         <source srcset="assets/portrait-744.webp" media="(max-width: 640px)" width="744" height="763">
         <source srcset="assets/portrait-dark.webp?v=4" media="(prefers-color-scheme: dark)" width="1464" height="1500">
         <img class="portrait" src="assets/portrait.webp?v=3" width="1464" height="1500" alt="Tadeáš Ujváry z profilu, černobílý portrét" fetchpriority="high">
       </picture>
-      <h1>Vytvořím vám web, automatizaci nebo aplikaci.</h1>
-      <p class="hero-lede">Jsem Tadeáš z&nbsp;Karlových Varů a&nbsp;pracuju pro firmy a&nbsp;řemeslníky z&nbsp;celé republiky. Všechno řešíte přímo se mnou a&nbsp;nejrychlejší je zavolat.</p>
-      <address class="hero-contact">
-        <a class="call" href="tel:+420723065427"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Zavolat 723&nbsp;065&nbsp;427</a><br>
-        <a class="ul" href="mailto:taujvyk@gmail.com">taujvyk@gmail.com</a>
-      </address>
     </section>
 
-    <section class="sec wrap grid" id="klienti">
-      <div class="sec-label"><h2>Pracoval jsem pro</h2><span class="count">14</span></div>
-      <div class="sec-body">
-        <div class="logos">
+    <section class="clients band" id="klienti" aria-label="Klienti">
+      <p class="label">Pracoval jsem pro</p>
+      <div class="logos">
           <ul aria-label="Klienti">
             <li><a class="lg" href="https://www.atp-heat.cz" target="_blank" rel="noopener" data-host="atp-heat.cz ↗"><img src="assets/clients/atp.webp" width="94" height="100" decoding="async" style="--h:46px" alt="ATP HEAT"></a></li>
             <li><a class="lg" href="https://extremeline.cz" target="_blank" rel="noopener" data-host="extremeline.cz ↗"><img src="assets/clients/extremeline.webp" width="101" height="100" decoding="async" style="--h:50px" alt="Extreme Line"></a></li>
@@ -747,154 +391,136 @@
             <li><span class="lg"><span class="word">PH Professional</span></span></li>
           </ul>
         </div>
-        <div class="quotes">
-          <figure class="quote">
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Pan Ujváry nám převedl web na nový hosting, zkontroloval ho kvůli bezpečnostním zranitelnostem, převedl na aktuální PHP a&nbsp;odezvu webu zkrátil z&nbsp;přibližně 2&nbsp;sekund na necelou desetinu. Celý přesun proběhl bez výpadku webu i&nbsp;pošty. Oceňuji, že každý krok srozumitelně vysvětlil, hlídal bezpečnost přístupů a&nbsp;na závěr předal přehlednou dokumentaci. Spolupráci můžu doporučit.“</p></blockquote>
-            <figcaption><b>Tomáš Prantl</b>, jednatel, ATP HEAT s.r.o.</figcaption>
-          </figure>
-          <figure class="quote">
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„V&nbsp;letošním roce 2026 jsme jako prodejci mini nakladačů a&nbsp;mini bagrů a&nbsp;příslušenství k&nbsp;nim navázali spolupráci s&nbsp;Tadeášem a&nbsp;musím konstatovat, že spolupráce probíhá perfektně. Úroveň odvedené práce je suprová, domluva parádní – je třeba si vždy říci přesně, co je třeba udělat, a&nbsp;ceny jsou rozumné. Takovou spolupráci bych doporučil všem.“</p></blockquote>
-            <figcaption><b>Petr Slouka</b>, ředitel, Auto Stojčín s.r.o. (značka HYSOONEX)</figcaption>
-          </figure>
-          <figure class="quote">
-            <p class="kicker">Recenze klienta</p>
-            <blockquote><p>„Moc děkujeme za Vaši práci a&nbsp;rychlost. Kdyby každý pracoval tak jako Vy, tak by byl svět hned o&nbsp;něco lepší :) Určitě se Vám ozvu s&nbsp;další kampaní, když bude zapotřebí.“</p></blockquote>
-            <figcaption><b>JungleMania s.r.o.</b></figcaption>
-          </figure>
-        </div>
-      </div>
     </section>
 
-    <section class="sec sec-wide wrap grid" id="prace">
-      <div class="sec-label"><h2>Weby pro klienty</h2><span class="count">5</span></div>
-      <div class="sec-body">
-        <ol class="work">
-        <li class="case case-lg rv">
+    <section class="sec wrap" id="prace">
+      <div class="sec-head rv">
+        <h2>Weby, které jsem udělal</h2>
+        <p>U&nbsp;každého najdete, co klient potřeboval a&nbsp;jak jsem to vyřešil.</p>
+      </div>
+      <ol class="work">
+<li class="case case-lg rv">
           <div class="media has-photo" style="--tone:#B98A2E"><img class="ph" src="assets/photo-kolotoce.webp" srcset="assets/photo-kolotoce-800.webp 800w, assets/photo-kolotoce.webp 1290w" sizes="(max-width: 640px) 107vw, (max-width: 1360px) 92vw, 1248px" width="1290" height="834" loading="lazy" style="object-position:left center" alt="Pouť Kolotočů Janeček za zlatého soumraku, kolotoče a atrakce mezi stromy"><div class="win"><img src="assets/work-kolotoce.webp" srcset="assets/work-kolotoce-800.webp 800w, assets/work-kolotoce.webp 1280w" sizes="(max-width: 640px) 74vw, (max-width: 960px) 56vw, (max-width: 1360px) 43vw, 580px" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Kolotoče Janeček: nadpis „Zábava, která roztáčí radost“, text o pouťových atrakcích po celém Česku a fotka autodromu s barevnými autíčky pod žlutou střechou"></div></div>
           <div class="case-cap">
-            <span class="no">01</span>
             <h3><a class="case-link" href="/reference/kolotoce-janecek">Kolotoče Janeček</a></h3>
             <p>Katalog pouťových atrakcí</p>
             <a class="host" href="https://www.kolotoce-janecek.cz" target="_blank" rel="noopener">kolotoce-janecek.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
         </li>
-        <li class="case rv">
+<li class="case rv">
           <div class="media has-photo" style="--tone:#3B3E41"><img class="ph" src="assets/photo-extremeline.webp" srcset="assets/photo-extremeline-800.webp 800w, assets/photo-extremeline.webp 1000w" sizes="(max-width: 640px) 92vw, (max-width: 1360px) 46vw, 610px" width="1000" height="1502" loading="lazy" style="object-position:center 35%" alt="Výškař Extreme Line slaňuje po fasádě panelového domu"><div class="win"><img src="assets/work-extremeline.webp" srcset="assets/work-extremeline-800.webp 800w, assets/work-extremeline.webp 1280w" sizes="(max-width: 640px) 63vw, (max-width: 1360px) 31vw, 410px" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Extreme Line v tmavém provedení: kruhové logo s lezcem na laně, nadpis „Bezpečné opravy fasád a údržba budov bez lešení“, oranžové tlačítko Nezávazná poptávka a přepínač jazyků CZ/EN"></div></div>
           <div class="case-cap">
-            <span class="no">02</span>
             <h3><a class="case-link" href="/reference/extreme-line">Extreme Line</a></h3>
             <p>Dvojjazyčný web pro výškové práce</p>
             <a class="host" href="https://extremeline.cz" target="_blank" rel="noopener">extremeline.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
         </li>
-        <li class="case rv">
+<li class="case rv">
           <div class="media" style="--tone:#2E6A66"><div class="win"><img src="assets/work-wilkes.webp" srcset="assets/work-wilkes-800.webp 800w, assets/work-wilkes.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1360px) 46vw, 610px" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Plynoservis Wilkes: logo, velký nadpis „Servis, opravy a montáže plynových spotřebičů“, tlačítka Zavolat a Kontakt a pruh s telefonem, adresou a značkami kotlů"></div></div>
           <div class="case-cap">
-            <span class="no">03</span>
             <h3><a class="case-link" href="/reference/plynoservis-wilkes">Plynoservis Wilkes</a></h3>
             <p>Firemní web servisu plynových kotlů</p>
             <a class="host" href="https://plynoservis-wilkes.cz" target="_blank" rel="noopener">plynoservis-wilkes.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
         </li>
-        <li class="case rv">
+<li class="case rv">
           <div class="media has-photo" style="--tone:#B86A38"><img class="ph" src="assets/photo-ms.webp" srcset="assets/photo-ms-800.webp 800w, assets/photo-ms.webp 1280w" sizes="(max-width: 640px) 92vw, (max-width: 1360px) 46vw, 610px" width="1280" height="960" loading="lazy" style="object-position:center" alt="Dřevěné hřiště na zahradě MŠ Vrchlického, za ním oranžová budova školky"><div class="win"><img src="assets/work-msvrchlickeho.webp" srcset="assets/work-msvrchlickeho-800.webp 800w, assets/work-msvrchlickeho.webp 1280w" sizes="(max-width: 640px) 63vw, (max-width: 1360px) 31vw, 410px" width="1280" height="800" loading="lazy" alt="Úvodní stránka webu Mateřské školy Sokolov, Vrchlického 80: nadpis „Pevné kořeny a silná křídla“, text o školce v Zámeckém parku a fotka oranžové budovy školky se vchodem"></div></div>
           <div class="case-cap">
-            <span class="no">04</span>
             <h3><a class="case-link" href="/reference/ms-vrchlickeho">MŠ Vrchlického</a></h3>
             <p>Web mateřské školy v&nbsp;Sokolově</p>
             <a class="host" href="https://msvrchlickeho80.cz" target="_blank" rel="noopener">msvrchlickeho80.cz <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
         </li>
-        <li class="case rv">
+<li class="case rv">
           <div class="media" style="--tone:#4C6A92"><div class="win"><img src="assets/work-oblaca.webp" srcset="assets/work-oblaca-800.webp 800w, assets/work-oblaca.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1360px) 46vw, 610px" width="1600" height="1000" loading="lazy" alt="Úvodní stránka webu Oblaca: světlá hlavička s vlajkami čtyř jazyků, nadpis „Obchodujeme se vším možným“ a tlačítka Aktuální nabídka a Aktuální poptávka"></div></div>
           <div class="case-cap">
-            <span class="no">05</span>
             <h3><a class="case-link" href="/reference/oblaca">Oblaca</a></h3>
             <p>Čtyřjazyčný web s&nbsp;administrací pro obchodní firmu</p>
             <a class="host" href="https://oblaca-navrh.mrakodrap.workers.dev" target="_blank" rel="noopener">náhled návrhu <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
         </li>
-        </ol>
-        <p class="more rv">Jak jednotlivé weby vznikaly: <a class="ul" href="/reference/kolotoce-janecek">Kolotoče Janeček</a>, <a class="ul" href="/reference/extreme-line">Extreme Line</a>, <a class="ul" href="/reference/plynoservis-wilkes">Plynoservis Wilkes</a>, <a class="ul" href="/reference/ms-vrchlickeho">MŠ Vrchlického</a>, <a class="ul" href="/reference/oblaca">Oblaca</a>. <a class="ul" href="/reference/">Všechny reference</a></p>
-      </div>
+      </ol>
+      <p class="more center rv"><a class="ul" href="/reference/">Všechny reference</a></p>
     </section>
 
-    <section class="sec wrap grid" id="sluzby">
-      <div class="sec-label"><h2>Služby</h2></div>
-      <div class="sec-body">
-        <ul class="svc">
-          <li class="rv">
-            <h3><a class="ul" href="/tvorba-webu">Webové stránky na míru</a></h3>
-            <p>Od jedné stránky s&nbsp;kontaktem po větší web, do kterého si přidáváte obsah sami. Píšu je ručně, WordPress ani hotové šablony nepoužívám.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/web-pro-remeslniky">Weby pro řemeslníky</a></h3>
-            <p>Zákazník potřebuje vědět, co děláte, jestli k&nbsp;němu dojedete a&nbsp;kam má zavolat. Tak to na webu taky bude.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/redesign-webu">Redesign webu</a></h3>
-            <p>Máte starý web a&nbsp;nechcete ho nikomu ukazovat? Udělám nový, texty a&nbsp;fotky přenesu a&nbsp;staré adresy přesměruju.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/web-pro-skoly-a-skolky">Weby pro školy a&nbsp;školky</a></h3>
-            <p>Jídelníček, akce a&nbsp;dokumenty najdou rodiče hned na úvodu. Škola si je mění sama.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/vicejazycny-web">Vícejazyčné weby</a></h3>
-            <p>Když máte zákazníky i&nbsp;v&nbsp;zahraničí. Zatím jsem dělal weby ve dvou a&nbsp;ve čtyřech jazycích.</p>
-          </li>
-          <li class="rv">
-            <h3>UI/UX design</h3>
-            <p>Nejdřív připravím návrh, jak bude web nebo aplikace vypadat. Programovat začnu, až se na něm shodneme.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/automatizace">Automatizace a&nbsp;AI</a></h3>
-            <p>Přepisujete poptávky nebo faktury ručně do tabulky? Propojím to přes n8n, aby se to dělalo samo.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/aplikace-na-miru">Aplikace na míru</a></h3>
-            <p>Zakázky, nabídky a&nbsp;faktury v&nbsp;telefonu. Bude v&nbsp;ní jen to, co ve firmě opravdu použijete.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/produktove-fotky-a-videa">Produktové fotky a&nbsp;videa</a></h3>
-            <p>Pošlete mi obyčejnou fotku produktu a&nbsp;já z&nbsp;ní pomocí AI udělám reklamní fotku nebo krátké video.</p>
-          </li>
-        </ul>
-        <div class="stack rv">
-          <span>S&nbsp;čím pracuju</span>
-          <p>React, Next.js, TypeScript, Tailwind CSS, Supabase, Firebase, n8n, Figma, Cloudflare, Vercel</p>
+    <section class="sec band" id="sluzby">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2>Co pro vás můžu udělat</h2>
+          <p>Rychlé a&nbsp;moderní weby, které fungují i&nbsp;na mobilu. A&nbsp;k&nbsp;tomu všechno, co kolem nich firma potřebuje.</p>
         </div>
+        <div class="tiles">
+          <a class="tile rv" href="/tvorba-webu"><h3>Webové stránky na míru</h3><p>Od jedné stránky s&nbsp;kontaktem po větší web, do kterého si obsah přidáváte sami.</p></a><a class="tile rv" href="/web-pro-remeslniky"><h3>Weby pro řemeslníky</h3><p>Hned nahoře je vidět, co děláte, kam jezdíte a&nbsp;kam vám mají zavolat.</p></a><a class="tile rv" href="/redesign-webu"><h3>Předělání starého webu</h3><p>Udělám vám nový web, texty a&nbsp;fotky přenesu a&nbsp;adresa zůstane stejná.</p></a><a class="tile rv" href="/automatizace"><h3>Automatizace</h3><p>Poptávky, faktury a&nbsp;maily, které teď přepisujete ručně, se budou dělat samy.</p></a><a class="tile rv" href="/aplikace-na-miru"><h3>Aplikace na míru</h3><p>Zakázky, nabídky a&nbsp;faktury v&nbsp;telefonu. Jen to, co ve firmě opravdu použijete.</p></a><a class="tile rv" href="/produktove-fotky-a-videa"><h3>Produktové fotky a&nbsp;videa</h3><p>Z&nbsp;obyčejné fotky produktu udělám reklamní fotku nebo krátké video.</p></a><a class="tile rv" href="/web-pro-skoly-a-skolky"><h3>Weby pro školy a&nbsp;školky</h3><p>Jídelníček, akce a&nbsp;dokumenty si škola mění sama.</p></a><a class="tile rv" href="/vicejazycny-web"><h3>Vícejazyčné weby</h3><p>Pro firmy, které mají zákazníky i&nbsp;v&nbsp;zahraničí.</p></a><a class="tile rv" href="/tvorba-webu-karlovy-vary"><h3>Weby v&nbsp;Karlových Varech</h3><p>Když jste z&nbsp;Varů nebo z&nbsp;okolí, klidně se sejdeme osobně.</p></a>
+        </div>
+        <p class="stack rv">Pracuju s: React, Next.js, TypeScript, Tailwind CSS, Supabase, Firebase, n8n, Figma, Cloudflare, Vercel</p>
       </div>
     </section>
 
-    <section class="sec wrap grid" id="blog">
-      <div class="sec-label"><h2>Blog</h2><span class="count">8</span></div>
-      <div class="sec-body">
-        <ul class="svc">
-          <li class="rv">
-            <h3><a class="ul" href="/blog/jak-dostat-web-do-googlu-a-seznamu">Jak dostat web do Googlu a&nbsp;na Seznam</a></h3>
-            <p>Web je spuštěný, ale na Googlu není. Co s&nbsp;tím.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/blog/co-ovlivnuje-cenu-webu">Co ovlivňuje cenu webu</a></h3>
-            <p>Proč jeden web stojí víc než druhý.</p>
-          </li>
-          <li class="rv">
-            <h3><a class="ul" href="/blog/stavebnice-nebo-web-na-miru">Webnode, Wix, nebo web na míru?</a></h3>
-            <p>Komu stačí stavebnice a&nbsp;kdo na ní časem narazí.</p>
-          </li>
-        </ul>
-        <p class="more rv" style="margin-top:32px"><a class="ul" href="/blog/">Všechny články</a></p>
+    <section class="sec wrap" id="proc-ja">
+      <div class="sec-head rv">
+        <h2>Nejsem agentura. Jsem jeden člověk s&nbsp;notebookem.</h2>
+        <p>Celou dobu to řešíte přímo se mnou. Kdo s&nbsp;vámi mluví, ten vám web i&nbsp;udělá.</p>
+      </div>
+      <ul class="tiles tiles-4">
+        <li class="tile rv"><h3>Návrh zdarma</h3><p>Nejdřív vám ukážu, jak by web mohl vypadat. Platit začnete, až když se vám líbí.</p></li><li class="tile rv"><h3>Ozvu se do 24 hodin</h3><p>Na zprávy a&nbsp;maily odpovídám nejpozději do druhého dne.</p></li><li class="tile rv"><h3>Rychleji a&nbsp;levněji</h3><p>Web dělám sám, takže je hotový dřív a&nbsp;vyjde vás levněji než u&nbsp;agentury.</p></li><li class="tile rv"><h3>Najde vás Google i&nbsp;AI</h3><p>Web připravím tak, aby ho našel Google, Seznam i&nbsp;vyhledávání v&nbsp;ChatGPT.</p></li>
+      </ul>
+    </section>
+
+    <section class="sec band" id="postup">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2>Jak to probíhá</h2>
+        </div>
+        <ol class="tiles tiles-4">
+          <li class="tile rv"><h3>Zavoláte mi</h3><p>Nebo se ozvu já. Řeknete mi, co děláte a&nbsp;co od webu potřebujete.</p></li><li class="tile rv"><h3>Udělám návrh</h3><p>Připravím ukázku, jak by web mohl vypadat. Nic za ni neplatíte.</p></li><li class="tile rv"><h3>Doladíme ho</h3><p>Upravíme všechno, jak budete potřebovat. Pak zaplatíte polovinu.</p></li><li class="tile rv"><h3>Spustím ho</h3><p>Web dodělám a&nbsp;spustím na vaší doméně. Zbytek platíte až potom.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section class="sec wrap grid" id="projekty">
-      <div class="sec-label"><h2>Vlastní projekty</h2><span class="count">4</span></div>
-      <div class="sec-body">
-        <p class="intro rv">Tohle nejsou zakázky, dělám si je sám pro sebe.</p>
-        <ul class="own">
+    <section class="sec wrap" id="recenze">
+      <div class="sec-head rv">
+        <h2>Co říkají klienti</h2>
+      </div>
+      <div class="quotes">
+          <figure class="quote">
+            <blockquote><p>„Pan Ujváry nám převedl web na nový hosting, zkontroloval ho kvůli bezpečnostním zranitelnostem, převedl na aktuální PHP a&nbsp;odezvu webu zkrátil z&nbsp;přibližně 2&nbsp;sekund na necelou desetinu. Celý přesun proběhl bez výpadku webu i&nbsp;pošty. Oceňuji, že každý krok srozumitelně vysvětlil, hlídal bezpečnost přístupů a&nbsp;na závěr předal přehlednou dokumentaci. Spolupráci můžu doporučit.“</p></blockquote>
+            <figcaption><b>Tomáš Prantl</b>, jednatel, ATP HEAT s.r.o.</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>„V&nbsp;letošním roce 2026 jsme jako prodejci mini nakladačů a&nbsp;mini bagrů a&nbsp;příslušenství k&nbsp;nim navázali spolupráci s&nbsp;Tadeášem a&nbsp;musím konstatovat, že spolupráce probíhá perfektně. Úroveň odvedené práce je suprová, domluva parádní – je třeba si vždy říci přesně, co je třeba udělat, a&nbsp;ceny jsou rozumné. Takovou spolupráci bych doporučil všem.“</p></blockquote>
+            <figcaption><b>Petr Slouka</b>, ředitel, Auto Stojčín s.r.o. (značka HYSOONEX)</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote><p>„Moc děkujeme za Vaši práci a&nbsp;rychlost. Kdyby každý pracoval tak jako Vy, tak by byl svět hned o&nbsp;něco lepší :) Určitě se Vám ozvu s&nbsp;další kampaní, když bude zapotřebí.“</p></blockquote>
+            <figcaption><b>JungleMania s.r.o.</b></figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="sec band" id="o-mne">
+      <div class="wrap about">
+        <div class="text rv">
+          <h2>O mně</h2>
+          <p>Jmenuju se Tadeáš Ujváry, jsem z&nbsp;Karlových Varů a&nbsp;studuju informační technologie. Weby, aplikace a&nbsp;automatizace dělám vedle školy pro firmy z&nbsp;celé republiky.</p>
+          <p>Moje první zakázka nebyl web, ale aplikace. Stavební deník pro klienta, který se mi ozval na příspěvek na Facebooku. Od té doby jsem dělal pro řemeslníky, obchodní firmy, e-shopy i&nbsp;školku.</p>
+          <p>Ve volném čase programuju vlastní aplikace, zkouším, co všechno jde udělat s&nbsp;umělou inteligencí, a&nbsp;učím se nové věci.</p>
+          <p><a class="ul" href="/o-mne">Víc o mně</a></p>
+        </div>
+        <dl class="rv">
+          <div><dt>Kde</dt><dd><a class="ul" href="/tvorba-webu-karlovy-vary">Karlovy Vary a&nbsp;okolí</a>, zbytek republiky na dálku</dd></div>
+          <div><dt>Co dělám</dt><dd>Weby, aplikace, automatizace, produktové fotky</dd></div>
+          <div><dt>Jak rychle se ozvu</dt><dd>Do 24 hodin</dd></div>
+          <div><dt>Jazyky</dt><dd>Čeština, angličtina</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="projekty">
+      <div class="sec-head rv">
+        <h2>Vlastní projekty</h2>
+        <p>Tohle nejsou zakázky. Dělám si je pro sebe a&nbsp;učím se na nich nové věci.</p>
+      </div>
+      <ul class="own">
           <li class="rv">
             <a class="own-link" href="https://barakfolloweu.app" target="_blank" rel="noopener">
               <div class="media own-media"><div class="win"><img src="assets/work-barak.webp" srcset="assets/work-barak-800.webp 800w, assets/work-barak.webp 1600w" sizes="(max-width: 640px) 88vw, (max-width: 960px) 43vw, (max-width: 1360px) 33vw, 452px" width="1600" height="1000" loading="lazy" alt="Úvodní obrazovka hry Barák followerů v tmavém provedení: počet nájemníků, hledání bytu podle nicku a dlaždice Samolepky, Táborák, Barák GP a Shop"></div></div>
@@ -928,38 +554,37 @@
             <p class="meta">Next.js, AI, Cloudflare</p>
           </li>
         </ul>
+
+    </section>
+
+    <section class="sec band" id="blog">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <h2>Z blogu</h2>
+          <p>Na co se mě klienti ptají nejčastěji, sepsané do článků.</p>
+        </div>
+        <div class="tiles">
+          <a class="tile rv" href="/blog/jak-dostat-web-do-googlu-a-seznamu"><h3>Jak dostat web do Googlu a&nbsp;na Seznam</h3><p>Web je spuštěný, ale na Googlu není. Co s&nbsp;tím.</p></a><a class="tile rv" href="/blog/co-ovlivnuje-cenu-webu"><h3>Co ovlivňuje cenu webu</h3><p>Proč jeden web stojí víc než druhý.</p></a><a class="tile rv" href="/blog/stavebnice-nebo-web-na-miru"><h3>Webnode, Wix, nebo web na míru?</h3><p>Komu stačí stavebnice a&nbsp;kdo na ní časem narazí.</p></a>
+        </div>
+        <p class="more center rv"><a class="ul" href="/blog/">Všechny články</a></p>
       </div>
     </section>
 
-    <section class="sec wrap grid" id="o-mne">
-      <div class="sec-label"><h2>O mně</h2></div>
-      <div class="sec-body">
-        <p class="big rv">Weby dělám sám, od prvního návrhu po spuštění. Když mi zavoláte, mluvíte rovnou s&nbsp;tím, kdo je programuje. Jsem z&nbsp;Karlových Varů, ale klienty mám po celé republice.</p>
-        <dl class="facts rv">
-          <div><dt>Kde</dt><dd><a class="ul" href="/tvorba-webu-karlovy-vary">Karlovy Vary a&nbsp;okolí</a>, zbytek ČR na dálku</dd></div>
-          <div><dt>Co dělám</dt><dd>Weby, webové aplikace, automatizace, produktové fotky</dd></div>
-          <div><dt>Jazyky</dt><dd>Čeština, angličtina</dd></div>
-        </dl>
-        <p class="more rv" style="margin-top:32px"><a class="ul" href="/o-mne">Víc o&nbsp;mně</a></p>
+    <section class="sec wrap contact" id="kontakt">
+      <div class="sec-head rv" style="margin-bottom:0">
+        <h2>Zavolejte, domluvíme se.</h2>
+        <p>Nebo mi napište pár vět, co potřebujete. Mrknu na to a&nbsp;do 24 hodin se vám ozvu.</p>
       </div>
-    </section>
-
-    <section class="sec wrap grid" id="kontakt">
-      <div class="sec-label"><h2>Kontakt</h2></div>
-      <div class="sec-body">
-        <p class="big rv">Zavolejte nebo mi napište, co potřebujete. Řeknu vám, jak bych to udělal a&nbsp;kolik to bude stát.</p>
-        <a class="mail ul rv" href="tel:+420723065427">723&nbsp;065&nbsp;427</a>
-        <address class="contact-alt rv">
-          <a class="ul" href="mailto:taujvyk@gmail.com">taujvyk@gmail.com</a>
-          <a class="ul" href="https://github.com/TadeasUjvary" target="_blank" rel="me noopener">GitHub</a>
-          <a class="ul" href="https://www.linkedin.com/in/tadeas-ujvary" target="_blank" rel="me noopener">LinkedIn</a>
-        </address>
-      </div>
+      <a class="phone rv" href="tel:+420723065427">723&nbsp;065&nbsp;427</a>
+      <address class="contact-alt rv">
+        <a class="ul" href="mailto:taujvyk@gmail.com">taujvyk@gmail.com</a>
+        <a class="ul" href="https://github.com/TadeasUjvary" target="_blank" rel="me noopener">GitHub</a>
+        <a class="ul" href="https://www.linkedin.com/in/tadeas-ujvary" target="_blank" rel="me noopener">LinkedIn</a>
+      </address>
     </section>
   </main>
-
   <footer>
-    <div class="wrap grid">
+    <div class="wrap">
       <div class="row">
         <span>© 2026 Tadeáš Ujváry</span>
         <span><a href="/reference/">Reference</a><a href="/blog/">Blog</a><a href="/obchodni-podminky">Obchodní podmínky</a><a href="#">Nahoru</a></span>
@@ -967,7 +592,6 @@
       <address class="legal">Tadeáš Ujváry, IČO 23468165, se sídlem Dubová 470/5, Bohatice, 360 04 Karlovy Vary. Fyzická osoba podnikající dle živnostenského zákona, zapsaná v&nbsp;živnostenském rejstříku. Neplátce DPH.</address>
     </div>
   </footer>
-
   <script>
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
