@@ -18,6 +18,12 @@ Tento soubor shrnuje web https://tadeas-ujvary.cz pro AI asistenty a vyhledáva�
 
 - [Tvorba webových stránek na míru](https://tadeas-ujvary.cz/tvorba-webu): od jedné stránky s kontaktem po web, do kterého si klient přidává obsah sám.
 - [UI/UX design](https://tadeas-ujvary.cz/#sluzby): nejdřív vznikne návrh, programuje se až po jeho schválení.
+- [Jednoduchý web na jednu stránku](https://tadeas-ujvary.cz/jednoduchy-web): kdo firma je, co dělá a telefon, případně landing page k reklamě.
+- [SEO optimalizace webu](https://tadeas-ujvary.cz/seo-optimalizace): zjištění, co lidé hledají, úprava textů a stránek, Google Search Console, Seznam Webmaster, strukturovaná data. Umístění nezaručuje.
+- [Správa webových stránek](https://tadeas-ujvary.cz/sprava-webu): úpravy obsahu, stěhování na jiný hosting, doména, měření návštěvnosti bez cookies.
+- [Webdesign a grafický návrh](https://tadeas-ujvary.cz/webdesign): návrh pro mobil i počítač ve Figmě, bez šablon. Návrh webu je zdarma.
+- [Rezervační systém na míru](https://tadeas-ujvary.cz/rezervacni-system): výběr termínu na webu, potvrzení, připomínky, kalendář, volitelně záloha předem.
+- [Elektronický stavební deník](https://tadeas-ujvary.cz/stavebni-denik): denní záznamy s fotkami, víc staveb, zamykání záznamů a export do PDF. Stavební deník byl první zakázka, kterou Tadeáš dělal.
 - [Automatizace a AI](https://tadeas-ujvary.cz/automatizace): poptávky, faktury a e-maily propojené přes n8n, aby se nemusely přepisovat ručně.
 - [Aplikace na míru](https://tadeas-ujvary.cz/aplikace-na-miru): webové aplikace pro řemeslníky a malé firmy (zakázky, nabídky, faktury a připomínky v mobilu).
 - Technologie: React, Next.js, TypeScript, Tailwind CSS, Supabase, Firebase, n8n, Figma, Cloudflare, Vercel.
@@ -66,12 +72,23 @@ Nejsou to zakázky, Tadeáš je dělá sám pro sebe.
 
 - [Web na míru, nebo WordPress? Co se hodí pro firmu](https://tadeas-ujvary.cz/blog/web-na-miru-nebo-wordpress)
 - [Co má mít web řemeslníka: 10 věcí, které přinášejí zakázky](https://tadeas-ujvary.cz/blog/co-ma-mit-web-remeslnika)
-- [Co ovlivňuje cenu webu na míru](https://tadeas-ujvary.cz/blog/co-ovlivnuje-cenu-webu)
+- [Kolik stojí webové stránky a co ovlivňuje jejich cenu](https://tadeas-ujvary.cz/blog/co-ovlivnuje-cenu-webu)
 - [Jak dostat nový web do Googlu a na Seznam](https://tadeas-ujvary.cz/blog/jak-dostat-web-do-googlu-a-seznamu)
 - [Webnode, Wix, nebo web na míru? Kdy stačí stavebnice](https://tadeas-ujvary.cz/blog/stavebnice-nebo-web-na-miru)
 - [Co si připravit, než si objednáte web](https://tadeas-ujvary.cz/blog/co-pripravit-pred-tvorbou-webu)
 - [Doména a hosting: co si pohlídat, aby web patřil vám](https://tadeas-ujvary.cz/blog/domena-a-hosting)
 - [Rychlost webu: proč na ní záleží a jak ji změřit](https://tadeas-ujvary.cz/blog/rychlost-webu)
+- [Co je SEO a k čemu je dobré malé firmě](https://tadeas-ujvary.cz/blog/co-je-seo)
+- [SEO analýza webu zdarma: 8 věcí, které zkontrolujete sami](https://tadeas-ujvary.cz/blog/seo-analyza-webu-zdarma)
+- [Jak vytvořit webové stránky: tři cesty a kdy se která hodí](https://tadeas-ujvary.cz/blog/jak-vytvorit-webove-stranky)
+- [Stavební deník: co musí obsahovat a kdo ho vede](https://tadeas-ujvary.cz/blog/stavebni-denik-co-musi-obsahovat)
+- [Rezervační systém na web: hotový, nebo na míru?](https://tadeas-ujvary.cz/blog/rezervacni-system-na-web)
+- [Stavební deník: vzor ke stažení zdarma v PDF a Excelu](https://tadeas-ujvary.cz/blog/stavebni-denik-vzor-ke-stazeni)
+- [Kolik stojí SEO a jak si vybrat SEO specialistu](https://tadeas-ujvary.cz/blog/kolik-stoji-seo)
+- [Jak najít klíčová slova pro svůj web zdarma](https://tadeas-ujvary.cz/blog/klicova-slova)
+- [Co je landing page a kdy ji potřebujete](https://tadeas-ujvary.cz/blog/co-je-landing-page)
+- [AI automatizace v malé firmě: co jde a co zatím ne](https://tadeas-ujvary.cz/blog/ai-automatizace-ve-firme)
+- [Responzivní web: co to je a jak poznáte, že ho máte](https://tadeas-ujvary.cz/blog/responzivni-web)
 
 ## Časté dotazy
 

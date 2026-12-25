@@ -24,7 +24,7 @@ BEACON = 'ae2425b2f2ba46db842d1a4968dc9fb4'
 
 # Sitemap lastmod for the hand-written pages. Generated pages carry their own date (UPDATED,
 # REFS/ARTICLES "updated"): bump a date only when that page's content or JSON-LD really changes.
-HOME_LASTMOD = "2026-12-17"
+HOME_LASTMOD = "2026-12-25"
 TERMS_LASTMOD = "2026-11-25"
 
 # Entity nodes repeated on every generated page, because Google does not follow an @id to
@@ -80,29 +80,56 @@ ARROW = ('<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColo
 SERVICES = [
     ("/tvorba-webu", "Tvorba webových stránek", "Od jedné stránky s kontaktem po web, do kterého si přidáváte obsah sami."),
     ("/web-pro-remeslniky", "Web pro řemeslníky", "Co děláte, kam jezdíte a jaké máte číslo. Hned nahoře."),
+    ("/jednoduchy-web", "Jednoduchý web na jednu stránku", "Kdo jste, co děláte a kam zavolat. Víc někdy není potřeba."),
+    ("/webdesign", "Webdesign a grafický návrh", "Jak bude web vypadat, uvidíte dřív, než za něj zaplatíte."),
     ("/redesign-webu", "Redesign webu", "Když máte starý web a nechcete ho nikomu ukazovat."),
+    ("/seo-optimalizace", "SEO optimalizace webu", "Aby vás lidé našli na Googlu, na Seznamu i v ChatGPT."),
+    ("/sprava-webu", "Správa webových stránek", "Úpravy, stěhování a věci, na které nemáte čas."),
     ("/automatizace", "Automatizace a AI", "Poptávky, faktury a e-maily, které už nemusíte přepisovat ručně."),
     ("/aplikace-na-miru", "Aplikace na míru", "Zakázky, nabídky a faktury v telefonu."),
+    ("/rezervacni-system", "Rezervační systém na míru", "Zákazník si vybere termín sám a vy nemusíte zvedat telefon."),
+    ("/stavebni-denik", "Elektronický stavební deník", "Denní záznamy a fotky ze stavby v telefonu, na konci měsíce PDF."),
     ("/produktove-fotky-a-videa", "Produktové fotky a videa", "Z obyčejné fotky produktu reklamní fotka nebo video."),
     ("/web-pro-skoly-a-skolky", "Web pro školy a školky", "Jídelníček, akce a dokumenty si škola mění sama."),
     ("/vicejazycny-web", "Vícejazyčný web", "Pro firmy, které mají zákazníky i v zahraničí."),
     ("/tvorba-webu-karlovy-vary", "Tvorba webových stránek Karlovy Vary", "Pro firmy z Varů a okolí. Můžeme se i sejít."),
 ]
 
+# Closest services, shown first under "Další služby"
+RELATED = {
+    "/tvorba-webu": ["/jednoduchy-web", "/web-pro-remeslniky", "/redesign-webu", "/seo-optimalizace", "/sprava-webu", "/vicejazycny-web"],
+    "/web-pro-remeslniky": ["/jednoduchy-web", "/seo-optimalizace", "/stavebni-denik", "/aplikace-na-miru"],
+    "/jednoduchy-web": ["/tvorba-webu", "/web-pro-remeslniky", "/seo-optimalizace", "/sprava-webu"],
+    "/redesign-webu": ["/sprava-webu", "/seo-optimalizace", "/tvorba-webu", "/jednoduchy-web"],
+    "/seo-optimalizace": ["/tvorba-webu", "/redesign-webu", "/sprava-webu", "/web-pro-remeslniky"],
+    "/sprava-webu": ["/redesign-webu", "/seo-optimalizace", "/tvorba-webu", "/automatizace"],
+    "/automatizace": ["/aplikace-na-miru", "/stavebni-denik", "/sprava-webu", "/tvorba-webu"],
+    "/aplikace-na-miru": ["/stavebni-denik", "/rezervacni-system", "/automatizace", "/tvorba-webu", "/web-pro-remeslniky"],
+    "/webdesign": ["/tvorba-webu", "/redesign-webu", "/jednoduchy-web", "/seo-optimalizace"],
+    "/rezervacni-system": ["/aplikace-na-miru", "/automatizace", "/tvorba-webu", "/jednoduchy-web"],
+    "/stavebni-denik": ["/aplikace-na-miru", "/web-pro-remeslniky", "/automatizace", "/tvorba-webu"],
+}
+
 # Last real change of each service, index and about page (sitemap lastmod).
 # Seeded from git log (2026-12-13); all bumped on 2026-12-14 for the shared JSON-LD entities.
 UPDATED = {
-    "/tvorba-webu": "2026-12-17",
+    "/tvorba-webu": "2026-12-25",
     "/web-pro-remeslniky": "2026-12-17",
-    "/redesign-webu": "2026-12-17",
-    "/automatizace": "2026-12-17",
-    "/aplikace-na-miru": "2026-12-17",
+    "/redesign-webu": "2026-12-25",
+    "/automatizace": "2026-12-25",
+    "/aplikace-na-miru": "2026-12-25",
     "/produktove-fotky-a-videa": "2026-12-17",
     "/web-pro-skoly-a-skolky": "2026-12-17",
     "/vicejazycny-web": "2026-12-17",
     "/tvorba-webu-karlovy-vary": "2026-12-17",
+    "/jednoduchy-web": "2026-12-25",
+    "/seo-optimalizace": "2026-12-25",
+    "/sprava-webu": "2026-12-25",
+    "/stavebni-denik": "2026-12-25",
+    "/webdesign": "2026-12-25",
+    "/rezervacni-system": "2026-12-25",
     "/reference/": "2026-12-17",
-    "/blog/": "2026-12-17",
+    "/blog/": "2026-12-25",
     "/o-mne": "2026-12-17",
 }
 
@@ -121,6 +148,15 @@ def block(title, body, cls="prose"):
 def link_list(items):
     rows = "".join(f'<li><a href="{u}"><h3>{t}</h3><p>{nb(d)}</p>{ARROW}</a></li>' for u, t, d in items)
     return f'<ul class="list">{rows}</ul>'
+
+
+def more_services(path):
+    """Six other services: the hand-picked related ones first, then the next ones in SERVICES order."""
+    paths = [s[0] for s in SERVICES]
+    i = paths.index(path)
+    order = RELATED.get(path, []) + paths[i + 1:] + paths[:i]
+    picked = list(dict.fromkeys(p for p in order if p != path))[:6]
+    return link_list([SERVICES[paths.index(p)] for p in picked])
 
 
 def faq_html(faq):
@@ -434,22 +470,27 @@ def build_services():
         ("Děláte weby i mimo Karlovarský kraj?", "Ano, po celé republice. Většinu věcí vyřešíme po telefonu a e-mailem. Třeba Plynoservis Wilkes je z Poděbrad."),
         ("Proč nepoužíváte WordPress?", "Většina menších firem ho nepotřebuje. Musí se pořád aktualizovat a načítá spoustu věcí, které na webu nevyužijete. Když chcete psát hodně článků a má na webu pracovat víc lidí, smysl dává. Rozepsal jsem to v článku <a href=\"/blog/web-na-miru-nebo-wordpress\">Web na míru, nebo WordPress?</a>"),
         ("Budu si moct web upravovat sám?", "Ano, když budete chtít. Udělám vám administraci na to, co se opravdu mění, třeba aktuality nebo nabídku zboží. Školka v Sokolově si takhle sama mění jídelníček a akce."),
-        ("Kolik web stojí?", "Záleží na tom, jak velká je firma, co má web umět, jestli chcete administraci a jestli to spěchá. Zavolejte mi a řekneme si to. Návrh je zdarma a pevnou cenu znáte dopředu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
+        ("Kolik web stojí?", "Záleží na tom, jak velká je firma, co má web umět, jestli chcete administraci a jestli to spěchá. Zavolejte mi a řekneme si to. Návrh je zdarma a pevnou cenu znáte dopředu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Kolik stojí webové stránky</a>."),
+        ("Bude web fungovat i na mobilu?", "Ano. Navrhuju ho rovnou pro mobil i pro počítač. Co to znamená, je v článku <a href=\"/blog/responzivni-web\">Responzivní web</a>."),
+        ("Najdou mě lidé na Googlu?", "Web postavím tak, aby ho Google i Seznam uměly přečíst, a přihlásím ho k nim. Konkrétní místo zaručit nejde. Co se dá udělat navíc, je na stránce <a href=\"/seo-optimalizace\">SEO optimalizace</a>."),
+        ("Můžu si web udělat sám?", "Můžete. Postup je v článku <a href=\"/blog/jak-vytvorit-webove-stranky\">Jak vytvořit webové stránky</a>. Kdyby vás to přestalo bavit, ozvěte se."),
         ("Vyřešíte i doménu a Google?", "Ano. Web spustím na vaší doméně a přihlásím ho do Googlu a Seznamu."),
     ]
     desc = "Tvorba webových stránek na míru pro firmy a živnostníky z celé ČR. Web navrhnu, naprogramuju a spustím. Celou dobu to řešíte přímo se mnou."
     body = (block("Co za to máte", nb("<p>Web, který se rychle načte a dobře se ovládá na mobilu. Nejdřív vám ukážu návrh a programovat začnu, až se na něm shodneme.</p><p>Pokud si chcete obsah měnit sami, udělám k webu administraci. Zvládnu i víc jazyků, zatím jsem dělal weby ve dvou a ve čtyřech.</p><p>Web pak spustím na vaší doméně a přihlásím ho do Googlu a Seznamu. Návštěvnost měřím bez cookies, takže na vás nebude vyskakovat lišta se souhlasem.</p>"))
             + block("Jak to probíhá", nb("<ol><li>Zavoláte mi, nebo se ozvu já. Řeknete mi, co děláte a co od webu potřebujete.</li><li>Připravím návrh, jak by web mohl vypadat. Je zdarma.</li><li>Návrh společně doladíme a zaplatíte polovinu ceny.</li><li>Web dodělám a spustím na vaší doméně. Zbytek zaplatíte až potom.</li></ol>"))
+            + block("Pro firmy i živnostníky", nb("<p>Živnostníkovi většinou stačí <a href=\"/jednoduchy-web\">jedna stránka</a> s tím, co dělá, a telefonem. <a href=\"/web-pro-remeslniky\">Řemeslník</a> k ní přidá fotky zakázek a města, kam jezdí.</p><p>Firemní web bývá větší. Každá služba má vlastní stránku, aby ji Google našel zvlášť, a k tomu reference, kontakty na lidi a třeba i <a href=\"/vicejazycny-web\">další jazyk</a>. Školám dělám weby, které si <a href=\"/web-pro-skoly-a-skolky\">spravují samy</a>.</p>"))
             + block("Pro koho dělám", nb("<p>Jsem z Karlových Varů, ale klienty mám po celé republice. Kolotoče Janeček jezdí po celém Česku, Plynoservis Wilkes je z Poděbrad a Oblaca obchoduje se zahraničím. Potkat se kvůli tomu nemusíme.</p>"))
             + block("Co od vás budu potřebovat", nb("<p>Pár vět o firmě, texty třeba jen v bodech, fotky z práce, logo a přístup k doméně. Když něco nemáte, doplníme to cestou. Celý seznam je v článku <a href=\"/blog/co-pripravit-pred-tvorbou-webu\">Co si připravit, než si objednáte web</a>.</p>"))
+            + block("Webdesign a grafický návrh", nb("<p>Vzhled kreslím sám ve Figmě, pro každou firmu zvlášť. Šablony nepoužívám. Uvidíte, jak bude web vypadat na počítači i na mobilu, a řeknete mi, co se vám nelíbí.</p><p>Návrh je zdarma. Teprve když se vám líbí, začnu programovat. Víc je na stránce <a href=\"/webdesign\">Webdesign a grafický návrh</a>.</p>"))
             + block("Platba a připomínky", nb("<p>Cenu víte dopředu z nabídky. Na začátku můžu chtít zálohu, zpravidla nejvýš polovinu, a zbytek platíte po předání webu. Faktury mají zpravidla splatnost 14 dní. V ceně jsou zpravidla dvě kola připomínek.</p>"))
             + block("Jak dlouho to trvá", nb("<p>Termín vám napíšu do nabídky. Když podklady přijdou později, o tu dobu se posune.</p>"))
             + block("Po spuštění", nb("<p>Když budete chtít, o web se budu dál starat a udělám drobné úpravy. Doména zůstává vaše. Na co si u ní dát pozor, jsem sepsal v článku <a href=\"/blog/domena-a-hosting\">Doména a hosting: co si pohlídat</a>.</p>"))
             + block("Reference", ref_cards(["kolotoce-janecek", "extreme-line", "oblaca"]) + '<p style="margin-top:28px"><a class="ul" href="/reference/">Všechny reference</a></p>', "")
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Tvorba webových stránek na míru", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
-    out.append((path, page(path=path, title="Tvorba webových stránek na míru pro firmy | Tadeáš Ujváry", desc=desc,
+    out.append((path, page(path=path, title="Tvorba webových stránek na míru pro firmy a živnostníky | Tadeáš Ujváry", desc=desc,
                            h1="Vytvořím vám webové stránky na míru",
                            lede="Web vám navrhnu, naprogramuju a spustím na vaší doméně. Celou dobu to řešíte se mnou, ať jste z Varů, nebo z druhého konce republiky.",
                            crumbs=[("Tvorba webových stránek", path)], body=body, schema=schema, nav=path)))
@@ -465,7 +506,7 @@ def build_services():
     body = (block("Co na web dát", nb("<p>Telefon úplně nahoru, aby na něj na mobilu stačilo klepnout. Hned vedle to, co děláte a kam jezdíte. Většina lidí víc číst nebude.</p><p>Pod to patří seznam prací a fotky z vašich zakázek. Klidně z telefonu, hlavně ať jsou vaše. Pokud máte autorizaci nebo certifikát, dáme ho tam taky. Věci, které nejsou pravda, na web nepíšu.</p><p>Celý seznam najdete v článku <a href=\"/blog/co-ma-mit-web-remeslnika\">Co má mít web řemeslníka</a>.</p>"))
             + block("Weby, které už běží", nb("<h3>Plynoservis Wilkes</h3><p>Servis plynových kotlů na Poděbradsku, Nymbursku, Kolínsku a v Praze. Nahoře je telefon a značky, na které má servis autorizaci. <a href=\"/reference/plynoservis-wilkes\">Víc o webu</a></p><h3>Extreme Line</h3><p>Opravy fasád a další práce z lana. Web je česky a anglicky a vysvětluje, kdy se lano vyplatí víc než lešení. <a href=\"/reference/extreme-line\">Víc o webu</a></p><h3>Kolotoče Janeček</h3><p>Atrakce na poutě a slavnosti po celé ČR. Pořadatel si je prohlédne na fotkách a pošle poptávku. <a href=\"/reference/kolotoce-janecek\">Víc o webu</a></p>"))
             + block("Aby vás našli na Googlu", nb("<p>Web přihlásím do Googlu a Seznamu a napíšu do něj, co děláte a ve kterých městech. U řemesel ale hodně lidí vybírá rovnou z mapy, takže je stejně důležitý i firemní profil na Googlu a zápis na Firmy.cz. Obojí je zdarma a ukážu vám, jak je vyplnit.</p>"))
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Web pro řemeslníky a servisní firmy", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Web pro řemeslníky a servisní firmy | Tadeáš Ujváry", desc=desc,
@@ -485,10 +526,10 @@ def build_services():
             + block("Jak to udělám", nb("<p>Projdu starý web a sepíšu, co na něm je. Rozmyslím, co kam patří, a připravím nový vzhled. Texty přenesu a zkrátím, kde jsou zbytečně dlouhé.</p><p>Staré adresy přesměruju na nové, aby fungovaly odkazy, které na vás vedou odjinud. Nový web pak spustím na stejné doméně.</p>"))
             + block("Z Webnode na vlastní web", nb("<p>Tohle jsem dělal pro Mateřskou školu Sokolov, Vrchlického 80. Nový web má 11 stránek a školka si v něm sama mění jídelníček, akce, aktuality i dokumenty. Ze starého webu jsme nic neztratili. <a href=\"/reference/ms-vrchlickeho\">Víc o webu školky</a></p>"))
             + block("Jen přestěhovat", "<p>Někdy vzhled stačí a web potřebuje jen lepší místo. Firmě ATP HEAT jsem web přestěhoval na nový hosting, zkontroloval zabezpečení a převedl ho na aktuální PHP. Jednatel k tomu napsal:</p><figure class=\"quote\"><blockquote><p>„Odezvu webu zkrátil z přibližně 2 sekund na necelou desetinu. Celý přesun proběhl bez výpadku webu i pošty. Oceňuji, že každý krok srozumitelně vysvětlil, hlídal bezpečnost přístupů a na závěr předal přehlednou dokumentaci. Spolupráci můžu doporučit.“</p></blockquote><figcaption><span><b>Tomáš Prantl</b>, jednatel, ATP HEAT s.r.o.</span></figcaption></figure>")
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Redesign webu", desc, "Redesign webových stránek"), faq_schema(faq, SITE + path)]
-    out.append((path, page(path=path, title="Redesign webu a přechod z WordPressu nebo stavebnice | Tadeáš Ujváry", desc=desc,
+    out.append((path, page(path=path, title="Redesign webových stránek: nový web místo starého | Tadeáš Ujváry", desc=desc,
                            h1="Předělám vám starý web",
                            lede="Máte web, který byste nejradši nikomu neukazovali? Udělám vám nový. Texty, fotky i adresu si necháte.",
                            crumbs=[("Redesign webu", path)], body=body, schema=schema, nav="/tvorba-webu")))
@@ -500,14 +541,14 @@ def build_services():
         ("Nahradí AI lidi ve firmě?", "Ne. Roztřídí e-maily, připraví odpověď nebo opíše údaje z faktury. Zkontrolovat a odeslat to musí pořád člověk."),
         ("Jak poznám, jestli se to vyplatí?", "Řekněte mi, co děláte pořád dokola a kolik času to zabere. Když se to nevyplatí, řeknu vám to."),
     ]
-    desc = "Automatizace pro firmy přes n8n a AI. Poptávky, e-maily, faktury a tabulky propojím tak, abyste je nemuseli přepisovat ručně."
+    desc = "Automatizace procesů ve firmě přes n8n a AI. Poptávky, e-maily, faktury a tabulky propojím tak, abyste je nemuseli přepisovat ručně."
     body = (block("Co se dá zautomatizovat", nb("<ul><li>Poptávka z webu se sama zapíše do tabulky a vám pípne telefon.</li><li>AI projde příchozí e-maily a na ty běžné připraví odpověď. Vy ji zkontrolujete a pošlete.</li><li>Faktury z e-mailu se uloží do správné složky a částky se přepíšou do tabulky.</li><li>Popisky do e-shopu napíše AI podle parametrů produktu a vy je jen projdete.</li></ul>"))
             + block("V čem to dělám", nb("<p>Většinou v n8n. Napojím na něj e-mail, Google tabulky, CRM nebo AI. Když to nestačí, napíšu vlastní aplikaci v Next.js, která běží na Cloudflare.</p>"))
             + block("Kde to sám používám", nb("<p>Na AI a automatizacích stojí i moje vlastní projekty. MyLeady hlídá inzeráty lidí, kteří prodávají nemovitost sami, a připraví makléři zprávu. CopyCzech píše popisky produktů pro české e-shopy a zvládne i hromadné feedy pro Heureku a Zboží.cz.</p>"))
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Automatizace a AI pro firmy", desc, "Automatizace podnikových procesů"), faq_schema(faq, SITE + path)]
-    out.append((path, page(path=path, title="Automatizace pro firmy přes n8n a AI | Tadeáš Ujváry", desc=desc,
+    out.append((path, page(path=path, title="Automatizace firemních procesů přes n8n a AI | Tadeáš Ujváry", desc=desc,
                            h1="Vytvořím vám automatizaci na míru",
                            lede="Přepisujete poptávky z e-mailu do tabulky nebo každý měsíc stahujete stejné faktury? Nastavím to tak, aby se to dělalo samo.",
                            crumbs=[("Automatizace a AI", path)], body=body, schema=schema, nav="/tvorba-webu")))
@@ -516,21 +557,22 @@ def build_services():
     path = "/aplikace-na-miru"
     faq = [
         ("Kolik aplikace stojí?", "Podle toho, co má umět. Zavoláme si a pak vám pošlu nabídku s cenou. Dá se začít něčím malým a zbytek přidat později."),
+        ("Je to webová, nebo mobilní aplikace?", "Webová. Funguje na iPhonu, Androidu i v počítači, takže se nemusí dělat třikrát. Do App Storu ani Google Play se kvůli ní nechodí."),
         ("Musím si něco instalovat?", "Ne, běží v prohlížeči na mobilu i v počítači. Na telefonu si ji přidáte na plochu a otevíráte ji jako každou jinou aplikaci."),
         ("Komu patří data?", "Vám. Zálohují se a kdykoliv si je stáhnete, třeba do Excelu."),
         ("Je to jen pro řemeslníky?", "Není. Hodí se i pro salon, autoservis, úklidovou firmu nebo kancelář. Prostě tam, kde se dnes něco píše do sešitu nebo do Excelu."),
         ("Už mám fakturační program. Musím ho opustit?", "Nemusíte. Aplikaci na něj většinou jde napojit. A pokud vám stačí jen faktury, vezměte si Fakturoid nebo iDoklad, vlastní aplikaci nepotřebujete."),
     ]
-    desc = "Aplikace na míru pro řemeslníky a malé firmy. Zakázky, nabídky, faktury, fotky a připomínky servisů v telefonu i v počítači."
+    desc = "Tvorba webových aplikací na míru pro řemeslníky a malé firmy. Zakázky, nabídky, faktury, fotky a připomínky servisů v telefonu i v počítači."
     body = (block("Co v ní může být", nb("<p>Třeba nabídky a faktury. U zákazníka naklikáte práci a materiál, přidáte fotky a pošlete mu PDF. Když souhlasí, z nabídky uděláte fakturu.</p><p>Nebo zakázky: adresa, kontakt, poznámky a fotky před a po, ať to nehledáte ve WhatsAppu. Aplikace vám může připomenout, komu končí revize, kdo ještě neodpověděl na nabídku a kdo nezaplatil.</p><p>Když máte lidi v terénu, každý uvidí svoje zakázky na den a zapíše si k nim hodiny a materiál. Dá se přidat i sklad nebo objednávky z webu.</p><p>Všechno najednou ale skoro nikdo nepotřebuje.</p>"))
             + block("Proč nekoupit hotový program", nb("<p>Klidně ho kupte, pokud vám sedne. Vlastní aplikace dává smysl, když v hotovém programu používáte pět věcí ze sta a ta, kterou opravdu potřebujete, v něm chybí. Tady si sami řeknete, co v ní bude a jak se to bude jmenovat.</p>"))
             + block("Jak to probíhá", nb("<ol><li>Zavoláme si nebo se sejdeme a ukážete mi, jak to děláte teď.</li><li>Nakreslím obrazovky a pošlu vám klikací návrh do telefonu.</li><li>Udělám první verzi s tím nejdůležitějším a vyzkoušíte ji při práci.</li><li>Co vadí, opravíme. Co chybí, přidáme.</li></ol>"))
             + block("V čem to dělám", nb("<p>Aplikace píšu v Next.js, data jsou v Supabase a všechno běží na Cloudflare. Dostane se do ní jen ten, koho tam pustíte. Když je potřeba něco posílat nebo přepisovat automaticky, napojím ji na <a href=\"/automatizace\">n8n</a>.</p>"))
-            + block("Moje vlastní aplikace", nb("<p>MyLeady je pro realitní makléře. Hlídá inzeráty lidí, kteří prodávají sami, a připraví jim zprávu. CopyCzech píše popisky produktů pro české e-shopy.</p>"))
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Moje vlastní aplikace", nb("<p>MyLeady je pro realitní makléře. Hlídá inzeráty lidí, kteří prodávají sami, a připraví jim zprávu. CopyCzech píše popisky produktů pro české e-shopy.</p><p>A úplně první zakázka, kterou jsem kdy dělal, byl <a href=\"/stavebni-denik\">stavební deník</a>.</p>"))
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Aplikace na míru pro řemeslníky a malé firmy", desc, "Vývoj softwaru na míru"), faq_schema(faq, SITE + path)]
-    out.append((path, page(path=path, title="Aplikace na míru pro řemeslníky a malé firmy | Tadeáš Ujváry", desc=desc,
+    out.append((path, page(path=path, title="Vývoj webových aplikací na míru pro firmy | Tadeáš Ujváry", desc=desc,
                            h1="Vytvořím vám aplikaci na míru",
                            lede="Zakázky v sešitě, fotky ve WhatsAppu a faktury v Excelu? Dám vám to do jedné aplikace, kterou máte v telefonu.",
                            crumbs=[("Aplikace na míru", path)], body=body, schema=schema, nav="/tvorba-webu")))
@@ -546,7 +588,7 @@ def build_services():
     body = (block("Co pro vás udělám", nb("<p>Fotky do e-shopu a na web, krátká videa na sítě a bannery do reklam na Metě a Googlu. Kvůli focení nemusíte nikam jezdit ani nic posílat, pracuju z fotky, kterou už máte.</p><p>Ukázky jsou na webu <a href=\"https://ujvary-studio.mrakodrap.workers.dev\" target=\"_blank\" rel=\"noopener\">Ujváry Studio</a>.</p>"))
             + block("Pro koho jsem to dělal", "<p>Dr. Jungle, Auto Stojčín, FRUWE, Jsemfit.cz a Vitestin (NATURA IMUNECO).</p>")
             + block("Co říká klient", "<p>Auto Stojčín prodává minibagry a mininakladače značky HYSOONEX a dělám pro ně produktové fotky. Ředitel napsal:</p><figure class=\"quote\"><blockquote><p>„Musím konstatovat, že spolupráce probíhá perfektně. Úroveň odvedené práce je suprová, domluva parádní – je třeba si vždy říci přesně, co je třeba udělat, a ceny jsou rozumné. Takovou spolupráci bych doporučil všem.“</p></blockquote><figcaption><span><b>Petr Slouka</b>, ředitel, Auto Stojčín s.r.o.</span></figcaption></figure>")
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Produktové fotky a videa", desc, "Produktová fotografie a video"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Produktové fotky a videa pro e-shopy bez fotostudia | Tadeáš Ujváry", desc=desc,
@@ -568,7 +610,7 @@ def build_services():
             + block("Co to znamená pro školu", nb("<p>Jídelníček, akce, aktuality a dokumenty si měníte sami a nemusíte kvůli tomu nikomu volat. Při každém uložení se udělá záloha, takže se není čeho bát.</p><p>Web funguje dobře na mobilu, protože odtamtud na něj rodiče chodí nejčastěji.</p>"))
             + block("Jak to vypadá v Sokolově", nb("<p>Mateřská škola Sokolov, Vrchlického 80 měla web na Webnode a rodiče v něm těžko něco hledali. Nový má 11 stránek a na úvodu jídelníček, kalendář akcí a zápis.</p><p>Jídelníček si školka vyplňuje sama i s fotkami jídel. Všechno ze starého webu se přeneslo. <a href=\"/reference/ms-vrchlickeho\">Víc o webu školky</a></p>"))
             + block("Jak přechod probíhá", nb("<ol><li>Projdu váš současný web a sepíšu, co na něm je.</li><li>Připravím návrh a společně ho doladíme.</li><li>Přenesu texty, fotky a dokumenty.</li><li>Pošlu vám odkaz na hotový web a ukážu, jak se v něm mění obsah.</li><li>Přepnu doménu. Do té doby běží starý web.</li></ol>"))
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Web pro školy a školky", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Web pro školy a mateřské školy s administrací | Tadeáš Ujváry", desc=desc,
@@ -590,7 +632,7 @@ def build_services():
             + block("Jak to dělám", nb("<p>Každý jazyk má vlastní adresu, takže ho vyhledávač bere jako samostatnou stránku. V kódu je označené, která verze je pro koho, aby se Němcům neukazovala čeština.</p><p>Jazyk se dá přepnout na každé stránce a zůstanete na tom, co jste zrovna četli. Překládají se i věci, které na první pohled nevidíte: popisky obrázků, formuláře a texty pro Google.</p>"))
             + block("Weby, které jsem takhle dělal", nb("<h3>Extreme Line</h3><p>Práce ve výškách, web česky a anglicky. <a href=\"/reference/extreme-line\">Víc o webu</a></p><h3>Oblaca</h3><p>Obchodní firma s partnery v různých zemích. Web je česky, anglicky, německy a polsky a zboží si na něm mění sami. <a href=\"/reference/oblaca\">Víc o webu</a></p>"))
             + block("Na co si dát pozor", nb("<p>Často se přeloží jen úvodní stránka. Zahraniční zákazník pak jednou klikne a skončí v češtině. Radši udělejte tři stránky v angličtině pořádně než deset napůl.</p><p>A nestačí samotná vlaječka. Angličtinu čtou i lidé, kteří s Británií nemají nic společného, takže vedle ní patří i název jazyka.</p>"))
-            + block("Další služby", link_list([s for s in SERVICES if s[0] != path]), "")
+            + block("Další služby", more_services(path), "")
             + block("Časté otázky", faq_html(faq), ""))
     schema = [service_schema(path, "Vícejazyčný web", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
     out.append((path, page(path=path, title="Vícejazyčný web pro firmy: čeština, angličtina, němčina | Tadeáš Ujváry", desc=desc,
@@ -605,7 +647,7 @@ def build_services():
         ("Můžeme se potkat osobně?", "Jasně. Jsem z Karlových Varů, takže po Varech a okolí se rád sejdu. Když nemáte čas, vyřešíme to po telefonu."),
         ("Děláte i pro firmy ze Sokolova, Chebu nebo Ostrova?", "Ano, po celém kraji. V Sokolově jsem dělal web pro Mateřskou školu Vrchlického 80."),
         ("Pomůžete i s Googlem a Firmy.cz?", "Ano. Web do vyhledávačů přihlásím sám a s profilem na Googlu a zápisem na Firmy.cz vám poradím."),
-        ("Kolik web stojí?", "Záleží na tom, jak velká je firma, co má web umět, jestli chcete administraci a jestli to spěchá. Zavolejte mi a řekneme si to. Návrh je zdarma a pevnou cenu znáte dopředu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>."),
+        ("Kolik web stojí?", "Záleží na tom, jak velká je firma, co má web umět, jestli chcete administraci a jestli to spěchá. Zavolejte mi a řekneme si to. Návrh je zdarma a pevnou cenu znáte dopředu. Co s ní hýbe, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Kolik stojí webové stránky</a>."),
     ]
     desc = "Tvorba webových stránek v Karlových Varech, Sokolově, Chebu, Ostrově a okolí. Weby pro firmy, řemeslníky a školy. Rád se s vámi sejdu."
     body = (block("Kdo weby dělá", nb("<p>Já sám. Jsem z Karlových Varů, web vám navrhnu, naprogramuju i spustím. Neposílám zakázku dál a nikdo další do ní nemluví.</p><p>S firmami z okolí se rád sejdu přímo u nich. Uvidím, jak pracujete, a podle toho se web dělá líp než podle e-mailu.</p>"))
@@ -623,6 +665,141 @@ def build_services():
                            h1="Vytvořím vám webové stránky v Karlových Varech",
                            lede="Dělám weby pro firmy, řemeslníky a školy z Varů, Sokolova, Chebu a okolí. Jsem odsud, takže se klidně můžeme sejít.",
                            crumbs=[("Tvorba webových stránek Karlovy Vary", path)], body=body, schema=schema, nav="/tvorba-webu")))
+
+    # 9. jednoduchy web
+    path = "/jednoduchy-web"
+    faq = [
+        ("Stačí firmě jedna stránka?", "Často ano. Když děláte jednu nebo dvě věci a chcete, aby vám lidé volali, na jednu stránku se to vejde. Když máte víc různých služeb, je lepší dát každé vlastní stránku, protože ji pak Google najde zvlášť."),
+        ("Půjde web později rozšířit?", "Ano. Další stránky, jazyk nebo administrace se dají přidat a adresa zůstane stejná."),
+        ("Je to levnější než velký web?", "Je, protože je s ním míň práce. Kolik přesně, vám řeknu po telefonu. Co cenu zvedá a co ne, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Kolik stojí webové stránky</a>."),
+        ("Co je landing page?", "Jedna stránka s jedním úkolem. Člověk na ni přijde z reklamy nebo z odkazu a má udělat jednu věc, třeba zavolat nebo se přihlásit na kurz."),
+    ]
+    desc = "Jednoduché webové stránky na jednu stranu pro živnostníky a malé firmy. Co děláte, kde a jaké máte číslo. Udělám i landing page k reklamě."
+    body = (block("Co na jedné stránce bude", nb("<ul><li>Nahoře co děláte, kam jezdíte a telefon, na který se dá klepnout.</li><li>Seznam služeb, normálně česky.</li><li>Fotky vaší práce.</li><li>Recenze, když nějaké máte.</li><li>Kontakt, IČO a mapa, pokud k vám lidé chodí.</li></ul>"))
+            + block("Pro koho se to hodí", nb("<p>Pro živnostníka, který začíná. Pro řemeslníka, který má práce dost, ale zákazníci si ho chtějí nejdřív najít na internetu. Nebo pro firmu, která má dneska jenom Facebook.</p><p>Nehodí se, když prodáváte přes internet nebo máte deset různých služeb. Na to je lepší <a href=\"/tvorba-webu\">větší web na míru</a>.</p>"))
+            + block("Landing page k reklamě", nb("<p>Když platíte reklamu, neposílejte lidi na úvodní stránku, kde si musí hledat, co jste jim slíbili. Udělám jednu stránku přesně k té nabídce. Bude na ní, co nabízíte, pro koho to je, a jedno tlačítko.</p>"))
+            + block("Takhle vypadá hotový", nb("<p>Plynoservis Wilkes opravuje plynové kotle kolem Poděbrad. Všechno má na jedné stránce a nahoře telefon. <a href=\"/reference/plynoservis-wilkes\">Víc o webu</a></p>") + ref_cards(["plynoservis-wilkes"]))
+            + block("Další služby", more_services(path), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Jednoduchý web na jednu stránku", desc, "Tvorba webových stránek"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Jednoduché webové stránky a landing page | Tadeáš Ujváry", desc=desc,
+                           h1="Vytvořím vám jednoduchý web na jednu stránku",
+                           lede="Ne každá firma potřebuje velký web. Někdy stačí jedna stránka, na které je všechno, a hlavně telefon.",
+                           crumbs=[("Jednoduchý web", path)], body=body, schema=schema, nav="/tvorba-webu",
+                           hero_img="work-wilkes.jpg")))
+
+    # 10. seo
+    path = "/seo-optimalizace"
+    faq = [
+        ("Zaručíte mi první místo na Googlu?", "Ne a nevěřte nikomu, kdo to slibuje. O pořadí rozhoduje Google a sám píše, že první místo nikdo zaručit nemůže."),
+        ("Za jak dlouho je něco vidět?", "Něco se projeví za pár dní, něco až za několik měsíců. Podle Googlu je dobré počkat aspoň pár týdnů, než se změna začne hodnotit."),
+        ("Kolik SEO stojí?", "Podle toho, v jakém stavu web je a kolik má stránek. Nejdřív se na něj podívám a pak vám řeknu cenu. Za co se u SEO platí, je v článku <a href=\"/blog/kolik-stoji-seo\">Kolik stojí SEO</a>."),
+        ("Musím kvůli SEO platit reklamu?", "Nemusíte. Reklama a běžné výsledky jsou dvě různé věci. Když si zaplatíte reklamu, v běžných výsledcích vás to neposune."),
+        ("Dá se SEO udělat i na starém webu?", "Většinou ano. Když je ale web pomalý a na mobilu se nedá číst, vyplatí se spíš <a href=\"/redesign-webu\">udělat ho znovu</a>."),
+        ("Zvládnu něco sám?", "Hodně. Začněte tím, co je v článku <a href=\"/blog/seo-analyza-webu-zdarma\">SEO analýza webu zdarma</a>."),
+    ]
+    desc = "SEO optimalizace webu pro firmy a živnostníky. Zjistím, co lidé hledají, upravím texty a stránky a ohlídám, aby vás Google a Seznam viděly."
+    body = (block("Co udělám", nb("<ul><li>Zjistím, co lidé ve vašem oboru opravdu píšou do Googlu a na Seznam a jak často.</li><li>Rozdělím to na stránky, aby každá odpovídala na jednu věc.</li><li>Upravím nadpisy, texty a popisky, které jsou vidět ve vyhledávání.</li><li>Zmenším fotky a vyhodím, co web zdržuje.</li><li>Web přihlásím do Google Search Console a Seznam Webmasteru a zkontroluju, jestli v nich nejsou chyby.</li><li>Doplním strukturovaná data. To jsou údaje v kódu, ze kterých vyhledávač pozná firmu, adresu a služby.</li></ul>"))
+            + block("Proč nejdřív zjistit, co lidé hledají", nb("<p>Firmy o sobě píšou jinak, než jak je hledají zákazníci. Vy máte na webu „komplexní řešení vytápění“ a zákazník napíše „servis kotle Kolín“. Když ta slova na webu nejsou, nemá vás Google podle čeho ukázat.</p><p>Tenhle web jsem dělal stejně. Prošel jsem přes dva tisíce hledaných výrazů z Googlu a Seznamu a podle nich rozhodl, které stránky má smysl napsat.</p>"))
+            + block("Google, Seznam a ChatGPT", nb("<p>Čím dál víc lidí se místo hledání zeptá umělé inteligence. Ta si odpověď skládá z webů, které umí přečíst. Pomáhá jí to samé co Googlu: jasně napsané, co děláte, kde a pro koho, a odpovědi na otázky, které lidé mají.</p><p>U místních firem je stejně důležitý profil na Googlu a zápis na Firmy.cz. S obojím vám poradím.</p>"))
+            + block("Co nedělám", nb("<p>Nekupuju odkazy, nepíšu stovky stránek pro každou vesnici a necpu do textu desetkrát stejné slovo. Google to bere jako spam a web za to může z výsledků zmizet.</p>"))
+            + block("Další služby", more_services(path), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "SEO optimalizace webu", desc, "Optimalizace pro vyhledávače"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="SEO optimalizace webu pro firmy a živnostníky | Tadeáš Ujváry", desc=desc,
+                           h1="Udělám vám SEO optimalizaci webu",
+                           lede="Web máte, ale přes Google na něj nikdo nechodí? Podívám se proč a spravím, co se spravit dá.",
+                           crumbs=[("SEO optimalizace", path)], body=body, schema=schema, nav="/tvorba-webu")))
+
+    # 11. sprava webu
+    path = "/sprava-webu"
+    faq = [
+        ("Vezmete si i web, který jste nedělal?", "Záleží, na čem běží. Pošlete mi adresu, mrknu na to a řeknu vám, jestli ho převezmu, nebo jestli se vyplatí spíš nový."),
+        ("Kolik správa webu stojí?", "Podle toho, jak často se na webu něco mění. Zavolejte mi a domluvíme se. Cenu znáte dopředu."),
+        ("Můžu si web upravovat sám?", "Ano. Na věci, které měníte pořád, vám udělám administraci. Na mě pak zbude jen to větší."),
+        ("Nevím, kde mám doménu ani hesla. Co s tím?", "To se stává často. U domény .cz se na nic.cz dá zjistit, u koho je zaregistrovaná, a odtud se pokračuje. Co všechno máte mít u sebe, je v článku <a href=\"/blog/domena-a-hosting\">Doména a hosting</a>."),
+    ]
+    desc = "Správa a údržba webových stránek. Úpravy textů a fotek, stěhování na jiný hosting, doména a měření návštěvnosti. Řešíte to přímo se mnou."
+    body = (block("O co se postarám", nb("<ul><li>Změním texty, fotky, ceny nebo otevírací dobu.</li><li>Přidám novou stránku nebo referenci.</li><li>Přestěhuju web na jiný hosting a pohlídám přitom e-maily.</li><li>Nastavím doménu a přesměrování.</li><li>Nasadím měření návštěvnosti bez cookies, takže nepotřebujete lištu se souhlasem.</li><li>Opravím, co se rozbilo.</li></ul>"))
+            + block("Jak to funguje", nb("<p>Napíšete mi, co chcete změnit, klidně jednou větou do mailu. Do 24 hodin se vám ozvu. Nemusíte zakládat žádný tiket ani vysvětlovat pokaždé někomu jinému, o jaký web jde.</p>"))
+            + block("Stěhování webu pro ATP HEAT", nb("<p>Firmě ATP HEAT jsem přestěhoval web na nový hosting, zkontroloval zabezpečení a převedl ho na aktuální PHP. Jednatel k tomu napsal:</p>") + "<figure class=\"quote\"><blockquote><p>„Odezvu webu zkrátil z přibližně 2 sekund na necelou desetinu. Celý přesun proběhl bez výpadku webu i pošty. Oceňuji, že každý krok srozumitelně vysvětlil, hlídal bezpečnost přístupů a na závěr předal přehlednou dokumentaci. Spolupráci můžu doporučit.“</p></blockquote><figcaption><span><b>Tomáš Prantl</b>, jednatel, ATP HEAT s.r.o.</span></figcaption></figure>")
+            + block("Všechno zůstává vaše", nb("<p>Doména je napsaná na vás a přístupy máte u sebe. Když budete chtít jít jinam, dám vám soubory webu a předám je tomu, kdo to po mně převezme.</p>"))
+            + block("Další služby", more_services(path), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Správa webových stránek", desc, "Správa a údržba webu"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Správa webových stránek a údržba webu | Tadeáš Ujváry", desc=desc,
+                           h1="Postarám se vám o web",
+                           lede="Potřebujete na webu něco změnit a ten, kdo ho dělal, nebere telefon? Napište mi, co má být jinak.",
+                           crumbs=[("Správa webu", path)], body=body, schema=schema, nav="/tvorba-webu")))
+
+    # 12. stavebni denik
+    path = "/stavebni-denik"
+    faq = [
+        ("Může být stavební deník elektronický?", "Ano, stavební zákon s tím počítá. U nadlimitních veřejných zakázek na stavební práce je elektronický dokonce povinný. Jinde si můžete vybrat."),
+        ("Co musí deník obsahovat?", "Údaje o stavbě a každý den kdo na ní byl, jaké bylo počasí, co se udělalo a co se přivezlo. Celý seznam je v článku <a href=\"/blog/stavebni-denik-co-musi-obsahovat\">Co musí obsahovat stavební deník</a>."),
+        ("Jak se řeší podpisy a razítka?", "Záleží na stavbě. Vyhláška chce, aby bylo u elektronického deníku jasné, kdo zápis udělal. Než začnete, domluvte se se stavbyvedoucím a dozorem, co budou chtít, a podle toho to nastavíme."),
+        ("Musím si něco instalovat?", "Ne. Otevřete ho v telefonu nebo v počítači a na plochu si ho přidáte jako každou jinou aplikaci."),
+        ("Co když chci jen vyplnit formulář?", "Na jednu malou stavbu vám stačí papír. <a href=\"/blog/stavebni-denik-vzor-ke-stazeni\">Vzor v PDF a Excelu</a> si můžete stáhnout zdarma. Aplikaci si pořiďte, když máte staveb víc nebo když fotky hledáte ve WhatsAppu."),
+    ]
+    desc = "Elektronický stavební deník na míru pro stavební firmy a živnostníky. Denní záznamy, fotky, víc staveb najednou a export do PDF. V telefonu i v počítači."
+    body = (block("Co v něm je", nb("<ul><li>Víc staveb vedle sebe, každá se svojí adresou a kontakty.</li><li>Denní záznam s fotkami, který vyplníte rovnou na stavbě.</li><li>Zamknutí záznamu, aby se v něm už nedalo nic měnit.</li><li>Náklady po dnech a součet za měsíc.</li><li>PDF za jeden měsíc nebo za celou stavbu.</li></ul><p>Tohle je základ. Zbytek uděláme podle toho, jak pracujete vy.</p>"))
+            + block("Už jsem ho dělal", nb("<p>Stavební deník byla moje úplně první zakázka. Klient se mi ozval na příspěvek na Facebooku, že chce psát deník v telefonu místo na papír. Teď ho umím udělat i vám, s vaším logem a s políčky, která potřebujete.</p>"))
+            + block("Proč ne na papír", nb("<p>Papír funguje, dokud nezmokne nebo nezůstane v autě. A když po roce potřebujete dokázat, co se ten den dělalo, hledáte v sešitě jednu stránku a k ní fotky v telefonu.</p><p>V aplikaci je fotka u dne, kdy jste ji vyfotili. Vyberete měsíc a máte z něj PDF.</p>"))
+            + block("Hotová aplikace, nebo na míru?", nb("<p>Hotových stavebních deníků je na trhu víc a platí se u nich většinou měsíčně. Když vám některý sedne, vezměte si ho.</p><p>Vlastní dává smysl, když chcete mít v jedné aplikaci i další věci, třeba nabídky, hodiny lidí nebo sklad. O tom je stránka <a href=\"/aplikace-na-miru\">Aplikace na míru</a>.</p>"))
+            + block("Další služby", more_services(path), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Elektronický stavební deník na míru", desc, "Vývoj softwaru na míru"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Elektronický stavební deník online, na míru vaší firmě | Tadeáš Ujváry", desc=desc,
+                           h1="Vytvořím vám elektronický stavební deník",
+                           lede="Zápis ze stavby uděláte v telefonu, přidáte fotky a na konci měsíce si stáhnete PDF. Bez sešitu a bez hledání.",
+                           crumbs=[("Stavební deník", path)], body=body, schema=schema, nav="/tvorba-webu")))
+
+    # 13. webdesign
+    path = "/webdesign"
+    faq = [
+        ("Kolik stojí grafický návrh webu?", "Návrh webu, který pro vás budu dělat, je zdarma. Platit začnete, až když se vám líbí."),
+        ("Uděláte jen návrh bez programování?", "Zavolejte mi a domluvíme se. Většinou dělám obojí, protože návrh a hotový web pak vypadají stejně."),
+        ("Co když se mi návrh nebude líbit?", "Řeknete mi, co vám na něm vadí, a předělám ho. Nejvíc pomůže, když pošlete dva nebo tři weby, které se vám líbí."),
+        ("Používáte šablony?", "Ne. Každý web kreslím zvlášť, takže nebudete mít stejný jako firma z vedlejší ulice."),
+        ("Potřebuju mít logo?", "Nemusíte. Když ho máte, pošlete ho nejlíp jako SVG nebo PDF. Když ne, napíšu název firmy pěkným písmem."),
+    ]
+    desc = "Webdesign a grafický návrh webových stránek pro firmy a živnostníky. Návrh pro mobil i počítač kreslím ve Figmě, bez šablon a zdarma."
+    body = (block("Co dostanete", nb("<p>Obrázek toho, jak bude váš web vypadat, na mobilu i na počítači. S vašimi texty a fotkami, ne s latinou a lidmi z fotobanky. Kreslím ho ve Figmě a pošlu vám odkaz, který otevřete v prohlížeči.</p>"))
+            + block("Jak poznám, že je dobrý", nb("<ul><li>Do pár vteřin je jasné, co firma dělá.</li><li>Telefon nebo tlačítko je vidět bez hledání.</li><li>Text se dá přečíst i na mobilu venku na slunci.</li><li>Poznáte z něj obor. Web truhláře nemá vypadat jako web banky.</li><li>Nic nebliká a neskáče jen proto, že to jde.</li></ul>"))
+            + block("Jak návrh vzniká", nb("<ol><li>Řeknete mi, co děláte a kdo u vás nakupuje.</li><li>Podívám se, jak vypadají weby ostatních ve vašem oboru, abyste nevypadali stejně.</li><li>Nakreslím úvodní stránku a pošlu vám ji.</li><li>Doladíme barvy, písmo a pořadí.</li><li>Když se vám líbí, naprogramuju ji.</li></ol>"))
+            + block("Moderní neznamená přeplácaný", nb("<p>Trendy se mění každý rok a web má vydržet déle. Držím se toho, co nezestárne: čitelné písmo, dvě nebo tři barvy, dobré fotky a dost místa kolem.</p>"))
+            + block("Weby, které jsem navrhl", ref_cards(["extreme-line", "kolotoce-janecek", "ms-vrchlickeho"]) + '<p style="margin-top:28px"><a class="ul" href="/reference/">Všechny reference</a></p>', "")
+            + block("Další služby", more_services(path), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Webdesign a grafický návrh webu", desc, "Webdesign"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Webdesign a grafický návrh webu | Tadeáš Ujváry", desc=desc,
+                           h1="Navrhnu vám web, který bude vypadat jako vaše firma",
+                           lede="Nejdřív uvidíte, jak bude web vypadat. Teprve když se vám líbí, začnu ho programovat.",
+                           crumbs=[("Webdesign", path)], body=body, schema=schema, nav="/tvorba-webu",
+                           hero_img="work-extremeline.jpg")))
+
+    # 14. rezervacni system
+    path = "/rezervacni-system"
+    faq = [
+        ("Není lepší hotový systém?", "Často je. Když prodáváte čas po hodinách, hotový vám nejspíš bude stačit. Jak to poznat, je v článku <a href=\"/blog/rezervacni-system-na-web\">Rezervační systém: hotový, nebo na míru?</a>"),
+        ("Dá se přidat na web, který už mám?", "Většinou ano. Pošlete mi adresu a podívám se."),
+        ("Půjde brát zálohu předem?", "Ano, dá se napojit platební brána. Účet u ní si zakládáte vy, takže peníze chodí rovnou vám."),
+        ("Co když zákazník zavolá?", "Zapíšete ho do kalendáře sami a termín se na webu hned zavře."),
+        ("Kolik to stojí?", "Podle toho, co má umět. Zavoláme si a pošlu vám nabídku s pevnou cenou."),
+    ]
+    desc = "Rezervační systém na míru pro váš web. Zákazník si vybere termín sám, vám přijde zpráva a kalendář se hned upraví. Funguje na mobilu i v počítači."
+    body = (block("Jak to bude fungovat", nb("<ol><li>Zákazník na webu vybere službu a volný termín.</li><li>Vyplní jméno a telefon. Nic víc, pokud to nepotřebujete.</li><li>Vám přijde zpráva a termín se zapíše do kalendáře.</li><li>Zákazník dostane potvrzení a den předem připomínku.</li></ol>"))
+            + block("Pro koho se hodí", nb("<ul><li>Salony, kadeřnictví, masáže a pedikúra.</li><li>Autoservis a pneuservis.</li><li>Půjčovna strojů, vozíků nebo nafukovacích hradů.</li><li>Penzion, sportoviště nebo učebna.</li><li>Kurzy a prohlídky s omezeným počtem míst.</li></ul>"))
+            + block("Kdy dává vlastní systém smysl", nb("<p>Když se vaše rezervace nevejdou do hotového programu. Půjčujete třeba stroj na tři dny i s dopravou a cena závisí na vzdálenosti. Nebo má z rezervace rovnou vzniknout zakázka a faktura.</p><p>Taky když vás nebaví platit každý měsíc za funkce, které nepoužíváte.</p>"))
+            + block("Co se dá přidat", nb("<ul><li>Víc lidí nebo poboček, každý se svým kalendářem.</li><li>Synchronizace s Google kalendářem.</li><li>Záloha nebo platba předem.</li><li>Zrušení a přesun termínu bez volání.</li><li>Přehled zákazníků a toho, co u vás už měli.</li></ul><p>Začneme tím nejnutnějším a zbytek přidáme, až bude potřeba.</p>"))
+            + block("V čem to dělám", nb("<p>Je to <a href=\"/aplikace-na-miru\">webová aplikace</a> v Next.js, data jsou v Supabase a zprávy posílám přes <a href=\"/automatizace\">n8n</a>. Zákazník nic neinstaluje.</p>"))
+            + block("Další služby", more_services(path), "")
+            + block("Časté otázky", faq_html(faq), ""))
+    schema = [service_schema(path, "Rezervační systém na míru", desc, "Vývoj softwaru na míru"), faq_schema(faq, SITE + path)]
+    out.append((path, page(path=path, title="Rezervační systém na web na míru | Tadeáš Ujváry", desc=desc,
+                           h1="Vytvořím vám rezervační systém na míru",
+                           lede="Zákazník si vybere termín na webu, třeba v jedenáct večer. Vy se to dozvíte ráno a nemuseli jste zvednout telefon.",
+                           crumbs=[("Rezervační systém", path)], body=body, schema=schema, nav="/tvorba-webu")))
     return [(p, doc, UPDATED[p]) for p, doc in out]
 
 # ---------------------------------------------------------------- blog
@@ -661,8 +838,8 @@ ARTICLES = {
         ],
     },
     "co-ovlivnuje-cenu-webu": {
-        "nav": "Co ovlivňuje cenu webu", "date": "2026-12-10", "updated": "2026-12-17",
-        "title": "Co ovlivňuje cenu webu na míru",
+        "nav": "Kolik stojí webové stránky", "date": "2026-12-10", "updated": "2026-12-25",
+        "title": "Kolik stojí webové stránky a co ovlivňuje jejich cenu",
         "desc": "Proč jeden web stojí víc než druhý: počet stránek, texty, administrace, jazyky a napojení na další programy. A co napsat, abyste dostali přesnou cenu.",
         "lede": "Na webu ceník nemám, protože dva stejné weby jsem ještě nedělal. Můžu vám ale říct, za co se platí.",
         "body": [
@@ -702,12 +879,13 @@ ARTICLES = {
         ],
     },
     "stavebnice-nebo-web-na-miru": {
-        "nav": "Webnode, Wix, nebo web na míru?", "date": "2026-12-12", "updated": "2026-12-17",
+        "nav": "Webnode, Wix, nebo web na míru?", "date": "2026-12-12", "updated": "2026-12-25",
         "title": "Webnode, Wix, nebo web na míru? Kdy stačí stavebnice",
         "desc": "Kdy firmě stačí Webnode nebo Wix a kdy už je lepší web na míru. Co stavebnice stojí, co neumí a jak z ní přejít jinam.",
         "lede": "Web na Webnode nebo Wixu zvládnete za odpoledne sami. Někomu to bude stačit roky, jiný na tom po čase narazí.",
         "body": [
             ("Komu stačí", "<p>Když začínáte, nemáte peníze nazbyt a potřebujete na internet dát telefon a otevírací dobu. Je to rychlé, levné a moc se toho nedá pokazit. Na první rok bych se toho nebál.</p>"),
+            ("A co web úplně zdarma?", "<p>Jde to. Počítejte ale s adresou typu vasefirma.webnode.cz a s reklamou stavebnice na stránce. Na vyzkoušení dobré, na vizitku bych to nedal. Vlastní doménu si kupte i k takovému webu, později si ji vezmete s sebou.</p>"),
             ("Kde to začne vadit", "<p>Vlastní doména a web bez reklam bývají až v placeném tarifu a ten platíte pořád. Za pár let vás to může vyjít podobně jako web na míru.</p><p>Vzhled si vybíráte z hotových šablon a moc s nimi nepohnete. Web bývá na mobilu pomalejší, protože se načítají i funkce, které nepoužíváte.</p><p>A hlavně si ho obvykle nemůžete odnést. Když chcete od stavebnice odejít, děláte web znovu.</p>"),
             ("Co je jinak u webu na míru", "<p>Zaplatíte víc na začátku, provoz pak bývá levný. Web se dělá podle toho, co u vás lidé hledají, a kód i doména jsou vaše, takže ho může převzít kdokoliv jiný.</p><p>Nevýhoda je, že na větší změny potřebujete programátora.</p>"),
             ("Příklad ze Sokolova", "<p>Mateřská škola Sokolov, Vrchlického 80 měla web na Webnode. Všechno na něm bylo, jen se to špatně hledalo. Na novém mají rodiče jídelníček, akce a zápis hned na úvodu a školka si obsah mění sama. <a href=\"/reference/ms-vrchlickeho\">Víc o webu školky</a></p>"),
@@ -729,7 +907,7 @@ ARTICLES = {
             ("6. Doména a hesla", "<p>Zjistěte, kde máte doménu zaregistrovanou a na koho je napsaná. Když už nějaký web máte, budeme potřebovat přístup i k němu. Proč je to důležité, píšu v článku <a href=\"/blog/domena-a-hosting\">Doména a hosting: co si pohlídat</a>.</p>"),
             ("7. Weby, které se vám líbí", "<p>Pošlete dva nebo tři odkazy a ke každému napište, co se vám na něm líbí. Nemusí být z vašeho oboru.</p>"),
             ("8. Kdo bude web upravovat", "<p>Jestli se na něm bude pořád něco měnit, vyplatí se administrace. Jestli jednou za rok, stačí mi napsat a změním to.</p>"),
-            ("Když nemáte nic", "<p>Zavolejte mi. Projdeme to po telefonu a zbytek doplníme časem. Co hýbe s cenou, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Co ovlivňuje cenu webu</a>.</p>"),
+            ("Když nemáte nic", "<p>Zavolejte mi. Projdeme to po telefonu a zbytek doplníme časem. Co hýbe s cenou, je v článku <a href=\"/blog/co-ovlivnuje-cenu-webu\">Kolik stojí webové stránky</a>.</p>"),
         ],
     },
     "domena-a-hosting": {
@@ -759,6 +937,205 @@ ARTICLES = {
             ("Co weby zpomaluje", "<p>Nejčastěji fotky. Z foťáku nebo telefonu mají několik megabajtů a někdo je na web nahraje tak, jak jsou.</p><p>Potom pluginy, chatovací okna, sledovací kódy a vložené mapy. Každá z těch věcí něco stahuje, i když ji nikdo nepoužije. A někdy je prostě pomalý hosting.</p>"),
             ("Co s tím", "<p>Začněte fotkami, zmenšete je a uložte třeba jako WebP. Pak vyhoďte pluginy a skripty, které nepoužíváte. Mapu nebo video nechte načíst, až když k nim člověk dojde.</p><p>U starého webu s těžkou šablonou to ale pomůže jen trochu a vyplatí se spíš udělat ho znovu.</p>"),
             ("U mých webů", "<p>Píšu je ručně, takže v nich nic navíc není. Fotky zmenšuju a písma ukládám přímo na web. Proč nepoužívám WordPress, jsem napsal v článku <a href=\"/blog/web-na-miru-nebo-wordpress\">Web na míru, nebo WordPress?</a></p>"),
+        ],
+    },
+    "co-je-seo": {
+        "nav": "Co je SEO", "date": "2026-12-25",
+        "title": "Co je SEO a k čemu je dobré malé firmě",
+        "desc": "Co je SEO, z čeho se skládá a co z toho má malá firma. Bez odborných slov, s příkladem a s tím, co už podle Googlu nefunguje.",
+        "lede": "SEO je zkratka z angličtiny a znamená úpravy webu, díky kterým vás lidé najdou ve vyhledávači. Bez toho, abyste za každé kliknutí platili.",
+        "body": [
+            ("Jak to vypadá v praxi", "<p>Někomu v Kolíně přestane topit kotel. Do Googlu napíše „servis kotle Kolín“ a zavolá jednomu z prvních webů, které uvidí. SEO je práce na tom, abyste mezi nimi byli.</p>"),
+            ("Z čeho se skládá", "<p><strong>Obsah.</strong> Na webu musí být napsané, co děláte a kde. Slovy, která používají zákazníci.</p><p><strong>Technika.</strong> Web se musí rychle načíst, fungovat na mobilu a vyhledávač ho musí umět projít.</p><p><strong>Co o vás říkají jiní.</strong> Odkazy z jiných webů, recenze, profil na Googlu a zápis na Firmy.cz.</p>"),
+            ("SEO, nebo reklama?", "<p>Reklama v Googlu nebo na Seznamu funguje hned, ale jakmile ji přestanete platit, zmizíte. SEO trvá déle a zůstává.</p><p>Jedno druhé neovlivňuje. Když si zaplatíte reklamu, v běžných výsledcích vás to neposune. Když potřebujete zákazníky zítra, začněte reklamou a SEO dělejte vedle ní.</p>"),
+            ("Co už nefunguje", "<ul><li>Značka „keywords“ v kódu. Google ji vůbec nepoužívá.</li><li>Opakovat pořád stejné slovo. Google to má mezi zakázanými praktikami.</li><li>Kupovat doménu jen proto, že je v ní hledané slovo. Vliv to má skoro nulový.</li><li>Psát text na určitý počet slov. Žádné kouzelné číslo není.</li><li>Vyrobit stovky skoro stejných stránek, každou pro jiné město.</li></ul><p>Tohle všechno píše Google ve <a href=\"https://developers.google.com/search/docs/fundamentals/seo-starter-guide\" target=\"_blank\" rel=\"noopener\">svém průvodci SEO</a>.</p>"),
+            ("Jak dlouho to trvá", "<p>Něco se projeví za pár dní, něco za měsíce. Na „instalatér“ se nový web nahoru hned nedostane. Na „výměna bojleru Sokolov“ to jde mnohem dřív, protože to má na webu napsané málokdo.</p>"),
+            ("Kde začít", "<ol><li>Napište si pět věcí, které by zákazník zadal do Googlu, když vás potřebuje.</li><li>Podívejte se, jestli jsou na vašem webu.</li><li>Doplňte je do nadpisů a do textu, normální větou.</li><li>Vyplňte profil na Googlu a Firmy.cz.</li></ol><p>Jak si web zkontrolovat podrobněji, je v článku <a href=\"/blog/seo-analyza-webu-zdarma\">SEO analýza webu zdarma</a>. A když na to nemáte čas, podívejte se, <a href=\"/seo-optimalizace\">jak SEO dělám já</a>.</p>"),
+        ],
+        "faq": [
+            ("Co znamená zkratka SEO?", "Search Engine Optimization, česky optimalizace pro vyhledávače."),
+            ("Je SEO zdarma?", "Za umístění v běžných výsledcích se Googlu ani Seznamu neplatí. Stojí to čas, váš nebo toho, komu za to zaplatíte."),
+            ("Může mi někdo zaručit první místo?", "Ne. Google sám píše, že první místo nikdo zaručit nemůže."),
+        ],
+    },
+    "seo-analyza-webu-zdarma": {
+        "nav": "SEO analýza webu zdarma", "date": "2026-12-25",
+        "title": "SEO analýza webu zdarma: 8 věcí, které zkontrolujete sami",
+        "desc": "Jak si sami a zdarma zkontrolovat SEO webu. Osm kroků od hledání v Googlu po Search Console, nic se neinstaluje.",
+        "lede": "Placený nástroj na to nepotřebujete. Stačí prohlížeč, mobil a zhruba hodina času.",
+        "body": [
+            ("1. Zná vás Google?", "<p>Napište do Googlu <strong>site:vasefirma.cz</strong>, místo vasefirma.cz dejte svoji adresu. Uvidíte stránky, které o vás Google má. Když se neukáže nic, čtěte <a href=\"/blog/jak-dostat-web-do-googlu-a-seznamu\">Jak dostat web do Googlu a na Seznam</a>.</p>"),
+            ("2. Co je vidět ve výsledcích", "<p>U každé stránky je modrý nadpis a pod ním popisek. Je z nich jasné, co děláte a kde? Když je tam „Úvod“ nebo „Home“, máte první věc na opravu.</p>"),
+            ("3. Má každá služba svoje místo?", "<p>Projděte menu. Když máte deset služeb v jednom odstavci, Google neví, kterou má ukázat. Ty důležité si zaslouží vlastní stránku s vlastním nadpisem.</p>"),
+            ("4. Jsou tam slova, která lidé hledají?", "<p>Začněte svoji službu psát do Googlu a sledujte, co vám napovídá. To jsou věci, které lidé opravdu hledají. Pak se podívejte, jestli je máte na webu.</p>"),
+            ("5. Rychlost", "<p>Vložte adresu do pagespeed.web.dev a dívejte se na výsledek pro mobil. Co ta čísla znamenají, píšu v článku <a href=\"/blog/rychlost-webu\">Rychlost webu: jak ji změřit</a>.</p>"),
+            ("6. Mobil", "<p>Otevřete web v telefonu a zkuste si sami zavolat. Kolikrát jste museli klepnout? Nejlepší odpověď je jednou.</p>"),
+            ("7. Google Search Console", "<p>Tady uvidíte, na jaká slova vás Google ukazuje, kolikrát, kolik lidí kliklo a na kolikátém místě průměrně jste. Je to přímo od Googlu a neplatí se za to.</p><p>Nejzajímavější jsou slova, u kterých se často ukazujete, ale nikdo nekliká. Tam obvykle stačí přepsat nadpis nebo popisek.</p>"),
+            ("8. Seznam a mapy", "<p>Najděte se na Seznamu, na Mapy.com, na Firmy.cz a v mapách Googlu. Sedí všude telefon, adresa a otevírací doba? Když ne, opravte to dřív než cokoliv na webu.</p>"),
+            ("Pozor na automatické testy", "<p>Na internetu najdete spoustu SEO testů, které vám dají známku ze sta. Berte je s rezervou. Často strhávají body za věci, na kterých nezáleží, a nepoznají, že na webu chybí to, co lidé hledají.</p>"),
+            ("Co s výsledkem", "<p>Opravujte odshora. Nejdřív to, kvůli čemu vás Google vůbec nevidí, potom nadpisy a texty a rychlost až nakonec. Když si nebudete vědět rady, pošlete mi adresu webu. Víc je na stránce <a href=\"/seo-optimalizace\">SEO optimalizace webu</a>.</p>"),
+        ],
+        "faq": [
+            ('Jak často web kontrolovat?', 'Po spuštění za měsíc, pak stačí dvakrát do roka. A vždycky po větší změně na webu.'),
+            ('Stačí SEO test zdarma z internetu?', 'Na hrubé chyby ano. Nepozná ale, jestli na webu máte to, co lidé hledají.'),
+        ],
+    },
+    "jak-vytvorit-webove-stranky": {
+        "nav": "Jak vytvořit webové stránky", "date": "2026-12-25",
+        "title": "Jak vytvořit webové stránky: tři cesty a kdy se která hodí",
+        "desc": "Jak si vytvořit webové stránky: sám ve stavebnici, na WordPressu, nebo si je nechat udělat. Co která cesta obnáší a postup krok za krokem.",
+        "lede": "Web si dneska zvládne udělat skoro každý. Otázka je spíš, kolik času do toho chcete dát a co má web umět.",
+        "body": [
+            ("Tři možnosti", "<p><strong>Stavebnice</strong>, třeba Webnode nebo Wix. Vyberete šablonu, přepíšete texty a za odpoledne máte hotovo. Nejde v ní ale udělat všechno a obvykle si ji nemůžete odnést jinam.</p><p><strong>WordPress.</strong> Umí toho víc, zabere víc času a musí se pravidelně aktualizovat.</p><p><strong>Nechat si web udělat.</strong> Zaplatíte víc na začátku a o techniku se nestaráte.</p>"),
+            ("Postup, když si ho děláte sami", "<ol><li>Napište si jednou větou, k čemu web je. Třeba „aby mi lidé z okolí volali kvůli malování“.</li><li>Kupte si doménu a napište ji na sebe, ne na kamaráda.</li><li>Sepište texty dřív, než začnete klikat. Co děláte, kde, pro koho a kontakt.</li><li>Vyfoťte vlastní práci.</li><li>Vyberte jednoduchou šablonu a dejte telefon nahoru.</li><li>Otevřete web na mobilu a zkuste si z něj zavolat.</li><li>Přihlaste ho do Googlu a na Seznam.</li></ol>"),
+            ("Na čem lidé nejčastěji skončí", "<p>Na textech. Šablona je vybraná za deset minut a pak se tři týdny kouká na prázdný odstavec „O nás“. Proto je pište jako první. Co všechno si připravit, je v článku <a href=\"/blog/co-pripravit-pred-tvorbou-webu\">Co si připravit, než si objednáte web</a>, a platí to, i když si web děláte sami.</p>"),
+            ("A co umělá inteligence?", "<p>Dneska vám web vyrobí i AI. Na první nástřel dobré. Zkontrolujte si ale každou větu, protože si ráda vymyslí roky praxe, počet zákazníků i recenze. A ty na webu mít nesmíte, když nejsou pravda.</p>"),
+            ("Kdy si zdarma vystačíte", "<p>Když web potřebujete na vyzkoušení, pro spolek nebo na jednu akci. Pro firmu bych zaplatil aspoň vlastní doménu. Rozdíl mezi stavebnicí a webem na míru rozebírám v článku <a href=\"/blog/stavebnice-nebo-web-na-miru\">Webnode, Wix, nebo web na míru?</a></p>"),
+            ("Kdy si říct o pomoc", "<p>Když vám web má nosit zákazníky, nemáte na něj čas nebo už jste to dvakrát zkoušeli a nedodělali. Udělám vám <a href=\"/jednoduchy-web\">jednoduchý web na jednu stránku</a> i <a href=\"/tvorba-webu\">větší web na míru</a>. Návrh je zdarma.</p>"),
+        ],
+        "faq": [
+            ('Jde vytvořit web zdarma?', 'Jde, ve stavebnici. Budete mít ale adresu s názvem stavebnice a na stránce její reklamu.'),
+            ('Musím umět programovat?', 'Na stavebnici ne, na WordPress taky ne. Hodí se ale trpělivost.'),
+            ('Jak dlouho to trvá?', 'Jednoduchý web ve stavebnici zvládnete za odpoledne, když máte připravené texty a fotky.'),
+        ],
+    },
+    "stavebni-denik-co-musi-obsahovat": {
+        "nav": "Co musí obsahovat stavební deník", "date": "2026-12-25",
+        "title": "Stavební deník: co musí obsahovat a kdo ho vede",
+        "desc": "Kdy je stavební deník povinný, kdo ho vede, co se píše každý den a jak dlouho se schovává. Podle stavebního zákona a s vzorem denního záznamu.",
+        "lede": "Přehled podle stavebního zákona č. 283/2021 Sb. a vyhlášky č. 131/2024 Sb. Nejsem právník, takže u konkrétní stavby se radši zeptejte stavebního úřadu.",
+        "body": [
+            ("Kdy musíte deník vést", "<p>U každé stavby, která potřebuje povolení podle stavebního zákona. Platí to i pro odstranění stavby. Deník se vede česky.</p><p>U jednoduchých staveb stačí jednoduchý záznam o stavbě. Výjimkou jsou jednoduché stavby pro bydlení a rodinnou rekreaci, u těch se vede normální deník. Rodinného domu se to tedy týká taky.</p>"),
+            ("Kdo ho vede", "<p>Zhotovitel, tedy obvykle stavební firma. Když stavíte svépomocí, jste to vy.</p><p>Psát do něj může i stavebník, stavbyvedoucí, stavební dozor, projektant s dozorem, koordinátor bezpečnosti práce nebo úředník při kontrole.</p>"),
+            ("Co je na začátku", "<ul><li>Název stavby podle povolení, datum a číslo jednací.</li><li>Místo stavby.</li><li>Zhotovitel, stavebník, projektant a poddodavatelé.</li><li>Kdo stavbu vede a kdo dělá dozor.</li><li>Kdo další smí do deníku psát.</li><li>Projektová dokumentace a její změny.</li><li>Seznam smluv, povolení a protokolů.</li></ul>"),
+            ("Co se píše každý den", "<ul><li>Jména lidí, kteří na stavbě pracovali.</li><li>Počasí, teplota a stav staveniště.</li><li>Co se udělalo a kolik.</li><li>Jaký materiál a stroje přijely a kam přišly.</li><li>Jaká technika se používala.</li><li>Opatření proti prachu a pro zajištění přístupnosti.</li></ul><p>Zapisuje se tentýž den, nejpozději následující. U technicky jednoduchých staveb může stavební úřad dovolit zápis jednou za pracovní týden.</p>"),
+            ("Vzor denního záznamu", "<p>Úterý 9. 6., jasno, ráno 13 °C, odpoledne 23 °C. Na stavbě J. Novák, P. Dvořák a M. Černý, 7:00 až 16:30. Vyzděno obvodové zdivo 1. NP, severní strana, 18 m². Dodáno 6 palet cihel, uloženo na zpevněné ploše u vjezdu. Míchačka 5 hodin. Staveniště uklizeno, vjezd kropen.</p><p>Jména i čísla jsou vymyšlená, jde o to, jak konkrétní má zápis být.</p>"),
+            ("Co zapsat, když se to stane", "<p>Předání staveniště, přerušení prací, nástup poddodavatele, školení bezpečnosti, zkoušky a měření, změny proti projektu, vícepráce, škody a úrazy. A hlavně souhlas se zakrytím prací, tedy výztuž před betonáží nebo potrubí, než ho zasypete. Potom už to nikdo nezkontroluje.</p>"),
+            ("Prázdný formulář", "<p>Titulní list a denní záznam k vytištění máte v článku <a href=\"/blog/stavebni-denik-vzor-ke-stazeni\">Stavební deník: vzor ke stažení</a>.</p>"),
+            ("Papír, nebo telefon?", "<p>Můžete si vybrat. Povinně elektronicky se deník vede jen u nadlimitních veřejných zakázek na stavební práce. Stránky musí být číslované v obou případech a u elektronického musí být jasné, kdo zápis udělal.</p><p>Deník musí být na stavbě kdykoliv přístupný všem, kdo do něj smějí psát.</p>"),
+            ("Po dokončení stavby", "<p>Zhotovitel předá originál stavebníkovi. Elektronický deník předá v souboru, který se dá strojově přečíst, nebo mu k němu zajistí přístup na 10 let.</p><p>Vlastník stavby deník schovává 10 let od právní moci kolaudačního rozhodnutí. Když se kolaudace nedělá, počítá se to od dokončení.</p>"),
+            ("Co se mění v roce 2027", "<p>Od 1. ledna 2027 platí novela stavebního zákona. Vyhlášku, podle které je tenhle seznam, má nahradit nařízení vlády. Dokud nezačne platit, nejpozději do konce roku 2027, se postupuje podle té stávající.</p><p>Přesné znění najdete ve Sbírce zákonů: <a href=\"https://www.zakonyprolidi.cz/cs/2021-283\" target=\"_blank\" rel=\"noopener\">stavební zákon, § 166</a> a <a href=\"https://www.zakonyprolidi.cz/cs/2024-131\" target=\"_blank\" rel=\"noopener\">vyhláška 131/2024 Sb., příloha č. 12</a>.</p>"),
+            ("Deník v telefonu", "<p>Stavební deník jsem programoval jako svoji úplně první zakázku. Jestli nechcete nosit sešit, podívejte se, <a href=\"/stavebni-denik\">co elektronický stavební deník umí</a>.</p>"),
+        ],
+        "faq": [
+            ("Musím vést stavební deník u rodinného domu?", "Ano. Pro stavby na bydlení, které potřebují povolení, jednoduchý záznam nestačí."),
+            ("Kdo vede deník při stavbě svépomocí?", "Stavebník, tedy vy."),
+            ("Jak dlouho se stavební deník schovává?", "Vlastník stavby ho uchovává 10 let od právní moci kolaudačního rozhodnutí, nebo od dokončení, když se kolaudace nedělá."),
+            ("Co hrozí, když deník nevedu?", "Je to přestupek a podle stavebního zákona za něj může být pokuta až 400 000 Kč."),
+        ],
+    },
+    "rezervacni-system-na-web": {
+        "nav": "Rezervační systém na web", "date": "2026-12-25",
+        "title": "Rezervační systém na web: hotový, nebo na míru?",
+        "desc": "Kdy firmě stačí hotový rezervační systém a kdy se vyplatí vlastní. Na co se zeptat, než nějaký vyberete, a kdy ho vůbec nepotřebujete.",
+        "lede": "Kadeřnictví, masáže, autoservis nebo pronájem. Všude někdo zvedá telefon jen proto, aby řekl, že ve čtvrtek ve tři to nejde.",
+        "body": [
+            ("Potřebujete ho vůbec?", "<p>Když máte pět objednávek týdně, stačí telefon a kalendář. Rezervační systém se vyplatí, když vás volání zdržuje od práce, když lidé chtějí rezervovat večer nebo když se vám termíny pletou.</p>"),
+            ("Kdy stačí hotový", "<p>Když prodáváte čas po hodinách a máte jednoho nebo pár lidí. Hotových systémů je v Česku víc, většinou se platí měsíčně a na web se vkládají tlačítkem nebo okénkem. Spustíte ho za den.</p><p>Začněte tímhle, i kdybyste jednou chtěli vlastní. Aspoň zjistíte, co opravdu používáte.</p>"),
+            ("Kdy má smysl vlastní", "<ul><li>Rezervuje se něco, co se nevejde do hodin. Třeba stroj na tři dny i s dopravou.</li><li>Cena se počítá podle víc věcí najednou.</li><li>Rezervace má rovnou založit zakázku nebo fakturu.</li><li>Platíte za hotový systém každý měsíc a půlku věcí stejně děláte ručně.</li></ul><p>Takový <a href=\"/rezervacni-system\">rezervační systém na míru</a> vám udělám.</p>"),
+            ("Na co se zeptat, než nějaký vyberete", "<ul><li>Kolik bude stát, až přibudou další lidé nebo pobočka?</li><li>Posílá zákazníkovi připomínku? E-mailem, nebo i přes SMS?</li><li>Propojí se s kalendářem, který už používáte?</li><li>Jde vybírat záloha předem?</li><li>Dostanu z něj svoje zákazníky, když budu chtít odejít?</li><li>Funguje dobře na mobilu? Zkuste si to jako zákazník.</li></ul>"),
+            ("Třetí možnost: poptávka", "<p>Někdy stačí krátký formulář: co potřebujete, kdy by se vám to hodilo a telefon. Přijde vám zpráva do mobilu a termín potvrdíte jedním klepnutím. Je to jednodušší než systém a zákazník nemusí nikam volat. Tohle umím nastavit přes <a href=\"/automatizace\">automatizaci</a>.</p>"),
+            ("Jak to vložit na web", "<p>Tlačítko „Rezervovat“ patří nahoru vedle telefonu, ne až dolů do kontaktů. A telefon tam nechte. Vždycky bude někdo, kdo si radši zavolá.</p><p>Když nevíte, co z toho je pro vás, zavolejte mi a řekněte, jak se k vám lidé objednávají teď.</p>"),
+        ],
+        "faq": [
+            ('Dá se rezervační systém přidat na hotový web?', 'Většinou ano, tlačítkem nebo okénkem vloženým do stránky.'),
+            ('Stačí na rezervace Google kalendář?', 'Pro jednoho člověka s pár termíny někdy ano. Jakmile chcete vybírat zálohu nebo máte víc lidí, přestane stačit.'),
+        ],
+    },
+    "stavebni-denik-vzor-ke-stazeni": {
+        "nav": "Stavební deník: vzor ke stažení", "date": "2026-12-25",
+        "title": "Stavební deník: vzor ke stažení zdarma v PDF a Excelu",
+        "desc": "Prázdný stavební deník ke stažení zdarma. Titulní list a denní záznam v PDF k vytištění i v Excelu, podle vyhlášky 131/2024 Sb. Bez registrace.",
+        "lede": "Titulní list a denní záznam podle přílohy č. 12 k vyhlášce č. 131/2024 Sb. Stáhnete ho hned, bez registrace a bez e-mailu.",
+        "body": [
+            ("Ke stažení", "<ul><li><a href=\"/assets/ke-stazeni/stavebni-denik-vzor.pdf\" download>Stavební deník v PDF</a>, dvě strany A4 k vytištění.</li><li><a href=\"/assets/ke-stazeni/stavebni-denik-vzor.xlsx\" download>Stavební deník v Excelu</a>, údaje o stavbě a tabulka na 60 dní.</li></ul>"),
+            ("Jak ho použít", "<ol><li>První stranu vyplňte jednou, na začátku stavby.</li><li>Druhou vytiskněte tolikrát, kolik dní budete stavět.</li><li>Každý list očíslujte. Čísla stránek chce vyhláška, i když deník vedete v počítači.</li><li>Zapisujte tentýž den, nejpozději druhý.</li><li>Prázdná místa proškrtněte, ať do nich nejde nic dopsat.</li></ol>"),
+            ("Na co si dát pozor", "<p>Volné listy se snadno ztratí, dejte je do pevných desek. Na stavbě musí být deník přístupný každému, kdo do něj smí psát.</p><p>Stavbyvedoucí a další autorizované osoby dávají do deníku razítko a podpis. Nechte jim na to na titulním listu místo.</p><p>Tabulka v Excelu se dá kdykoliv přepsat, takže z ní nepoznáte, kdo co zapsal. Berte ji jako pomůcku a listy si tiskněte a podepisujte.</p>"),
+            ("Musím ho vůbec vést?", "<p>U staveb, které potřebují povolení, ano. U některých jednoduchých staveb stačí jednoduchý záznam o stavbě. Podrobně je to v článku <a href=\"/blog/stavebni-denik-co-musi-obsahovat\">Co musí obsahovat stavební deník</a>.</p><p>Nejsem právník. Když si nejste jistí, zavolejte na svůj stavební úřad.</p>"),
+            ("Když vás papír přestane bavit", "<p>Deník se dá psát i v telefonu. Fotky jsou rovnou u daného dne a na konci měsíce stáhnete PDF. Jak to vypadá, je na stránce <a href=\"/stavebni-denik\">Elektronický stavební deník</a>.</p>"),
+        ],
+        "faq": [
+            ("Je vzor opravdu zdarma?", "Ano. Bez registrace a můžete ho používat i ve firmě."),
+            ("Můžu si vzor upravit?", "Můžete. Excel si přepište, jak potřebujete, jen v něm nechte věci, které chce vyhláška."),
+            ("Platí vzor i v roce 2027?", "Vyhlášku má nahradit nařízení vlády. Dokud nezačne platit, nejpozději do konce roku 2027, postupuje se podle té stávající."),
+        ],
+    },
+    "kolik-stoji-seo": {
+        "nav": "Kolik stojí SEO", "date": "2026-12-25",
+        "title": "Kolik stojí SEO a jak si vybrat SEO specialistu",
+        "desc": "Za co se u SEO platí, jak se účtuje a na co se ptát SEO specialisty nebo agentury, než něco podepíšete. A podle čeho poznáte, že máte utéct.",
+        "lede": "Jedna firma vám řekne pár tisíc, druhá desetkrát tolik a obě tomu budou říkat SEO. Rozdíl je v tom, co za to uděláte vy a co oni.",
+        "body": [
+            ("Za co se platí", "<ul><li><strong>Kontrola webu.</strong> Někdo ho projde a sepíše, co je špatně.</li><li><strong>Klíčová slova.</strong> Zjistí, co lidé hledají, a rozdělí to na stránky.</li><li><strong>Technické opravy.</strong> Rychlost, mobil, chyby v kódu.</li><li><strong>Texty.</strong> Nové stránky a přepsání těch starých. Bývá to nejvíc práce.</li><li><strong>Odkazy a zmínky.</strong> Katalogy, partneři, články jinde.</li></ul>"),
+            ("Jednorázově, nebo každý měsíc?", "<p>Malé firmě s webem o pár stránkách často stačí udělat to jednou pořádně a pak se na čísla občas podívat. Měsíční platba dává smysl, když pořád vznikají nové texty nebo když máte velký e-shop.</p><p>Když platíte každý měsíc, chtějte každý měsíc vědět, co se za to udělalo. Stačí tři věty.</p>"),
+            ("Na co se zeptat", "<ul><li>Co přesně uděláte a co zbyde na mě?</li><li>Podle čeho poznáme, že to funguje, a kdy to asi bude?</li><li>Budu mít vlastní přístup do Search Console?</li><li>Můžu vidět, co jste dělali pro někoho jiného?</li><li>Zůstanou mi texty, když přestaneme spolupracovat?</li></ul>"),
+            ("Kdy utéct", "<ul><li>Slibuje první místo. To <a href=\"https://developers.google.com/search/docs/fundamentals/do-i-need-seo\" target=\"_blank\" rel=\"noopener\">podle Googlu</a> nikdo zaručit nemůže.</li><li>Tvrdí, že má u Googlu zvláštní vztahy.</li><li>Nechce říct, co na webu mění.</li><li>Nabízí stovky odkazů za pár korun.</li></ul>"),
+            ("Agentura, specialista, nebo sám?", "<p>Agentura se hodí na velký e-shop, kde je práce pro víc lidí. Menší firmě stačí jeden člověk, který tomu rozumí a umí na webu věci rovnou opravit.</p><p>A část zvládnete sami. Začněte <a href=\"/blog/seo-analyza-webu-zdarma\">SEO analýzou zdarma</a> a uvidíte, kolik toho zbývá.</p>"),
+            ("U mě", "<p>Ceník nemám, protože každý web je v jiném stavu. Pošlete mi adresu, podívám se a řeknu vám, co bych udělal a za kolik. Co všechno SEO obnáší, je na stránce <a href=\"/seo-optimalizace\">SEO optimalizace webu</a>.</p>"),
+        ],
+        "faq": [
+            ("Za jak dlouho se SEO vrátí?", "To předem poctivě neřekne nikdo. Záleží na oboru, na konkurenci a na tom, kolik pro vás znamená jedna zakázka."),
+            ("Co je levnější, SEO, nebo reklama?", "Reklama je rychlejší a platíte ji pořád. SEO trvá déle, ale když přestanete platit, stránky na webu zůstanou."),
+        ],
+    },
+    "klicova-slova": {
+        "nav": "Jak najít klíčová slova", "date": "2026-12-25",
+        "title": "Jak najít klíčová slova pro svůj web zdarma",
+        "desc": "Co je klíčové slovo a jak zdarma zjistit, co lidé hledají na Googlu a na Seznamu. Postup, kterým jsem prošel tisíce slov pro vlastní web.",
+        "lede": "Klíčové slovo je to, co člověk napíše do vyhledávače. Může to být i celá věta. Když víte, co vaši zákazníci píšou, víte, co má být na webu.",
+        "body": [
+            ("1. Začněte tím, co slyšíte", "<p>Vzpomeňte si na posledních deset telefonátů. Jak lidé popsali, co potřebují? Málokdo řekne „sanace vlhkého zdiva“. Řekne „mám mokrou zeď ve sklepě“. Napište si to přesně takhle.</p>"),
+            ("2. Našeptávač", "<p>Začněte psát do Googlu a dívejte se, co nabízí. Totéž udělejte na Seznamu. Je to zdarma a za deset minut máte dvacet nápadů.</p>"),
+            ("3. Seznam Sklik", "<p>Sklik je reklamní systém Seznamu a má v sobě Návrh klíčových slov. Zadáte slovo a dostanete stovky podobných i s tím, kolikrát měsíčně je lidé hledají. Potřebujete účet, reklamu si kupovat nemusíte.</p>"),
+            ("4. Plánovač klíčových slov od Googlu", "<p>Najdete ho v Google Ads. Bez běžící reklamy ukazuje jen rozmezí, třeba 100 až 1 000 hledání měsíčně. Na rozhodnutí, co je víc a co míň, to stačí.</p>"),
+            ("5. Vyházejte, co se nehodí", "<p>Tohle je nejdelší část. Když jsem to dělal pro tenhle web, z tisíců slov jich spousta neměla s mojí prací nic společného. Kdo píše „programátor“, často hledá díl do pračky.</p><p>U každého slova si řekněte: chce tenhle člověk to, co prodávám?</p>"),
+            ("6. Rozdělte je na stránky", "<p>Slova, která znamenají totéž, patří na jednu stránku. „Cena webu“, „kolik stojí web“ a „ceník webových stránek“ je jedna otázka a stačí na ni jedna odpověď. Udělejte si tabulku, kde má každá stránka jedno hlavní slovo.</p>"),
+            ("7. A pak pište normálně", "<p>Hlavní slovo dejte do nadpisu a do první věty. Dál už na něj nemyslete a odpovídejte na to, co chtěl člověk vědět. Opakovat ho desetkrát nepomáhá, Google to má mezi zakázanými praktikami.</p>"),
+            ("Malá čísla nevadí", "<p>Slovo, které hledá deset lidí měsíčně, může být lepší než to s tisícem. „Oprava komínu Sokolov“ nenapíše nikdo jen tak ze zvědavosti.</p><p>Když se vám do toho nechce, udělám to za vás. Je to první krok <a href=\"/seo-optimalizace\">SEO optimalizace</a>.</p>"),
+        ],
+    },
+    "co-je-landing-page": {
+        "nav": "Co je landing page", "date": "2026-12-25",
+        "title": "Co je landing page a kdy ji potřebujete",
+        "desc": "Landing page je stránka s jedním úkolem. Čím se liší od úvodní stránky webu, co na ní má být a kdy se malé firmě vyplatí.",
+        "lede": "Česky se jí říká přistávací stránka. Člověk na ni přijde z reklamy nebo z odkazu a má na ní udělat jednu věc.",
+        "body": [
+            ("Čím se liší od úvodní stránky", "<p>Úvodní stránka je pro všechny. Je na ní, kdo jste, co všechno děláte a kam kliknout dál. Landing page je pro jednoho člověka s jednou potřebou a menu na ní často ani není.</p><p>Příklad: malíř pokojů si zaplatí reklamu na malování bytů před předáním. Kdo na ni klikne, má vidět přesně tohle. Ne fasády, tapety a historii firmy.</p>"),
+            ("Co na ní má být", "<ol><li>Nadpis, který říká totéž co reklama.</li><li>Co člověk dostane a pro koho to je.</li><li>Fotka nebo ukázka.</li><li>Důvod věřit, třeba recenze nebo hotová práce.</li><li>Jedno tlačítko: zavolat, objednat nebo poslat poptávku.</li></ol>"),
+            ("Kdy se vyplatí", "<p>Když platíte reklamu, spouštíte nový kurz nebo produkt, děláte akci na omezenou dobu nebo rozdáváte letáky s QR kódem.</p>"),
+            ("Kdy ji nepotřebujete", "<p>Když na web nikoho neposíláte. Sama o sobě vám landing page lidi nepřivede. Pokud ještě nemáte žádný web, začněte <a href=\"/jednoduchy-web\">jednoduchým webem na jednu stránku</a>.</p>"),
+            ("Časté chyby", "<ul><li>Pět různých tlačítek a každé vede jinam.</li><li>Formulář s deseti políčky.</li><li>Reklama slibuje slevu a na stránce o ní není ani slovo.</li><li>Na mobilu se dlouho načítá. Za každé kliknutí jste přitom už zaplatili.</li></ul>"),
+        ],
+        "faq": [
+            ("Je landing page totéž co jednostránkový web?", "Ne úplně. Jednostránkový web představuje celou firmu, landing page jednu nabídku."),
+            ("Může být landing page součástí mého webu?", "Ano, a je to tak většinou nejlepší. Má pak adresu na vaší doméně, třeba vasefirma.cz/malovani-bytu."),
+        ],
+    },
+    "ai-automatizace-ve-firme": {
+        "nav": "AI automatizace v malé firmě", "date": "2026-12-25",
+        "title": "AI automatizace v malé firmě: co jde a co zatím ne",
+        "desc": "Co se dá ve firmě zautomatizovat s umělou inteligencí, co radši nechat na lidech a jak začít s jednou věcí. S příklady z malé firmy.",
+        "lede": "Automatizace dělá pořád stejnou věc podle pravidel. AI k ní přidává to, že umí přečíst text a pochopit, o co v něm jde.",
+        "body": [
+            ("Jaký je v tom rozdíl", "<p>„Když přijde poptávka z webu, zapiš ji do tabulky“ je obyčejná automatizace. Žádnou AI nepotřebuje a skoro nikdy se nesplete.</p><p>„Přečti e-mail a poznej, jestli je to poptávka, reklamace, nebo spam“ už je práce pro AI.</p>"),
+            ("Co funguje dobře", "<ul><li>Roztřídit příchozí e-maily.</li><li>Připravit odpověď na dotaz, který chodí pořád dokola.</li><li>Vypsat z faktury částku, datum a dodavatele.</li><li>Napsat první verzi popisku k produktu.</li><li>Zkrátit dlouhý text nebo zápis z porady.</li></ul>"),
+            ("Co bych jí nedal", "<ul><li>Posílat zákazníkům odpovědi, které nikdo neviděl.</li><li>Slibovat ceny a termíny.</li><li>Rozhodovat o penězích.</li><li>Cokoliv, kde si chybu nemůžete dovolit.</li></ul><p>AI se umí splést a řekne to stejně sebejistě, jako když má pravdu. Proto má na konci být člověk, který to potvrdí.</p>"),
+            ("Jak začít", "<ol><li>Týden si pište, co děláte pořád dokola.</li><li>Vyberte jednu věc, která zabere nejvíc času a nejmíň přemýšlení.</li><li>Popište ji krok za krokem, jako byste ji učili brigádníka.</li><li>Nechte ji automatizovat a dva týdny kontrolujte výsledky.</li><li>Teprve pak přidejte další.</li></ol>"),
+            ("Pozor na data", "<p>Než do nějakého nástroje pošlete údaje zákazníků, zjistěte, kde se ukládají a kdo se k nim dostane. Často jde poslat jen část, kterou AI opravdu potřebuje, bez jmen a telefonů.</p>"),
+            ("Kde s tím pomůžu", "<p>Automatizace stavím většinou v n8n, které může běžet i na vašem serveru. Řekněte mi, co děláte dokola, a já vám řeknu, jestli se to vyplatí. Víc je na stránce <a href=\"/automatizace\">Automatizace a AI</a>.</p>"),
+        ],
+    },
+    "responzivni-web": {
+        "nav": "Responzivní web", "date": "2026-12-25",
+        "title": "Responzivní web: co to je a jak poznáte, že ho máte",
+        "desc": "Responzivní web se přizpůsobí mobilu, tabletu i počítači. Jak si ho za pět minut zkontrolovat a co udělat, když se na mobilu nedá číst.",
+        "lede": "Je to web, který se sám přizpůsobí velikosti obrazovky. Na počítači má tři sloupce, na mobilu jeden a nic se nemusí zvětšovat prsty.",
+        "body": [
+            ("Vyzkoušejte si to", "<ol><li>Otevřete svůj web v telefonu.</li><li>Přečtete text bez zvětšování?</li><li>Trefíte tlačítka palcem?</li><li>Dá se klepnout na telefon a rovnou volat?</li><li>Jde stránka posouvat jen nahoru a dolů, ne do stran?</li><li>Otočte telefon na šířku. Pořád dobré?</li></ol><p>Když jste jednou řekli ne, máte co opravit.</p>"),
+            ("Proč na tom záleží", "<p>Kdo hledá instalatéra, nesedí u počítače, ale stojí u mokré podlahy s telefonem v ruce. Taky Google při hodnocení webu vychází hlavně z toho, jak vypadá na mobilu.</p>"),
+            ("Mobilní verze není totéž", "<p>Dřív se dělaly dva weby, jeden pro počítač a druhý pro mobil, často na adrese m.vasefirma.cz. Všechno se muselo měnit dvakrát. Responzivní web je jen jeden a mění se podle obrazovky.</p>"),
+            ("Aby ho přečetl každý", "<p>S tím souvisí přístupnost. Web má jít používat i se slabším zrakem nebo bez myši. Pomůže málo: dost velké písmo, tmavý text na světlém pozadí nebo obráceně, popisky u obrázků a tlačítka, na kterých je napsané, co udělají.</p>"),
+            ("Dá se starý web opravit?", "<p>Někdy ano, když je v pořádku kód a vadí jen pár věcí. U webů starších než zhruba deset let se to většinou nevyplatí a rychlejší je udělat nový. Texty, fotky i adresa zůstanou. Víc je na stránce <a href=\"/redesign-webu\">Redesign webu</a>.</p><p>Když web teprve řešíte, na mobilu má fungovat automaticky, bez příplatku. U mě to tak je. <a href=\"/tvorba-webu\">Jak weby dělám</a></p>"),
         ],
     },
 }
@@ -806,7 +1183,7 @@ def build_blog_index():
                "author": {"@id": f"{SITE}/#person"},
                "blogPost": [{"@id": f"{SITE}/blog/{s}#article"} for s in ARTICLES]}]
     return path, page(path=path, title="Blog o webech pro firmy | Tadeáš Ujváry",
-                      desc="Co stojí web, kdy stačí Webnode, na koho napsat doménu a jak dostat web do Googlu a na Seznam. Články pro firmy a řemeslníky.",
+                      desc="Kolik stojí web, co je SEO, kdy stačí Webnode a co patří do stavebního deníku. Články pro firmy a řemeslníky, napsané normálně česky.",
                       h1="Blog o webech pro firmy", lede="Odpovědi na věci, které se vyplatí vědět, než si necháte udělat web.",
                       crumbs=[("Blog", path)], body=block("Články", link_list(items), ""), schema=schema,
                       nav="/blog/"), UPDATED[path]
